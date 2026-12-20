@@ -60,6 +60,7 @@ def main():
 
             Rules:
             - Must work 100% client-side in the browser.
+            - Do NOT include any <style> tags, inline dark backgrounds, or inline color overrides—use clean semantic HTML elements (<label>, <input>, <select>, <button>) so the page's built-in light stylesheet handles styling cleanly.
             - If the tool needs PDF manipulation, QR codes, or charts, include a reliable jsDelivr/cdnjs <script> tag directly inside tool_code.
             - Return strictly a JSON object with two keys:
               1. "tool_code": Clean HTML inputs/file upload, action button, <div class="result-box" id="result"></div>, and inline <script> with input validation. Do NOT include <html>, <head>, or <body> tags.
@@ -91,7 +92,7 @@ def main():
 
     cards_html = "\n".join(
         [
-            f'<div style="background:#ffffff;padding:1.25rem;border-radius:10px;margin-bottom:1rem;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(15,23,42,0.04);">'
+            f'<div class="tool-card" style="background:#ffffff;padding:1.25rem;border-radius:10px;margin-bottom:1rem;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(15,23,42,0.04);">'
             f'<span style="color:#2563eb;font-size:0.75rem;font-weight:700;letter-spacing:0.05em;">{t["category"].upper()}</span>'
             f'<h3 style="margin:0.35rem 0;"><a href="{t["slug"]}.html" style="color:#0f172a;text-decoration:none;">{t["title"]}</a></h3>'
             f'<p style="color:#475569;margin:0;font-size:0.95rem;">{t["description"]}</p></div>'
@@ -107,7 +108,20 @@ def main():
 <div style="max-width:900px;margin:2rem auto;padding:0 1rem;">
 <h1 style="margin-bottom:0.5rem;">Free Online Calculators & Utilities</h1>
 <p style="color:#475569;margin-top:0;">Fast, free, browser-based tools updated daily ({len(done_tools)} live tools).</p>
-<div style="margin-top:2rem;">{cards_html}</div></div></body></html>"""
+<input type="text" id="searchBox" onkeyup="filterTools()" placeholder="Search {len(done_tools)} calculators & tools..." style="width:100%;padding:0.85rem;margin:1rem 0 1.5rem;border-radius:8px;border:1px solid #cbd5e1;font-size:1rem;box-sizing:border-box;">
+<div id="toolList">{cards_html}</div></div>
+<script>
+function filterTools() {{
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  document.querySelectorAll('.tool-card').forEach(card => {{
+    card.style.display = card.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+  }});
+}}
+</script></body></html>"""
+
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(index_html)
+
     sitemap_ns = "http://www.sitemaps" + ".org/schemas/sitemap/0.9"
     sitemap_urls = "\n".join(
         [f"  <url><loc>https://{DOMAIN}/{t['slug']}.html</loc></url>" for t in done_tools]
