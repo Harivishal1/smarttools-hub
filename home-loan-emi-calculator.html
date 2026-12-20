@@ -3,183 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home Loan EMI Calculator | SmartTools Hub</title>
+  <title>Home Loan EMI Calculator | CalcBox</title>
   <meta name="description" content="Compute monthly home loan EMI with total interest and amortization schedule" />
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
-    header { background: #020617; padding: 1rem 2rem; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.2rem; }
-    .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-    .ad-slot { background: #020617; border: 1px dashed #334155; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
-    .tool-box { background: var(--card); padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-    input, select, button { width: 100%; padding: 0.75rem; margin: 0.5rem 0 1rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 1rem; box-sizing: border-box; }
-    button { background: var(--accent); color: #020617; font-weight: 700; cursor: pointer; border: none; }
-    button:hover { opacity: 0.9; }
-    .result-box { background: #0f172a; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1rem; font-size: 1.1rem; }
-    .guide { margin-top: 2.5rem; background: var(--card); padding: 2rem; border-radius: 12px; }
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
     .related { margin-top: 2rem; }
-    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid #334155; }
-    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid #334155; margin-top: 3rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
   </style>
 </head>
 <body>
   <header>
-    <a href="index.html">⚡ SmartTools Hub</a>
-    <a href="index.html" style="font-size:0.9rem; color:#94a3b8;">All Tools →</a>
+    <a href="index.html">🧮 CalcBox</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600;">All Tools →</a>
   </header>
 
   <div class="container">
-    <!-- TOP AD SLOT (Paste AdSense / Monetag script here later) -->
     <div class="ad-slot">Advertisement Space</div>
-
     <h1>Home Loan EMI Calculator</h1>
     <p style="color: var(--muted);">Compute monthly home loan EMI with total interest and amortization schedule</p>
 
     <div class="tool-box">
-      <div class="calculator-container" style="max-width: 800px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #333;">
-  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
-    <h3 style="margin-top: 0; margin-bottom: 20px; color: #1e293b; font-size: 1.5rem;">Home Loan EMI Calculator</h3>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
       <div>
-        <label for="loanAmount" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem;">Loan Amount ($):</label>
-        <input type="number" id="loanAmount" placeholder="e.g. 300000" min="1" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem;">
-      </div>
-      <div>
-        <label for="interestRate" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem;">Annual Interest Rate (%):</label>
-        <input type="number" id="interestRate" placeholder="e.g. 6.5" step="0.01" min="0.01" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem;">
-      </div>
-      <div>
-        <label for="loanTenure" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem;">Loan Tenure (Years):</label>
-        <input type="number" id="loanTenure" placeholder="e.g. 30" min="1" max="50" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem;">
-      </div>
-    </div>
-    <button id="calcBtn" onclick="calculateEMI()" style="background-color: #2563eb; color: #ffffff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer; width: 100%; transition: background-color 0.2s;">Calculate EMI</button>
-  </div>
+  <label for="loanAmount">Loan Amount ($):</label>
+  <input type="number" id="loanAmount" value="300000" min="1" step="1000">
 
-  <div class="result-box" id="result" style="margin-top: 24px;"></div>
-</div>
+  <label for="interestRate">Annual Interest Rate (%):</label>
+  <input type="number" id="interestRate" value="6.5" min="0.01" step="0.01">
 
-<script>
-function calculateEMI() {
-  var principal = parseFloat(document.getElementById('loanAmount').value);
-  var annualRate = parseFloat(document.getElementById('interestRate').value);
-  var tenureYears = parseFloat(document.getElementById('loanTenure').value);
-  var resultDiv = document.getElementById('result');
+  <label for="loanTerm">Loan Term (Years):</label>
+  <input type="number" id="loanTerm" value="30" min="1" max="50" step="1">
 
-  if (isNaN(principal) || principal <= 0 || isNaN(annualRate) || annualRate <= 0 || isNaN(tenureYears) || tenureYears <= 0) {
-    resultDiv.innerHTML = '<div style="padding: 16px; background-color: #fee2e2; border: 1px solid #ef4444; border-radius: 6px; color: #b91c1c;">Please enter valid positive numbers for all fields.</div>';
-    return;
-  }
+  <button id="calcBtn" type="button">Calculate EMI</button>
 
-  var monthlyRate = (annualRate / 12) / 100;
-  var totalMonths = tenureYears * 12;
+  <div class="result-box" id="result"></div>
 
-  var emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
-  var totalPayment = emi * totalMonths;
-  var totalInterest = totalPayment - principal;
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    document.getElementById('calcBtn').addEventListener('click', function() {
+      const p = parseFloat(document.getElementById('loanAmount').value);
+      const annualRate = parseFloat(document.getElementById('interestRate').value);
+      const years = parseFloat(document.getElementById('loanTerm').value);
+      const resultDiv = document.getElementById('result');
 
-  var scheduleHtml = '<div style="margin-top: 24px; overflow-x: auto;">' +
-    '<h4 style="margin-bottom: 12px; color: #1e293b;">Annual Amortization Schedule</h4>' +
-    '<table style="width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem;">' +
-    '<thead><tr style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;">' +
-    '<th style="padding: 10px; text-align: left;">Year</th>' +
-    '<th style="padding: 10px;">Principal Paid</th>' +
-    '<th style="padding: 10px;">Interest Paid</th>' +
-    '<th style="padding: 10px;">Ending Balance</th>' +
-    '</tr></thead><tbody>';
-
-  var balance = principal;
-  for (var year = 1; year <= tenureYears; year++) {
-    var yearlyPrincipal = 0;
-    var yearlyInterest = 0;
-
-    for (var m = 1; m <= 12; m++) {
-      var interestForMonth = balance * monthlyRate;
-      var principalForMonth = emi - interestForMonth;
-      if (balance < principalForMonth) {
-        principalForMonth = balance;
+      if (isNaN(p) || isNaN(annualRate) || isNaN(years) || p <= 0 || annualRate <= 0 || years <= 0) {
+        resultDiv.innerHTML = '<p>Please enter valid positive numbers for all fields.</p>';
+        return;
       }
-      balance -= principalForMonth;
-      yearlyInterest += interestForMonth;
-      yearlyPrincipal += principalForMonth;
-    }
 
-    if (balance < 0) balance = 0;
+      const r = annualRate / 12 / 100;
+      const n = years * 12;
 
-    scheduleHtml += '<tr style="border-bottom: 1px solid #e2e8f0;">' +
-      '<td style="padding: 10px; text-align: left;">' + year + '</td>' +
-      '<td style="padding: 10px;">$' + yearlyPrincipal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</td>' +
-      '<td style="padding: 10px;">$' + yearlyInterest.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</td>' +
-      '<td style="padding: 10px;">$' + balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</td>' +
-      '</tr>';
-  }
-  scheduleHtml += '</tbody></table></div>';
+      const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalPayment = emi * n;
+      const totalInterest = totalPayment - p;
 
-  var summaryHtml = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 20px;">' +
-    '<div style="background: #eff6ff; padding: 16px; border-radius: 6px; border: 1px solid #bfdbfe; text-align: center;">' +
-    '<div style="color: #1e40af; font-size: 0.85rem; font-weight: 600;">MONTHLY EMI</div>' +
-    '<div style="font-size: 1.5rem; font-weight: 700; color: #1e3a8a; margin-top: 4px;">$' + emi.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</div>' +
-    '</div>' +
-    '<div style="background: #f0fdf4; padding: 16px; border-radius: 6px; border: 1px solid #bbf7d0; text-align: center;">' +
-    '<div style="color: #166534; font-size: 0.85rem; font-weight: 600;">TOTAL INTEREST</div>' +
-    '<div style="font-size: 1.5rem; font-weight: 700; color: #14532d; margin-top: 4px;">$' + totalInterest.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</div>' +
-    '</div>' +
-    '<div style="background: #faf5ff; padding: 16px; border-radius: 6px; border: 1px solid #e9d5ff; text-align: center;">' +
-    '<div style="color: #6b21a8; font-size: 0.85rem; font-weight: 600;">TOTAL PAYMENT</div>' +
-    '<div style="font-size: 1.5rem; font-weight: 700; color: #581c87; margin-top: 4px;">$' + totalPayment.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</div>' +
-    '</div>' +
-    '</div>';
+      let html = `
+        <h3>Calculation Results</h3>
+        <p><strong>Monthly EMI:</strong> $${emi.toFixed(2)}</p>
+        <p><strong>Total Interest Payable:</strong> $${totalInterest.toFixed(2)}</p>
+        <p><strong>Total Payment (Principal + Interest):</strong> $${totalPayment.toFixed(2)}</p>
+        <div style="max-width: 400px; margin: 20px auto;">
+          <canvas id="emiChart"></canvas>
+        </div>
+        <h4>Amortization Schedule (First Year)</h4>
+        <table>
+          <thead>
+            <tr><th>Month</th><th>Principal ($)</th><th>Interest ($)</th><th>Balance ($)</th></tr>
+          </thead>
+          <tbody>
+      `;
 
-  resultDiv.innerHTML = summaryHtml + scheduleHtml;
-}
-</script>
+      let balance = p;
+      const displayMonths = Math.min(12, n);
+      for (let i = 1; i <= displayMonths; i++) {
+        const interestPayment = balance * r;
+        const principalPayment = emi - interestPayment;
+        balance -= principalPayment;
+        html += `<tr><td>${i}</td><td>${principalPayment.toFixed(2)}</td><td>${interestPayment.toFixed(2)}</td><td>${Math.max(0, balance).toFixed(2)}</td></tr>`;
+      }
+
+      html += `</tbody></table>`;
+      resultDiv.innerHTML = html;
+
+      const ctx = document.getElementById('emiChart').getContext('2d');
+      if (window.myChart instanceof Chart) {
+        window.myChart.destroy();
+      }
+      window.myChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ['Principal Amount', 'Total Interest'],
+          datasets: [{
+            data: [p, totalInterest],
+            backgroundColor: ['#36a2eb', '#ff6384']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    });
+  </script>
+</div>
     </div>
 
-    <!-- MIDDLE AD SLOT -->
-    <div class="ad-slot">Advertisement Space</div>
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
 
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
     <div class="guide">
-      <h2>Understanding Home Loan EMI and How It Is Calculated</h2>
-<p>Equated Monthly Installment (EMI) represents the fixed payment amount made by a borrower to a lender at a specified date each calendar month. EMIs are structured to pay off both the loan balance and accumulated interest over a predetermined duration.</p>
+      <h2>Understanding the Home Loan EMI Calculator</h2>
+<p>Purchasing a home is one of the biggest financial commitments you will ever make. Our Home Loan Equated Monthly Installment (EMI) Calculator is designed to give you a clear, instant breakdown of your monthly financial obligations, total interest cost, and overall repayment structure.</p>
 
-<p>The standard mathematical formula used to compute home loan EMI is:</p>
-<p style="text-align: center; font-weight: bold;">EMI = [P &times; R &times; (1 + R)<sup>N</sup>] / [(1 + R)<sup>N</sup> &minus; 1]</p>
-<p>Where:</p>
+<h2>Key Formula & Calculation Logic</h2>
+<p>The mathematical formula used to compute your home loan EMI is:</p>
+<p><strong>EMI = [P x r x (1 + r)^n] / [(1 + r)^n - 1]</strong></p>
 <ul>
-  <li><strong>P</strong> = Principal loan amount borrowed</li>
-  <li><strong>R</strong> = Monthly interest rate (Annual rate divided by 12, then divided by 100)</li>
-  <li><strong>N</strong> = Loan tenure expressed in total months (Years &times; 12)</li>
+  <li><strong>P</strong> = Principal loan amount</li>
+  <li><strong>r</strong> = Monthly interest rate (Annual interest rate divided by 12 months and 100)</li>
+  <li><strong>n</strong> = Loan term in months (Years multiplied by 12)</li>
 </ul>
+<p>As you pay your EMI each month, a portion goes toward paying off the interest, while the remaining portion reduces your principal balance. Over time, the interest component decreases and the principal component increases.</p>
 
-<h2>How to Use the Home Loan EMI Calculator</h2>
+<h2>Helpful Tips for Home Buyers</h2>
 <ul>
-  <li><strong>Enter Loan Amount:</strong> Input the total borrowed amount excluding the down payment.</li>
-  <li><strong>Enter Interest Rate:</strong> Provide the annual interest percentage offered by your lending institution.</li>
-  <li><strong>Specify Loan Tenure:</strong> Enter the loan duration in years (e.g., 15 or 30 years).</li>
-  <li><strong>View Breakdown:</strong> Click "Calculate EMI" to see your expected monthly installment, lifetime interest costs, and an annual amortization schedule detailing principal reductions over time.</li>
+  <li><strong>Make a Larger Down Payment:</strong> Putting down more cash upfront reduces your principal, significantly lowering both your monthly EMI and total interest paid over the life of the loan.</li>
+  <li><strong>Opt for Shorter Tenures:</strong> While a longer tenure reduces your monthly EMI, it drastically increases the total interest burden. Choose the shortest tenure you can comfortably afford.</li>
+  <li><strong>Consider Prepayments:</strong> Making occasional lump-sum prepayments towards your principal can radically shorten your loan duration and save thousands in interest costs.</li>
 </ul>
 
 <h2>Frequently Asked Questions (FAQs)</h2>
-<h3>1. How does extending my loan tenure impact total interest?</h3>
-<p>While a longer tenure lowers your monthly payment obligation, it significantly increases the total interest paid over the life of the mortgage due to extended compounding.</p>
-
-<h3>2. Does the calculated EMI include property taxes and home insurance?</h3>
-<p>No. This calculation accounts strictly for the principal and interest (P&amp;I). Escrow items such as property taxes, homeowner's insurance, and private mortgage insurance (PMI) must be budgeted separately.</p>
-
-<h3>3. Can making extra principal payments reduce my tenure?</h3>
-<p>Yes. Any additional amount paid directly toward the principal reduces the outstanding balance faster, which shortens your payoff period and lowers the cumulative interest paid.</p>
+<ul>
+  <li><strong>What is a Home Loan EMI?</strong><br>EMI stands for Equated Monthly Installment. It is the fixed amount you pay to the lender every month until the loan is fully paid off.</li>
+  <li><strong>Does the interest rate affect the EMI linearly?</strong><br>No, interest compounds dynamically. Even a fractional increase in the interest rate can add significantly to your total interest payout over a 30-year term.</li>
+  <li><strong>Can my EMI change over time?</strong><br>If you choose a floating interest rate loan, your EMI or loan tenure may fluctuate depending on broader market interest rate adjustments. Fixed-rate loans maintain a constant EMI throughout.</li>
+</ul>
     </div>
 
     <div class="related">
-      <h3>More Free Tools</h3>
-      <a href="emi-calculator.html">EMI Calculator</a>
-<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+      <h3>More Free CalcBox Tools</h3>
+      <a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
     </div>
   </div>
 
   <footer>
-    © 2026 SmartTools Hub • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+    © 2026 CalcBox • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
   </footer>
 </body>
 </html>
