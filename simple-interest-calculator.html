@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Interest Calculator | CalcBox</title>
+  <meta name="description" content="Calculate simple interest on a principal amount over time" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">🧮 CalcBox</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Simple Interest Calculator</h1>
+    <p style="color: var(--muted);">Calculate simple interest on a principal amount over time</p>
+
+    <div class="tool-box">
+      <div>
+  <p>Calculate the simple interest accrued on a principal amount over a specific period of time at a given annual interest rate.</p>
+  
+  <div>
+    <label for="principal">Principal Amount ($):</label>
+    <input type="number" id="principal" placeholder="e.g., 1000" min="0" step="any">
+  </div>
+
+  <div>
+    <label for="rate">Annual Interest Rate (%):</label>
+    <input type="number" id="rate" placeholder="e.g., 5" min="0" step="any">
+  </div>
+
+  <div>
+    <label for="time">Time Period (Years):</label>
+    <input type="number" id="time" placeholder="e.g., 2" min="0" step="any">
+  </div>
+
+  <button id="calculateBtn">Calculate Interest</button>
+
+  <div class="result-box" id="result"></div>
+
+  <script>
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+      const principalInput = document.getElementById('principal').value;
+      const rateInput = document.getElementById('rate').value;
+      const timeInput = document.getElementById('time').value;
+      const resultDiv = document.getElementById('result');
+
+      const principal = parseFloat(principalInput);
+      const rate = parseFloat(rateInput);
+      const time = parseFloat(timeInput);
+
+      if (isNaN(principal) || isNaN(rate) || isNaN(time)) {
+        resultDiv.innerHTML = "<p style=\"color: red;\">Please enter valid numeric values for all fields.</p>";
+        return;
+      }
+
+      if (principal < 0 || rate < 0 || time < 0) {
+        resultDiv.innerHTML = "<p style=\"color: red;\">Values cannot be negative.</p>";
+        return;
+      }
+
+      const interest = (principal * rate * time) / 100;
+      const totalAmount = principal + interest;
+
+      resultDiv.innerHTML = `
+        <h3>Calculation Results</h3>
+        <p><strong>Principal Amount:</strong> $${principal.toFixed(2)}</p>
+        <p><strong>Interest Earned/Paid:</strong> $${interest.toFixed(2)}</p>
+        <p><strong>Total Amount:</strong> $${totalAmount.toFixed(2)}</p>
+      `;
+    });
+  </script>
+</div>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Understanding the Simple Interest Calculator</h2>
+<p>Managing loans, savings, and investments requires a clear understanding of how interest accrues over time. Our Simple Interest Calculator is designed to quickly compute the exact interest generated on a principal sum without the complexity of compounding. Whether you are analyzing a short-term personal loan, a basic savings account, or a promissory note, this tool provides instant and accurate calculations directly in your browser.</p>
+
+<h2>How Simple Interest Works</h2>
+<p>Unlike compound interest, which calculates interest on both the initial principal and the accumulated interest from previous periods, simple interest is calculated strictly against the original principal amount for the entire duration of the loan or investment.</p>
+
+<h3>The Core Formula</h3>
+<p>The standard formula used to determine simple interest is:</p>
+<p><strong>I = P &times; R &times; T</strong></p>
+<ul>
+  <li><strong>I:</strong> The total interest generated</li>
+  <li><strong>P:</strong> The principal amount (initial investment or loan balance)</li>
+  <li><strong>R:</strong> Annual interest rate (expressed as a percentage, divided by 100 for the formula)</li>
+  <li><strong>T:</strong> Time period of the loan or investment in years</li>
+</ul>
+<p>To find the total amount due or accumulated at the end of the term, simply add the calculated interest to the principal: <strong>Total = P + I</strong>.</p>
+
+<h2>Frequently Asked Questions (FAQs)</h2>
+
+<h3>1. What is the difference between simple interest and compound interest?</h3>
+<p>Simple interest is calculated only on the initial principal amount. Compound interest, on the other hand, calculates interest on the principal plus any accumulated interest from prior periods, causing the total amount to grow exponentially faster over time.</p>
+
+<h3>2. How do I convert months into years for the time field?</h3>
+<p>Since the time period in the formula is measured in years, you can convert months to years by dividing the number of months by 12. For example, 6 months becomes 0.5 years, and 18 months becomes 1.5 years.</p>
+
+<h3>3. Can I use this calculator for fractional or decimal rates?</h3>
+<p>Yes. The calculator fully supports decimal inputs for principal amounts, annual percentage rates, and time periods, allowing you to get precise financial figures for any scenario.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+<a href="loan-amortization-calculator.html">Loan Amortization Calculator</a>
+<a href="balance-transfer-calculator.html">Loan Balance Transfer Calculator</a>
+<a href="flat-vs-reducing-rate-calculator.html">Flat vs Reducing Interest Rate Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>

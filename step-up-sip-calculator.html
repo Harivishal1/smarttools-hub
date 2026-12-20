@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step-Up SIP Calculator | CalcBox</title>
+  <meta name="description" content="Calculate SIP returns with an annual increase in monthly investment" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">🧮 CalcBox</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Step-Up SIP Calculator</h1>
+    <p style="color: var(--muted);">Calculate SIP returns with an annual increase in monthly investment</p>
+
+    <div class="tool-box">
+      <div>
+  <h2>Step-Up SIP Calculator</h2>
+  <p>Calculate the future value of your Systematic Investment Plan with an annual percentage increase in your monthly investment.</p>
+  
+  <div>
+    <label for="initialSip">Initial Monthly Investment ($):</label>
+    <input type="number" id="initialSip" value="5000" min="100" step="100">
+  </div>
+
+  <div>
+    <label for="stepUpPercent">Annual Step-Up (%):</label>
+    <input type="number" id="stepUpPercent" value="10" min="0" max="100" step="1">
+  </div>
+
+  <div>
+    <label for="expectedReturn">Expected Annual Return Rate (%):</label>
+    <input type="number" id="expectedReturn" value="12" min="1" max="50" step="0.1">
+  </div>
+
+  <div>
+    <label for="timePeriod">Time Period (Years):</label>
+    <input type="number" id="timePeriod" value="10" min="1" max="40" step="1">
+  </div>
+
+  <button type="button" id="calcBtn">Calculate</button>
+
+  <div class="result-box" id="result"></div>
+</div>
+
+<script>
+  document.getElementById('calcBtn').addEventListener('click', function() {
+    const initialSip = parseFloat(document.getElementById('initialSip').value);
+    const stepUpPercent = parseFloat(document.getElementById('stepUpPercent').value);
+    const expectedReturn = parseFloat(document.getElementById('expectedReturn').value);
+    const timePeriod = parseInt(document.getElementById('timePeriod').value);
+
+    const resultDiv = document.getElementById('result');
+
+    if (isNaN(initialSip) || initialSip <= 0 ||
+        isNaN(stepUpPercent) || stepUpPercent < 0 ||
+        isNaN(expectedReturn) || expectedReturn <= 0 ||
+        isNaN(timePeriod) || timePeriod <= 0) {
+      resultDiv.innerHTML = '<p style="color: red;">Please enter valid positive numbers for all fields.</p>';
+      return;
+    }
+
+    let totalInvestment = 0;
+    let futureValue = 0;
+    let currentMonthlyInvestment = initialSip;
+    
+    const monthlyRate = expectedReturn / 12 / 100;
+
+    for (let year = 1; year <= timePeriod; year++) {
+      for (let month = 1; month <= 12; month++) {
+        totalInvestment += currentMonthlyInvestment;
+        // Compounding for the remaining months in the investment horizon
+        const monthsRemaining = (timePeriod - year) * 12 + (12 - month + 1);
+        futureValue += currentMonthlyInvestment * Math.pow(1 + monthlyRate, monthsRemaining);
+      }
+      // Increase monthly investment for the next year
+      currentMonthlyInvestment += currentMonthlyInvestment * (stepUpPercent / 100);
+    }
+
+    const estimatedReturns = futureValue - totalInvestment;
+
+    resultDiv.innerHTML = `
+      <h3>Calculation Results</h3>
+      <p><strong>Total Investment:</strong> $${totalInvestment.toFixed(2)}</p>
+      <p><strong>Estimated Returns:</strong> $${estimatedReturns.toFixed(2)}</p>
+      <p><strong>Total Future Value:</strong> $${futureValue.toFixed(2)}</p>
+    `;
+  });
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Understanding the Step-Up SIP Calculator</h2>
+<p>A Step-Up Systematic Investment Plan (SIP) is an advanced investment strategy that allows you to automatically increase your monthly investment by a fixed percentage every year. As your income grows, increasing your SIP contributions helps you beat inflation and reach your financial goals much faster than a standard, fixed-amount SIP.</p>
+
+<h3>How It Works</h3>
+<p>The calculator takes your initial monthly contribution, applies your chosen annual step-up percentage year-over-year, and compounds it against your expected annual return rate over your specified timeframe. Each year's total investment block compounds independently for the remainder of the investment tenure.</p>
+
+<ul>
+  <li><strong>Initial Monthly Investment:</strong> The amount you decide to invest every month during the first year.</li>
+  <li><strong>Annual Step-Up (%):</strong> The percentage by which you increase your monthly investment at the start of every new year.</li>
+  <li><strong>Expected Return (%):</strong> The anticipated annual growth rate of your investment portfolio.</li>
+  <li><strong>Time Period:</strong> The total duration of your investment in years.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+
+<h4>1. What is the main advantage of a Step-Up SIP over a regular SIP?</h4>
+<p>A regular SIP keeps your monthly investment constant. A Step-Up SIP scales your investments alongside your career growth and salary increments, significantly boosting your final corpus without feeling a sudden financial pinch.</p>
+
+<h4>2. Can I decrease my step-up percentage later?</h4>
+<p>Yes, most mutual fund platforms and investment accounts allow you to modify, pause, or stop your step-up mandate whenever your financial circumstances change.</p>
+
+<h4>3. Is the expected return guaranteed?</h4>
+<p>No, market-linked investments like mutual funds are subject to market risks. The expected return rate is merely an estimation used for projection purposes based on historical averages.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+<a href="loan-amortization-calculator.html">Loan Amortization Calculator</a>
+<a href="balance-transfer-calculator.html">Loan Balance Transfer Calculator</a>
+<a href="flat-vs-reducing-rate-calculator.html">Flat vs Reducing Interest Rate Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>

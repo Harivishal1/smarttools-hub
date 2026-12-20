@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumpsum Investment Calculator | CalcBox</title>
+  <meta name="description" content="Estimate the future value of a one-time mutual fund investment" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">🧮 CalcBox</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Lumpsum Investment Calculator</h1>
+    <p style="color: var(--muted);">Estimate the future value of a one-time mutual fund investment</p>
+
+    <div class="tool-box">
+      <div class="calculator-container">
+  <div class="input-group">
+    <label for="principal">Total Investment (₹ / $):</label>
+    <input type="number" id="principal" value="100000" min="1" step="1000">
+  </div>
+
+  <div class="input-group">
+    <label for="rate">Expected Annual Return Rate (%):</label>
+    <input type="number" id="rate" value="12" min="0.1" max="100" step="0.1">
+  </div>
+
+  <div class="input-group">
+    <label for="time">Time Period (Years):</label>
+    <input type="number" id="time" value="5" min="1" max="50" step="1">
+  </div>
+
+  <button type="button" id="calculate-btn">Calculate Future Value</button>
+
+  <div class="result-box" id="result">
+    <p>Enter your investment details and click calculate to see the projected growth.</p>
+  </div>
+</div>
+
+<script>
+  document.getElementById('calculate-btn').addEventListener('click', function() {
+    const principalInput = document.getElementById('principal');
+    const rateInput = document.getElementById('rate');
+    const timeInput = document.getElementById('time');
+    const resultDiv = document.getElementById('result');
+
+    const P = parseFloat(principalInput.value);
+    const r = parseFloat(rateInput.value);
+    const t = parseFloat(timeInput.value);
+
+    if (isNaN(P) || P <= 0) {
+      resultDiv.innerHTML = '<p style="color: red;">Please enter a valid investment amount greater than zero.</p>';
+      return;
+    }
+
+    if (isNaN(r) || r < 0) {
+      resultDiv.innerHTML = '<p style="color: red;">Please enter a valid return rate.</p>';
+      return;
+    }
+
+    if (isNaN(t) || t <= 0) {
+      resultDiv.innerHTML = '<p style="color: red;">Please enter a valid time period in years.</p>';
+      return;
+    }
+
+    // Compound Interest Formula for Lumpsum: A = P * (1 + r/100)^t
+    const futureValue = P * Math.pow((1 + r / 100), t);
+    const wealthGained = futureValue - P;
+
+    const formatCurrency = (val) => {
+      return new Intl.NumberFormat(undefined, {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 2
+      }).format(val);
+    };
+
+    resultDiv.innerHTML = 
+      '<h3>Investment Summary</h3>' +
+      '<p><strong>Invested Amount:</strong> ' + formatCurrency(P) + '</p>' +
+      '<p><strong>Estimated Returns:</strong> ' + formatCurrency(wealthGained) + '</p>' +
+      '<p><strong>Total Future Value:</strong> ' + formatCurrency(futureValue) + '</p>';
+  });
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>How the Lumpsum Investment Calculator Works</h2><p>A lumpsum investment involves putting a single, large sum of money into an investment vehicle—such as mutual funds, stocks, or fixed deposits—all at once. This calculator projects the future value of your capital using the compound interest formula, helping you visualize how your wealth can grow over time.</p><h3>The Formula</h3><p>The calculation is based on standard compound interest:</p><p><strong>A = P × (1 + r/100)<sup>t</sup></strong></p><ul><li><strong>A</strong> = Total future value of the investment</li><li><strong>P</strong> = Principal investment amount</li><li><strong>r</strong> = Annual expected rate of return (in percentage)</li><li><strong>t</strong> = Investment duration in years</li></ul><p>The total wealth gained is simply the future value minus your initial principal investment (Wealth Gained = A - P).</p><h3>Frequently Asked Questions</h3><h4>1. What is the difference between a lumpsum and a SIP investment?</h4><p>A lumpsum investment requires you to invest a large amount at once, whereas a Systematic Investment Plan (SIP) allows you to invest smaller amounts periodically (e.g., monthly). Lumpsums rely entirely on the market entry point, while SIPs benefit from rupee-cost averaging.</p><h4>2. Are the returns calculated by this tool guaranteed?</h4><p>No. Market-linked investments like mutual funds fluctuate based on market conditions. The expected return rate you input is an assumption and actual market performance may be higher or lower.</p><h4>3. How long should I stay invested for best results?</h4><p>Compound interest requires time to work effectively. Generally, equity-based lumpsum investments are recommended for a medium to long-term horizon (at least 5 to 7 years) to ride out short-term market volatility.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+<a href="loan-amortization-calculator.html">Loan Amortization Calculator</a>
+<a href="balance-transfer-calculator.html">Loan Balance Transfer Calculator</a>
+<a href="flat-vs-reducing-rate-calculator.html">Flat vs Reducing Interest Rate Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>
