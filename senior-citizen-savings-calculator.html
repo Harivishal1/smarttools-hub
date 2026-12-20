@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Senior Citizen Savings Scheme Calculator | CalcBox</title>
   <meta name="description" content="Calculate SCSS quarterly interest and maturity benefits" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="canonical" href="https://vercel.appsenior-citizen-savings-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <meta property="og:image" content="https://vercel.app" />
-  <meta name="twitter:image" content="https://vercel.app" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta property="og:title" content="Senior Citizen Savings Scheme Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate SCSS quarterly interest and maturity benefits" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
     header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
-    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
     .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
     .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
       width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
@@ -42,10 +44,11 @@
 </head>
 <body>
   <header>
-<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
-  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
-  <span>Calc<span style="color:#d9530f;">Box</span></span>
-</a>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
   </header>
 
   <div class="container">
@@ -54,7 +57,7 @@
 
     <div class="tool-box">
       <!DOCTYPE html>
-<html lang="en">
+<html lang="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,93 +66,95 @@
 </head>
 <body style="font-family: Arial, sans-serif; background-color: #ffffff; color: #333333; margin: 0; padding: 20px;">
     <div style="max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd;">
-        <h1 style="color: #004085; text-align: center; font-size: 24px;">Senior Citizen Savings Scheme (SCSS) Calculator</h1>
+        <h1 style="color: #0066cc; text-align: center; font-size: 24px;">Senior Citizen Savings Scheme (SCSS) Calculator</h1>
         
         <div style="margin-bottom: 15px;">
-            <label for="deposit" style="display: block; margin-bottom: 5px; font-weight: bold;">Total Deposit Amount (₹):</label>
-            <input type="number" id="deposit" min="1000" max="3000000" step="1000" value="100000" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+            <label for="depositAmount" style="display: block; margin-bottom: 5px; font-weight: bold;">Deposit Amount (₹):</label>
+            <input type="number" id="depositAmount" value="500000" min="1000" max="3000000" step="1000" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
             <small style="color: #666;">Min: ₹1,000 | Max: ₹30,00,000</small>
         </div>
 
         <div style="margin-bottom: 15px;">
-            <label for="rate" style="display: block; margin-bottom: 5px; font-weight: bold;">Interest Rate (% per annum):</label>
-            <input type="number" id="rate" min="0" max="20" step="0.05" value="8.2" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+            <label for="interestRate" style="display: block; margin-bottom: 5px; font-weight: bold;">Annual Interest Rate (%):</label>
+            <input type="number" id="interestRate" value="8.2" step="0.1" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
         </div>
 
         <div style="margin-bottom: 15px;">
-            <label for="years" style="display: block; margin-bottom: 5px; font-weight: bold;">Investment Tenure (Years):</label>
-            <select id="years" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+            <label for="tenure" style="display: block; margin-bottom: 5px; font-weight: bold;">Tenure (Years):</label>
+            <select id="tenure" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
                 <option value="5">5 Years (Standard)</option>
-                <option value="8">8 Years (After 1st Extension)</option>
+                <option value="8">8 Years (After 3-year extension)</option>
             </select>
         </div>
 
-        <button onclick="calculateSCSS()" style="background-color: #007bff; color: white; border: none; padding: 10px 15px; width: 100%; font-size: 16px; border-radius: 4px; cursor: pointer;">Calculate Benefits</button>
+        <button onclick="calculateSCSS()" style="background-color: #0066cc; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px;">Calculate Benefits</button>
 
-        <div class="result-box" id="result" style="margin-top: 20px; padding: 15px; background: #e2e6ea; border-radius: 4px; display: none;">
-            <h3 style="margin-top: 0; color: #004085;">Calculation Summary</h3>
-            <p><strong>Quarterly Payout:</strong> <span id="quarterlyPayout">-</span></p>
-            <p><strong>Total Interest Earned:</strong> <span id="totalInterest">-</span></p>
-            <p><strong>Maturity Amount:</strong> <span id="maturityAmount">-</span></p>
-            
-            <div style="width: 100%; max-width: 300px; margin: 20px auto 0 auto;">
-                <canvas id="scssChart"></canvas>
-            </div>
+        <div class="result-box" id="result" style="margin-top: 20px; background: #ffffff; padding: 15px; border-radius: 4px; border: 1px solid #ccc;">
+            <h3 style="margin-top: 0; color: #0066cc;">Calculation Results</h3>
+            <p><strong>Quarterly Payout:</strong> <span id="quarterlyPayout">₹0</span></p>
+            <p><strong>Total Interest Earned:</strong> <span id="totalInterest">₹0</span></p>
+            <p><strong>Maturity Value:</strong> <span id="maturityValue">₹0</span></p>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <canvas id="scssChart"></canvas>
         </div>
     </div>
 
     <script>
-        let scssChartInstance = null;
+        let scssChart = null;
 
         function calculateSCSS() {
-            let deposit = parseFloat(document.getElementById('deposit').value);
-            let rate = parseFloat(document.getElementById('rate').value);
-            let years = parseInt(document.getElementById('years').value);
+            const principal = parseFloat(document.getElementById('depositAmount').value);
+            const annualRate = parseFloat(document.getElementById('interestRate').value);
+            const years = parseInt(document.getElementById('tenure').value);
 
-            if (isNaN(deposit) || deposit < 1000) {
-                alert('Please enter a valid deposit amount of at least ₹1,000.');
-                return;
-            }
-            if (deposit > 3000000) {
-                alert('Maximum allowed deposit in SCSS is ₹30,00,000.');
-                return;
-            }
-            if (isNaN(rate) || rate <= 0) {
-                alert('Please enter a valid interest rate.');
+            if (isNaN(principal) || principal <= 0) {
+                alert('Please enter a valid deposit amount.');
                 return;
             }
 
-            let quarters = years * 4;
-            let quarterlyRate = (rate / 100) / 4;
-            let quarterlyPayout = deposit * quarterlyRate;
-            let totalInterest = quarterlyPayout * quarters;
-            let maturityAmount = deposit + totalInterest;
+            const quarterlyRate = (annualRate / 100) / 4;
+            const quarterlyInterest = principal * quarterlyRate;
+            const totalQuarters = years * 4;
+            const totalInterestEarned = quarterlyInterest * totalQuarters;
+            const maturityVal = principal + totalInterestEarned;
 
-            document.getElementById('quarterlyPayout').innerText = '₹ ' + quarterlyPayout.toFixed(2);
-            document.getElementById('totalInterest').innerText = '₹ ' + totalInterest.toFixed(2);
-            document.getElementById('maturityAmount').innerText = '₹ ' + maturityAmount.toFixed(2);
+            document.getElementById('quarterlyPayout').innerText = '₹ ' + quarterlyInterest.toFixed(2);
+            document.getElementById('totalInterest').innerText = '₹ ' + totalInterestEarned.toFixed(2);
+            document.getElementById('maturityValue').innerText = '₹ ' + maturityVal.toFixed(2);
 
-            document.getElementById('result').style.display = 'block';
+            updateChart(principal, totalInterestEarned);
+        }
 
-            let ctx = document.getElementById('scssChart').getContext('2d');
-            if (scssChartInstance) {
-                scssChartInstance.destroy();
+        function updateChart(principal, interest) {
+            const ctx = document.getElementById('scssChart').getContext('2d');
+            
+            if (scssChart) {
+                scssChart.destroy();
             }
-            scssChartInstance = new Chart(ctx, {
-                type: 'pie',
+
+            scssChart = new Chart(ctx, {
+                type: 'doughnut',
                 data: {
-                    labels: ['Principal Deposit', 'Total Interest'],
+                    labels: ['Principal Deposit', 'Total Interest Earned'],
                     datasets: [{
-                        data: [deposit, totalInterest],
-                        backgroundColor: ['#007bff', '#28a745']
+                        data: [principal, interest],
+                        backgroundColor: ['#0066cc', '#4da6ff']
                     }]
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: true
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
                 }
             });
         }
+
+        window.onload = calculateSCSS;
     </script>
 </body>
 </html>
@@ -163,28 +168,32 @@
       <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
     </div>
 
-<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
     <div class="guide">
-      <h2>Understanding the Senior Citizen Savings Scheme (SCSS) Calculator</h2><p>The Senior Citizen Savings Scheme (SCSS) is one of the most secure and reliable government-backed investment options available for individuals aged 60 and above in India. Planning your retirement income effectively requires precise calculations of quarterly payouts and overall maturity benefits. Our online SCSS calculator helps you instantly estimate your regular earnings and final returns based on current government interest rates and your principal investment amount.</p><h2>Key Features and Benefits</h2><ul><li><strong>Regular Income Stream:</strong> SCSS pays out interest on a quarterly basis, making it ideal for retirees needing steady cash flow.</li><li><strong>High Security:</strong> Backed by the government, ensuring zero capital risk on your principal investment.</li><li><strong>Flexible Tenure:</strong> The scheme comes with a standard 5-year lock-in period, which can be extended by an additional 3 years.</li><li><strong>Tax Benefits:</strong> Investments up to ₹1.5 lakh qualify for deductions under Section 80C of the Income Tax Act (subject to prevailing tax laws).</li></ul><h2>Frequently Asked Questions (FAQs)</h2><ul><li><strong>Who is eligible to open an SCSS account?</strong><br>Individuals aged 60 years or older, retired civilian employees aged 55-60 (within 1 month of receiving retirement benefits), and retired defense personnel aged 50-60 are eligible.</li><li><strong>What is the maximum investment limit for SCSS?</strong><br>The current maximum aggregate investment limit across all SCSS accounts held by an individual is ₹30,00,000.</li><li><strong>Is the interest earned from SCSS taxable?</strong><br>Yes, the interest earned is fully taxable according to the slab rates applicable to the investor. If the total interest exceeds the threshold limit in a financial year, Tax Deducted at Source (TDS) may apply.</li></ul>
+      <h2>Understanding the Senior Citizen Savings Scheme (SCSS) Calculator</h2><p>The Senior Citizen Savings Scheme (SCSS) is a government-backed, highly secure investment option designed specifically for individuals aged 60 and above. Our SCSS Calculator helps you easily compute your quarterly payouts, total interest earned, and the final maturity amount, allowing you to effectively plan your retirement cash flow.</p><h3>Key Benefits of Using the SCSS Calculator</h3><ul><li><strong>Accurate Projections:</strong> Instantly find out your exact quarterly interest earnings based on current government rates.</li><li><strong>Cash Flow Management:</strong> Understand how much regular income you will receive every three months to support your post-retirement expenses.</li><li><strong>Extension Planning:</strong> Compare standard 5-year returns with the optional 3-year extension period.</li></ul><h3>Frequently Asked Questions</h3><h4>1. Who is eligible to invest in SCSS?</h4><p>Individuals aged 60 or above, retired civilian employees aged 55-60 (within 1 month of receiving retirement benefits), and retired defense personnel aged 50-60 are eligible to open an SCSS account.</p><h4>2. How is the interest paid out?</h4><p>Interest in the Senior Citizen Savings Scheme is calculated quarterly and credited directly to the investor's savings account on the first working day of April, July, October, and January.</p><h4>3. Is the interest earned tax-free?</h4><p>No, the interest earned from SCSS is fully taxable according to your applicable income tax slab. Additionally, TDS is deducted if the total interest exceeds the specified annual threshold.</p>
     </div>
 
     <div class="related">
       <h3>More Free CalcBox Tools</h3>
-      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
-<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
-<a href="sip-calculator.html">SIP Calculator</a>
-<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+      <div id="related-box"><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
 <a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
 <a href="swp-calculator.html">SWP Calculator</a>
 <a href="ppf-calculator.html">PPF Calculator</a>
 <a href="epf-calculator.html">EPF Calculator</a>
 <a href="nps-calculator.html">NPS Calculator</a>
 <a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a></div>
+      <script src="/tools.js"></script>
     </div>
   </div>
 
-<footer>
-  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
-</footer>
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
 </body>
 </html>

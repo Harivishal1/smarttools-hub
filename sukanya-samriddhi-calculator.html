@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sukanya Samriddhi Yojana Calculator | CalcBox</title>
   <meta name="description" content="Estimate SSY maturity amount for your girl child account" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="canonical" href="https://vercel.appsukanya-samriddhi-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <meta property="og:image" content="https://vercel.app" />
-  <meta name="twitter:image" content="https://vercel.app" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta property="og:title" content="Sukanya Samriddhi Yojana Calculator | CalcBox" />
+  <meta property="og:description" content="Estimate SSY maturity amount for your girl child account" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
     header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
-    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
     .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
     .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
       width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
@@ -42,10 +44,11 @@
 </head>
 <body>
   <header>
-<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
-  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
-  <span>Calc<span style="color:#d9530f;">Box</span></span>
-</a>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
   </header>
 
   <div class="container">
@@ -53,79 +56,191 @@
     <p style="color: var(--muted);">Estimate SSY maturity amount for your girl child account</p>
 
     <div class="tool-box">
-      <div class="container">
-    <h1>Sukanya Samriddhi Yojana (SSY) Calculator</h1>
-    <p>Estimate the maturity amount and total interest earned for your girl child's SSY account.</p>
-    
-    <div class="form-group">
-        <label for="yearlyDeposit">Annual Deposit (₹)</label>
-        <input type="number" id="yearlyDeposit" value="50000" min="250" max="150000" step="50">
-    </div>
-    
-    <div class="form-group">
-        <label for="girlAge">Girl's Age (Years)</label>
-        <input type="number" id="girlAge" value="5" min="0" max="10" step="1">
-    </div>
-    
-    <div class="form-group">
-        <label for="interestRate">Interest Rate (% per annum)</label>
-        <input type="number" id="interestRate" value="8.2" min="1" max="15" step="0.1">
-    </div>
-    
-    <button onclick="calculateSSY()">Calculate Maturity</button>
-    
-    <div class="result-box" id="result"></div>
-</div>
-
-<script>
-function calculateSSY() {
-    const yearlyDeposit = parseFloat(document.getElementById('yearlyDeposit').value);
-    const girlAge = parseInt(document.getElementById('girlAge').value);
-    const annualRate = parseFloat(document.getElementById('interestRate').value);
-    
-    const resultDiv = document.getElementById('result');
-    
-    if (isNaN(yearlyDeposit) || yearlyDeposit < 250 || yearlyDeposit > 150000) {
-        resultDiv.innerHTML = '<p style="color: red;">Please enter an annual deposit between ₹250 and ₹1,50,000.</p>';
-        return;
-    }
-    
-    if (isNaN(girlAge) || girlAge < 0 || girlAge > 10) {
-        resultDiv.innerHTML = '<p style="color: red;">Girl\'s age must be between 0 and 10 years for account opening.</p>';
-        return;
-    }
-
-    if (isNaN(annualRate) || annualRate <= 0) {
-        resultDiv.innerHTML = '<p style="color: red;">Please enter a valid interest rate.</p>';
-        return;
-    }
-
-    let balance = 0;
-    let totalDeposited = 0;
-    const maxDepositYears = 15;
-    const maturityYears = 21;
-    
-    for (let year = 1; year <= maturityYears; year++) {
-        if (year <= maxDepositYears) {
-            balance += yearlyDeposit;
-            totalDeposited += yearlyDeposit;
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sukanya Samriddhi Yojana Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
         }
-        let interest = balance * (annualRate / 100);
-        balance += interest;
-    }
-    
-    const totalInterest = balance - totalDeposited;
-    
-    resultDiv.innerHTML = `
-        <h3>Calculation Summary</h3>
-        <p><strong>Total Deposited:</strong> ₹${Math.round(totalDeposited).toLocaleString('en-IN')}</p>
-        <p><strong>Total Interest Gained:</strong> ₹${Math.round(totalInterest).toLocaleString('en-IN')}</p>
-        <p><strong>Estimated Maturity Amount:</strong> ₹${Math.round(balance).toLocaleString('en-IN')}</p>
-    `;
-}
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444444;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #004085;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .result-item span {
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .chart-container {
+            margin-top: 20px;
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sukanya Samriddhi Yojana Calculator</h1>
+        <div class="form-group">
+            <label for="investment">Annual Investment (₹)</label>
+            <input type="number" id="investment" min="250" max="150000" value="100000" step="1000">
+        </div>
+        <div class="form-group">
+            <label for="rate">Interest Rate (% per annum)</label>
+            <input type="number" id="rate" min="1" max="15" value="8.2" step="0.1">
+        </div>
+        <div class="form-group">
+            <label for="startYear">Girl's Age (Years)</label>
+            <input type="number" id="startYear" min="0" max="10" value="5">
+        </div>
+        <button onclick="calculateSSY()">Calculate Maturity</button>
+        
+        <div class="result-box" id="result">
+            <div class="result-item">Total Deposited Amount: <span id="totalDeposit">₹0</span></div>
+            <div class="result-item">Total Interest Gained: <span id="totalInterest">₹0</span></div>
+            <div class="result-item">Maturity Amount: <span id="maturityAmount">₹0</span></div>
+            <div class="result-item">Maturity Year: <span id="maturityYear">-</span></div>
+            <div class="chart-container">
+                <canvas id="ssyChart"></canvas>
+            </div>
+        </div>
+    </div>
 
-window.onload = calculateSSY;
-</script>
+    <script>
+        let ssyChartInstance = null;
+
+        function calculateSSY() {
+            let annualInvestment = parseFloat(document.getElementById('investment').value);
+            let annualRate = parseFloat(document.getElementById('rate').value);
+            let currentAge = parseInt(document.getElementById('startYear').value);
+
+            if (isNaN(annualInvestment) || annualInvestment < 250) {
+                annualInvestment = 250;
+                document.getElementById('investment').value = 250;
+            }
+            if (annualInvestment > 150000) {
+                annualInvestment = 150000;
+                document.getElementById('investment').value = 150000;
+            }
+            if (isNaN(annualRate) || annualRate <= 0) annualRate = 8.2;
+            if (isNaN(currentAge) || currentAge < 0) currentAge = 0;
+            if (currentAge > 10) currentAge = 10;
+
+            let currentYear = new Date().getFullYear();
+            let totalDeposit = 0;
+            let balance = 0;
+            let rate = annualRate / 100;
+
+            // SSY rules: Deposits made for 15 years, matures in 21 years from account opening
+            for (let year = 1; year <= 21; year++) {
+                let yearlyDeposit = (year <= 15) ? annualInvestment : 0;
+                totalDeposit += yearlyDeposit;
+                balance = (balance + yearlyDeposit) * (1 + rate);
+            }
+
+            let maturityAmount = Math.round(balance);
+            let totalInterest = Math.round(maturityAmount - totalDeposit);
+            let maturityYear = currentYear + (21 - currentAge);
+
+            document.getElementById('totalDeposit').innerText = '₹ ' + totalDeposit.toLocaleString('en-IN');
+            document.getElementById('totalInterest').innerText = '₹ ' + totalInterest.toLocaleString('en-IN');
+            document.getElementById('maturityAmount').innerText = '₹ ' + maturityAmount.toLocaleString('en-IN');
+            document.getElementById('maturityYear').innerText = maturityYear;
+
+            updateChart(totalDeposit, totalInterest);
+        }
+
+        function updateChart(deposit, interest) {
+            const ctx = document.getElementById('ssyChart').getContext('2d');
+            if (ssyChartInstance) {
+                ssyChartInstance.destroy();
+            }
+            ssyChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Total Deposit', 'Total Interest'],
+                    datasets: [{
+                        data: [deposit, interest],
+                        backgroundColor: ['#0056b3', '#28a745']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        window.onload = calculateSSY;
+    </script>
+</body>
+</html>
     </div>
 
     <div class="app-promo">
@@ -136,28 +251,32 @@ window.onload = calculateSSY;
       <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
     </div>
 
-<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
     <div class="guide">
-      <h2>Securing Your Daughter's Future with the Sukanya Samriddhi Yojana Calculator</h2><p>The Sukanya Samriddhi Yojana (SSY) is a government-backed small savings scheme in India designed specifically for the welfare of the girl child. Part of the 'Beti Bachao Beti Padhao' campaign, it offers attractive interest rates and tax benefits. Our online SSY Calculator helps parents and guardians estimate the future value of their investments over the mandatory 21-year tenure.</p><h2>How to Use the SSY Calculator</h2><p>Using this calculator is simple and straightforward. Follow these steps:</p><ul><li><strong>Annual Deposit:</strong> Enter the amount you plan to deposit each financial year (minimum ₹250, maximum ₹1,50,000).</li><li><strong>Girl's Age:</strong> Input the current age of your daughter. The account can be opened anytime from birth until she turns 10 years old.</li><li><strong>Interest Rate:</strong> Provide the current government-notified interest rate (typically ranges between 7.5% to 8.5% compounded annually).</li><li>Click the calculate button to instantly view your total deposits, accumulated interest, and the final maturity amount.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>What is the maximum duration for making deposits in SSY?</strong> Deposits are required to be made for a period of 15 years from the date of account opening. After 15 years, the account continues to earn interest until it matures at 21 years from opening.</li><li><strong>Can I make partial withdrawals from the SSY account?</strong> Yes, partial withdrawal up to 50% of the balance standing at the end of the preceding financial year is allowed once the girl turns 18 years old or passes the 10th standard, for higher education or marriage.</li><li><strong>Are the returns from SSY tax-free?</strong> Yes, SSY enjoys the 'EEE' (Exempt-Exempt-Exempt) tax status in India. The contributions qualify for Section 80C deductions, the interest earned is tax-free, and the maturity amount is completely tax-exempt.</li></ul>
+      <h2>Securing Your Daughter's Future with the Sukanya Samriddhi Yojana Calculator</h2><p>The Sukanya Samriddhi Yojana (SSY) is a government-backed small savings scheme designed to encourage parents to build a robust financial fund for their girl child's future education and marriage expenses. With attractive tax benefits and guaranteed returns, it stands out as one of the best long-term investment avenues in India. Our online Sukanya Samriddhi Yojana Calculator helps you instantly estimate the maturity value of your investments based on your current contributions and prevailing interest rates.</p><h2>How to Use the SSY Calculator Effectively</h2><p>Using our calculator is straightforward and requires just a few key inputs to project your savings accurately:</p><ul><li><strong>Annual Investment:</strong> Enter the amount you plan to deposit every year. You can invest anywhere from a minimum of ₹250 up to a maximum of ₹1,50,000 per financial year.</li><li><strong>Interest Rate:</strong> Input the current interest rate offered by the government (traditionally updated quarterly).</li><li><strong>Girl's Age:</strong> Provide the current age of your girl child to correctly determine the exact maturity year, as accounts mature 21 years from opening.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>What is the maximum duration for making deposits in SSY?</strong> Deposits can only be made for up to 15 years from the date of the account opening. However, the account remains active and continues to earn interest until it matures 21 years from opening.</li><li><strong>Are the returns from Sukanya Samriddhi Yojana tax-free?</strong> Yes, SSY falls under the Exempt-Exempt-Exempt (EEE) category. The deposits, the interest earned, and the final maturity amount are completely tax-free under Section 80C of the Income Tax Act.</li><li><strong>Can partial withdrawals be made from an SSY account?</strong> Yes, partial withdrawals up to 50% of the balance at the end of the preceding financial year are permitted once the girl child turns 18 or passes the 10th standard, specifically for higher education purposes.</li></ul>
     </div>
 
     <div class="related">
       <h3>More Free CalcBox Tools</h3>
-      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
-<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
-<a href="sip-calculator.html">SIP Calculator</a>
-<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+      <div id="related-box"><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
 <a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
 <a href="swp-calculator.html">SWP Calculator</a>
 <a href="ppf-calculator.html">PPF Calculator</a>
 <a href="epf-calculator.html">EPF Calculator</a>
 <a href="nps-calculator.html">NPS Calculator</a>
 <a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a></div>
+      <script src="/tools.js"></script>
     </div>
   </div>
 
-<footer>
-  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
-</footer>
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
 </body>
 </html>

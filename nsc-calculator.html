@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NSC Calculator | CalcBox</title>
   <meta name="description" content="Calculate National Savings Certificate maturity value" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="canonical" href="https://vercel.appnsc-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <meta property="og:image" content="https://vercel.app" />
-  <meta name="twitter:image" content="https://vercel.app" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta property="og:title" content="NSC Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate National Savings Certificate maturity value" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
     header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
-    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
     .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
     .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
       width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
@@ -42,10 +44,11 @@
 </head>
 <body>
   <header>
-<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
-  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
-  <span>Calc<span style="color:#d9530f;">Box</span></span>
-</a>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
   </header>
 
   <div class="container">
@@ -54,71 +57,163 @@
 
     <div class="tool-box">
       <!DOCTYPE html>
-<html lang="en">
+<html lang="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NSC Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #222222;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #1a365d;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333333;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .result-item span {
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .chart-container {
+            margin-top: 20px;
+            position: relative;
+            height: 250px;
+        }
+    </style>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px;">
-    <div style="max-width: 600px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-        <h1 style="color: #004080; text-align: center; margin-top: 0;">National Savings Certificate (NSC) Calculator</h1>
-        <p style="text-align: center; color: #555;">Calculate the maturity value and total interest earned on your NSC investments.</p>
-
-        <div style="margin-bottom: 20px;">
-            <label for="investment" style="display: block; font-weight: bold; margin-bottom: 5px;">Investment Amount (₹):</label>
-            <input type="number" id="investment" value="100000" min="1000" step="1000" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+<body>
+    <div class="container">
+        <h1>NSC Calculator</h1>
+        <div class="form-group">
+            <label for="investment">Investment Amount (₹)</label>
+            <input type="number" id="investment" value="100000" min="1000" step="100">
         </div>
-
-        <div style="margin-bottom: 20px;">
-            <label for="rate" style="display: block; font-weight: bold; margin-bottom: 5px;">Annual Interest Rate (% p.a.):</label>
-            <input type="number" id="rate" value="7.7" step="0.1" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+        <div class="form-group">
+            <label for="rate">Interest Rate (% per annum)</label>
+            <input type="number" id="rate" value="7.7" step="0.1" min="0">
         </div>
-
-        <div style="margin-bottom: 20px;">
-            <label for="years" style="display: block; font-weight: bold; margin-bottom: 5px;">Investment Tenure (Years):</label>
-            <select id="years" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
-                <option value="5" selected>5 Years (Standard NSC)</option>
+        <div class="form-group">
+            <label for="years">Investment Tenure (Years)</label>
+            <select id="years">
+                <option value="5" selected>5 Years (Standard)</option>
             </select>
         </div>
+        <button onclick="calculateNSC()">Calculate Maturity</button>
 
-        <button onclick="calculateNSC()" style="background-color: #004080; color: white; border: none; padding: 12px 20px; font-size: 16px; width: 100%; border-radius: 4px; cursor: pointer; font-weight: bold;">Calculate Maturity</button>
-
-        <div class="result-box" id="result" style="margin-top: 25px; padding: 20px; background-color: #e6f0fa; border-left: 5px solid #004080; border-radius: 4px; display: none;">
-            <h3 style="margin-top: 0; color: #004080;">Investment Summary</h3>
-            <p style="margin: 8px 0;"><strong>Principal Amount:</strong> <span id="res-principal">₹0</span></p>
-            <p style="margin: 8px 0;"><strong>Total Interest Earned:</strong> <span id="res-interest">₹0</span></p>
-            <p style="margin: 8px 0; font-size: 18px;"><strong>Maturity Value:</strong> <span id="res-total" style="color: #004080; font-weight: bold;">₹0</span></p>
+        <div class="result-box" id="result">
+            <div class="result-item">Invested Amount: <span id="res-invested">₹0</span></div>
+            <div class="result-item">Total Interest: <span id="res-interest">₹0</span></div>
+            <div class="result-item">Maturity Value: <span id="res-maturity">₹0</span></div>
+            <div class="chart-container">
+                <canvas id="nscChart"></canvas>
+            </div>
         </div>
     </div>
 
     <script>
-        function calculateNSC() {
-            const principal = parseFloat(document.getElementById('investment').value);
-            const rate = parseFloat(document.getElementById('rate').value);
-            const years = parseInt(document.getElementById('years').value);
+        let nscChart = null;
 
-            if (isNaN(principal) || principal <= 0) {
-                alert('Please enter a valid investment amount.');
-                return;
-            }
-            if (isNaN(rate) || rate < 0) {
-                alert('Please enter a valid interest rate.');
-                return;
-            }
+        function calculateNSC() {
+            const principal = parseFloat(document.getElementById('investment').value) || 0;
+            const rate = parseFloat(document.getElementById('rate').value) || 0;
+            const years = parseInt(document.getElementById('years').value) || 5;
 
             // NSC compounds interest annually
-            const maturityValue = principal * Math.pow((1 + rate / 100), years);
-            const totalInterest = maturityValue - principal;
+            let maturityValue = principal * Math.pow((1 + rate / 100), years);
+            let totalInterest = maturityValue - principal;
 
-            document.getElementById('res-principal').innerText = '₹ ' + principal.toLocaleString('en-IN', {maximumFractionDigits: 2});
+            document.getElementById('res-invested').innerText = '₹ ' + principal.toLocaleString('en-IN', {maximumFractionDigits: 2});
             document.getElementById('res-interest').innerText = '₹ ' + totalInterest.toLocaleString('en-IN', {maximumFractionDigits: 2});
-            document.getElementById('res-total').innerText = '₹ ' + maturityValue.toLocaleString('en-IN', {maximumFractionDigits: 2});
+            document.getElementById('res-maturity').innerText = '₹ ' + maturityValue.toLocaleString('en-IN', {maximumFractionDigits: 2});
 
-            document.getElementById('result').style.display = 'block';
+            updateChart(principal, totalInterest);
         }
 
-        // Run calculation on load for default values
+        function updateChart(invested, interest) {
+            const ctx = document.getElementById('nscChart').getContext('2d');
+            
+            if (nscChart) {
+                nscChart.destroy();
+            }
+
+            nscChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Principal Amount', 'Interest Earned'],
+                    datasets: [{
+                        data: [invested, interest],
+                        backgroundColor: ['#3b82f6', '#10b981'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Run calculation on load
         window.onload = calculateNSC;
     </script>
 </body>
@@ -133,49 +228,32 @@
       <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
     </div>
 
-<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
     <div class="guide">
-      <div>
-    <h2>Understanding the National Savings Certificate (NSC) Calculator</h2>
-    <p>The National Savings Certificate (NSC) is a fixed-income investment scheme backed by the Government of India. Designed to encourage low-to-mid-income investors to save while enjoying tax benefits, NSC currently has a lock-in period of 5 years. Our NSC Calculator helps you seamlessly estimate the growth of your investments by computing the annual compounding interest and displaying the final maturity value.</p>
-    
-    <h3>Key Benefits of Using Our NSC Calculator</h3>
-    <ul>
-        <li><strong>Accurate Compounding:</strong> NSC interest is compounded annually. Our tool applies the precise mathematical formula to project accurate returns.</li>
-        <li><strong>Financial Planning:</strong> Know your exact returns upfront to align your savings with long-term financial goals.</li>
-        <li><strong>Instant Results:</strong> Quick calculations help you compare different investment amounts and prevailing interest rates effortlessly.</li>
-    </ul>
-
-    <h3>Frequently Asked Questions (FAQs)</h3>
-    
-    <h4>1. What is the current interest rate for NSC?</h4>
-    <p>The Government of India reviews and announces NSC interest rates on a quarterly basis. You can update the rate field in our calculator to match the currently applicable sovereign rate.</p>
-
-    <h4>2. Is the interest earned on NSC taxable?</h4>
-    <p>Yes, the interest accrued annually is taxable according to your income tax slab. However, the interest for the first four years is deemed reinvested and qualifies for Section 80C deductions, while the final year's interest is taxable only at maturity.</p>
-    
-    <h4>3. Can I prematurely withdraw from an NSC scheme?</h4>
-    <p>Generally, NSC certificates cannot be encashed before the 5-year maturity period except under specific circumstances such as the death of the holder, forfeiture by a pledgee, or via an explicit court order.</p>
-</div>
+      <h2>Understanding National Savings Certificate (NSC)</h2><p>The National Savings Certificate (NSC) is a fixed-income investment scheme backed by the Government of India. It is designed to encourage small to mid-income investors to save while enjoying tax benefits. Our online NSC Calculator helps you easily project the growth of your investments over the mandatory lock-in period.</p><h2>How NSC Returns Are Calculated</h2><p>NSC operates on an annual compounding interest mechanism. Unlike traditional cumulative deposits where interest is paid out periodically, the interest on NSC is compounded annually and reinvested automatically. This means your returns earn further interest every year, maximizing your wealth accumulation by the end of the 5-year tenure.</p><ul><li><strong>Safe Investment:</strong> Backed by the government, ensuring zero credit risk.</li><li><strong>Tax Savings:</strong> Investments up to ₹1.5 lakh per annum qualify for deductions under Section 80C of the Income Tax Act.</li><li><strong>Accessible Entry:</strong> You can start investing with a minimum amount of just ₹100, with no maximum limit.</li></ul><h2>Frequently Asked Questions (FAQs)</h2><h3>1. What is the current lock-in period for NSC?</h3><p>The National Savings Certificate comes with a mandatory lock-in period of 5 years. Premature withdrawal is generally not permitted except under specific conditions like the death of the holder or a court order.</p><h3>2. Is the interest earned on NSC taxable?</h3><p>While the interest compounds annually and is deemed reinvested—qualifying for Section 80C benefits in the first four years—the interest accrued in the final year is taxable according to your applicable slab rate.</p><h3>3. Can Hindu Undivided Families (HUF) or NRI invest in NSC?</h3><p>Resident individuals and trusts can invest in NSC. However, Non-Resident Indians (NRIs) and Hindu Undivided Families (HUFs) are not eligible to purchase new National Savings Certificates.</p>
     </div>
 
     <div class="related">
       <h3>More Free CalcBox Tools</h3>
-      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
-<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
-<a href="sip-calculator.html">SIP Calculator</a>
-<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+      <div id="related-box"><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
 <a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
 <a href="swp-calculator.html">SWP Calculator</a>
 <a href="ppf-calculator.html">PPF Calculator</a>
 <a href="epf-calculator.html">EPF Calculator</a>
 <a href="nps-calculator.html">NPS Calculator</a>
 <a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a></div>
+      <script src="/tools.js"></script>
     </div>
   </div>
 
-<footer>
-  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
-</footer>
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
 </body>
 </html>

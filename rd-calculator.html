@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recurring Deposit Calculator | CalcBox</title>
   <meta name="description" content="Calculate recurring deposit maturity amount for monthly deposits" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="canonical" href="https://vercel.apprd-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <meta property="og:image" content="https://vercel.app" />
-  <meta name="twitter:image" content="https://vercel.app" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta property="og:title" content="Recurring Deposit Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate recurring deposit maturity amount for monthly deposits" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
     header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
-    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
     .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
     .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
       width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
@@ -42,10 +44,11 @@
 </head>
 <body>
   <header>
-<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
-  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
-  <span>Calc<span style="color:#d9530f;">Box</span></span>
-</a>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
   </header>
 
   <div class="container">
@@ -63,24 +66,22 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background-color: #f8f9fa;
-      color: #212529;
+      background-color: #ffffff;
+      color: #333333;
       margin: 0;
       padding: 20px;
     }
     .container {
       max-width: 600px;
       margin: 0 auto;
-      background: #ffffff;
+      background: #f9f9f9;
       padding: 30px;
       border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
     h1 {
-      font-size: 24px;
-      margin-bottom: 20px;
-      color: #0d6efd;
       text-align: center;
+      color: #1a73e8;
     }
     .form-group {
       margin-bottom: 20px;
@@ -89,62 +90,57 @@
       display: block;
       margin-bottom: 8px;
       font-weight: bold;
-      color: #495057;
+      color: #444444;
     }
     input, select {
       width: 100%;
       padding: 10px;
-      border: 1px solid #ced4da;
+      box-sizing: border-box;
+      border: 1px solid #cccccc;
       border-radius: 4px;
       font-size: 16px;
-      box-sizing: border-box;
-    }
-    input:focus, select:focus {
-      border-color: #86b7fe;
-      outline: 0;
-      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
     }
     button {
-      background-color: #0d6efd;
+      width: 100%;
+      padding: 12px;
+      background-color: #1a73e8;
       color: white;
       border: none;
-      padding: 12px;
-      width: 100%;
-      font-size: 16px;
       border-radius: 4px;
+      font-size: 16px;
       cursor: pointer;
       font-weight: bold;
     }
     button:hover {
-      background-color: #0b5ed7;
+      background-color: #1557b0;
     }
     .result-box {
       margin-top: 25px;
       padding: 20px;
-      background-color: #e9ecef;
-      border-radius: 6px;
-      font-size: 16px;
-      line-height: 1.5;
+      background: #eef2f5;
+      border-radius: 4px;
+      border-left: 5px solid #1a73e8;
     }
-    .result-item {
+    .result-row {
       display: flex;
       justify-content: space-between;
       margin-bottom: 10px;
+      font-size: 16px;
     }
-    .result-item:last-child {
-      margin-bottom: 0;
+    .result-row span:last-child {
+      font-weight: bold;
     }
     .chart-container {
       margin-top: 20px;
       position: relative;
       height: 250px;
-      width: 100%;
     }
   </style>
 </head>
 <body>
+
   <div class="container">
-    <h1>Recurring Deposit (RD) Calculator</h1>
+    <h1>Recurring Deposit Calculator</h1>
     
     <div class="form-group">
       <label for="monthlyInvestment">Monthly Deposit Amount ($)</label>
@@ -157,8 +153,8 @@
     </div>
 
     <div class="form-group">
-      <label for="tenureYears">Tenure (Years)</label>
-      <input type="number" id="tenureYears" value="5" min="1" max="30" step="1">
+      <label for="timePeriod">Time Period (Years)</label>
+      <input type="number" id="timePeriod" value="5" min="1" max="50" step="1">
     </div>
 
     <div class="form-group">
@@ -169,12 +165,13 @@
       </select>
     </div>
 
-    <button type="button" id="calculateBtn">Calculate Maturity</button>
+    <button onclick="calculateRD()">Calculate Maturity</button>
 
     <div class="result-box" id="result">
-      <div class="result-item"><span>Total Invested Amount:</span> <strong id="investedOutput">$0</strong></div>
-      <div class="result-item"><span>Total Interest Earned:</span> <strong id="interestOutput">$0</strong></div>
-      <div class="result-item"><span>Maturity Value:</span> <strong id="maturityOutput">$0</strong></div>
+      <div class="result-row"><span>Total Invested Amount:</span> <span id="resInvested">$0.00</span></div>
+      <div class="result-row"><span>Total Interest Earned:</span> <span id="resInterest">$0.00</span></div>
+      <div class="result-row"><span>Maturity Amount:</span> <span id="resMaturity">$0.00</span></div>
+      
       <div class="chart-container">
         <canvas id="rdChart"></canvas>
       </div>
@@ -182,15 +179,19 @@
   </div>
 
   <script>
-    let rdChartInstance = null;
+    let rdChart = null;
 
     function calculateRD() {
-      const P = parseFloat(document.getElementById('monthlyInvestment').value) || 0;
-      const annualRate = parseFloat(document.getElementById('annualRate').value) || 0;
-      const years = parseInt(document.getElementById('tenureYears').value) || 0;
-      const compoundingFreq = parseInt(document.getElementById('compoundingFreq').value) || 4;
+      const P = parseFloat(document.getElementById('monthlyInvestment').value);
+      const annualRate = parseFloat(document.getElementById('annualRate').value);
+      const years = parseFloat(document.getElementById('timePeriod').value);
+      const n = parseInt(document.getElementById('compoundingFreq').value);
 
-      const n = compoundingFreq;
+      if (isNaN(P) || isNaN(annualRate) || isNaN(years) || P <= 0 || annualRate <= 0 || years <= 0) {
+        alert('Please enter valid positive numbers for all fields.');
+        return;
+      }
+
       const r = annualRate / 100;
       const totalMonths = years * 12;
       const totalInvested = P * totalMonths;
@@ -198,41 +199,42 @@
       let maturityAmount = 0;
 
       if (n === 4) {
-        // Standard Quarterly Compounding Formula for RD
-        // M = P * n * [ (1 + r/n)^(n*t) - 1 ] / [ 1 - (1 + r/n)^(-n/12) ] -> Simplified approx iteration or standard formula
-        // Standard approximation formula used by banks:
-        for (let m = 1; m <= totalMonths; m++) {
-          const tRemaining = (totalMonths - m + 1) / 12;
-          maturityAmount += P * Math.pow(1 + r / n, n * tRemaining);
+        for (let i = 0; i < totalMonths; i++) {
+          const t = (totalMonths - i) / 12;
+          const amount = P * Math.pow(1 + r / 4, 4 * t);
+          maturityAmount += amount;
         }
       } else {
-        for (let m = 1; m <= totalMonths; m++) {
-          const tRemaining = (totalMonths - m + 1) / 12;
-          maturityAmount += P * Math.pow(1 + r / 12, 12 * tRemaining);
+        for (let i = 0; i < totalMonths; i++) {
+          const t = (totalMonths - i) / 12;
+          const amount = P * Math.pow(1 + r / 12, 12 * t);
+          maturityAmount += amount;
         }
       }
 
       const totalInterest = maturityAmount - totalInvested;
 
-      document.getElementById('investedOutput').textContent = '$' + totalInvested.toFixed(2);
-      document.getElementById('interestOutput').textContent = '$' + totalInterest.toFixed(2);
-      document.getElementById('maturityOutput').textContent = '$' + maturityAmount.toFixed(2);
+      document.getElementById('resInvested').textContent = '$' + totalInvested.toFixed(2);
+      document.getElementById('resInterest').textContent = '$' + totalInterest.toFixed(2);
+      document.getElementById('resMaturity').textContent = '$' + maturityAmount.toFixed(2);
 
       updateChart(totalInvested, totalInterest);
     }
 
     function updateChart(invested, interest) {
       const ctx = document.getElementById('rdChart').getContext('2d');
-      if (rdChartInstance) {
-        rdChartInstance.destroy();
+      
+      if (rdChart) {
+        rdChart.destroy();
       }
-      rdChartInstance = new Chart(ctx, {
+
+      rdChart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-          labels: ['Total Invested', 'Interest Earned'],
+          labels: ['Total Invested', 'Total Interest'],
           datasets: [{
             data: [invested, interest],
-            backgroundColor: ['#0d6efd', '#198754']
+            backgroundColor: ['#1a73e8', '#34a853']
           }]
         },
         options: {
@@ -247,8 +249,9 @@
       });
     }
 
-    document.getElementById('calculateBtn').addEventListener('click', calculateRD);
-    window.onload = calculateRD;
+    window.onload = function() {
+      calculateRD();
+    };
   </script>
 </body>
 </html>
@@ -262,28 +265,32 @@
       <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
     </div>
 
-<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
     <div class="guide">
-      <h2>Master Your Savings with Our Recurring Deposit Calculator</h2><p>A Recurring Deposit (RD) is a unique term deposit offered by financial institutions that allows individuals to systematically save a fixed amount every month. Our intuitive Recurring Deposit Calculator helps you accurately project your wealth accumulation, empowering you to make informed financial decisions without complex manual math.</p><h3>Why Use a Recurring Deposit?</h3><ul><li><strong>Disciplined Saving:</strong> Automatically set aside a fixed portion of your monthly income to build a robust financial cushion.</li><li><strong>Guaranteed Returns:</strong> Unlike equity-based investments, RDs offer locked-in interest rates unaffected by market volatility.</li><li><strong>Flexibility:</strong> Choose tenure lengths spanning from a few months up to several years matching your personal financial milestones.</li></ul><h3>Frequently Asked Questions</h3><ul><li><strong>How is RD interest calculated?</strong> RD interest is typically compounded quarterly, meaning the interest earned is added to the principal at the end of every quarter to generate further returns.</li><li><strong>Can I withdraw my recurring deposit before maturity?</strong> Most financial institutions permit premature withdrawals, though a nominal penalty fee may apply, and interest rates might be adjusted to the duration the funds actually stayed deposited.</li><li><strong>Is the interest earned on an RD taxable?</strong> Yes, the interest earned on recurring deposits is generally added to your annual income and taxed according to your applicable income tax slab rates.</li></ul>
+      <h2>Understanding the Recurring Deposit (RD) Calculator</h2><p>A Recurring Deposit (RD) is a popular financial instrument that allows individuals to build a corpus through systematic monthly investments over a fixed tenure. Our Recurring Deposit Calculator simplifies the complex math behind compound interest, helping you forecast your total savings and earnings accurately.</p><h2>How to Use the Calculator</h2><ul><li><strong>Monthly Deposit Amount:</strong> Enter the sum of money you plan to deposit every single month.</li><li><strong>Annual Interest Rate:</strong> Input the expected annual percentage rate offered by your bank or financial institution.</li><li><strong>Time Period:</strong> Specify the duration of the recurring deposit in years.</li><li><strong>Compounding Frequency:</strong> Choose whether the interest compounds monthly or quarterly.</li><li>Click the calculate button to instantly view your total invested capital, accumulated interest, and the final maturity amount, accompanied by a visual breakdown chart.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>What is a recurring deposit?</strong> A recurring deposit is a special kind of term deposit where an investor makes regular monthly deposits into an account, earning a fixed rate of interest until maturity.</li><li><strong>How is RD interest calculated?</strong> RD interest is generally compounded quarterly or monthly, depending on the financial institution's policy, and is calculated on the reducing balance or cumulative deposit method over the tenure.</li><li><strong>Can I withdraw my recurring deposit early?</strong> Most banks allow premature withdrawal of a recurring deposit, though it may be subject to a minor penalty fee and a slightly lower interest rate for the period the deposit was actually held.</li></ul>
     </div>
 
     <div class="related">
       <h3>More Free CalcBox Tools</h3>
-      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
-<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
-<a href="sip-calculator.html">SIP Calculator</a>
-<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+      <div id="related-box"><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
 <a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
 <a href="swp-calculator.html">SWP Calculator</a>
 <a href="ppf-calculator.html">PPF Calculator</a>
 <a href="epf-calculator.html">EPF Calculator</a>
 <a href="nps-calculator.html">NPS Calculator</a>
 <a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a></div>
+      <script src="/tools.js"></script>
     </div>
   </div>
 
-<footer>
-  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
-</footer>
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
 </body>
 </html>
