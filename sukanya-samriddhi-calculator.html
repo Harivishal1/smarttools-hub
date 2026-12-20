@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sukanya Samriddhi Yojana Calculator | CalcBox</title>
+  <meta name="description" content="Estimate SSY maturity amount for your girl child account" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>Sukanya Samriddhi Yojana Calculator</h1>
+    <p style="color: var(--muted);">Estimate SSY maturity amount for your girl child account</p>
+
+    <div class="tool-box">
+      <div class="container">
+    <h1>Sukanya Samriddhi Yojana (SSY) Calculator</h1>
+    <p>Estimate the maturity amount and total interest earned for your girl child's SSY account.</p>
+    
+    <div class="form-group">
+        <label for="yearlyDeposit">Annual Deposit (₹)</label>
+        <input type="number" id="yearlyDeposit" value="50000" min="250" max="150000" step="50">
+    </div>
+    
+    <div class="form-group">
+        <label for="girlAge">Girl's Age (Years)</label>
+        <input type="number" id="girlAge" value="5" min="0" max="10" step="1">
+    </div>
+    
+    <div class="form-group">
+        <label for="interestRate">Interest Rate (% per annum)</label>
+        <input type="number" id="interestRate" value="8.2" min="1" max="15" step="0.1">
+    </div>
+    
+    <button onclick="calculateSSY()">Calculate Maturity</button>
+    
+    <div class="result-box" id="result"></div>
+</div>
+
+<script>
+function calculateSSY() {
+    const yearlyDeposit = parseFloat(document.getElementById('yearlyDeposit').value);
+    const girlAge = parseInt(document.getElementById('girlAge').value);
+    const annualRate = parseFloat(document.getElementById('interestRate').value);
+    
+    const resultDiv = document.getElementById('result');
+    
+    if (isNaN(yearlyDeposit) || yearlyDeposit < 250 || yearlyDeposit > 150000) {
+        resultDiv.innerHTML = '<p style="color: red;">Please enter an annual deposit between ₹250 and ₹1,50,000.</p>';
+        return;
+    }
+    
+    if (isNaN(girlAge) || girlAge < 0 || girlAge > 10) {
+        resultDiv.innerHTML = '<p style="color: red;">Girl\'s age must be between 0 and 10 years for account opening.</p>';
+        return;
+    }
+
+    if (isNaN(annualRate) || annualRate <= 0) {
+        resultDiv.innerHTML = '<p style="color: red;">Please enter a valid interest rate.</p>';
+        return;
+    }
+
+    let balance = 0;
+    let totalDeposited = 0;
+    const maxDepositYears = 15;
+    const maturityYears = 21;
+    
+    for (let year = 1; year <= maturityYears; year++) {
+        if (year <= maxDepositYears) {
+            balance += yearlyDeposit;
+            totalDeposited += yearlyDeposit;
+        }
+        let interest = balance * (annualRate / 100);
+        balance += interest;
+    }
+    
+    const totalInterest = balance - totalDeposited;
+    
+    resultDiv.innerHTML = `
+        <h3>Calculation Summary</h3>
+        <p><strong>Total Deposited:</strong> ₹${Math.round(totalDeposited).toLocaleString('en-IN')}</p>
+        <p><strong>Total Interest Gained:</strong> ₹${Math.round(totalInterest).toLocaleString('en-IN')}</p>
+        <p><strong>Estimated Maturity Amount:</strong> ₹${Math.round(balance).toLocaleString('en-IN')}</p>
+    `;
+}
+
+window.onload = calculateSSY;
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Securing Your Daughter's Future with the Sukanya Samriddhi Yojana Calculator</h2><p>The Sukanya Samriddhi Yojana (SSY) is a government-backed small savings scheme in India designed specifically for the welfare of the girl child. Part of the 'Beti Bachao Beti Padhao' campaign, it offers attractive interest rates and tax benefits. Our online SSY Calculator helps parents and guardians estimate the future value of their investments over the mandatory 21-year tenure.</p><h2>How to Use the SSY Calculator</h2><p>Using this calculator is simple and straightforward. Follow these steps:</p><ul><li><strong>Annual Deposit:</strong> Enter the amount you plan to deposit each financial year (minimum ₹250, maximum ₹1,50,000).</li><li><strong>Girl's Age:</strong> Input the current age of your daughter. The account can be opened anytime from birth until she turns 10 years old.</li><li><strong>Interest Rate:</strong> Provide the current government-notified interest rate (typically ranges between 7.5% to 8.5% compounded annually).</li><li>Click the calculate button to instantly view your total deposits, accumulated interest, and the final maturity amount.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>What is the maximum duration for making deposits in SSY?</strong> Deposits are required to be made for a period of 15 years from the date of account opening. After 15 years, the account continues to earn interest until it matures at 21 years from opening.</li><li><strong>Can I make partial withdrawals from the SSY account?</strong> Yes, partial withdrawal up to 50% of the balance standing at the end of the preceding financial year is allowed once the girl turns 18 years old or passes the 10th standard, for higher education or marriage.</li><li><strong>Are the returns from SSY tax-free?</strong> Yes, SSY enjoys the 'EEE' (Exempt-Exempt-Exempt) tax status in India. The contributions qualify for Section 80C deductions, the interest earned is tax-free, and the maturity amount is completely tax-exempt.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+<a href="sip-calculator.html">SIP Calculator</a>
+<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>

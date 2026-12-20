@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Office MIS Calculator | CalcBox</title>
+  <meta name="description" content="Calculate monthly income from Post Office Monthly Income Scheme" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>Post Office MIS Calculator</h1>
+    <p style="color: var(--muted);">Calculate monthly income from Post Office Monthly Income Scheme</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Office MIS Calculator</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f6f8; color: #333; margin: 0; padding: 20px;">
+    <div style="max-width: 600px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <h1 style="color: #004085; text-align: center; margin-top: 0;">Post Office MIS Calculator</h1>
+        <p style="text-align: center; color: #666;">Calculate your monthly income from the Post Office Monthly Income Scheme.</p>
+
+        <div style="margin-bottom: 20px;">
+            <label for="investment" style="display: block; font-weight: bold; margin-bottom: 5px;">Total Investment Amount (₹):</label>
+            <input type="number" id="investment" placeholder="e.g. 500000" min="1000" max="900000" step="1000" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+            <small style="color: #666; display: block; margin-top: 5px;">Min: ₹1,000 | Max: ₹9,000,000 (Single) / ₹1,500,000 (Joint)</small>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="interestRate" style="display: block; font-weight: bold; margin-bottom: 5px;">Annual Interest Rate (%):</label>
+            <input type="number" id="interestRate" value="7.4" step="0.1" style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;" readonly>
+            <small style="color: #666; display: block; margin-top: 5px;">Current prevailing POMIS interest rate.</small>
+        </div>
+
+        <button onclick="calculateMIS()" style="background-color: #007bff; color: white; border: none; padding: 12px 20px; width: 100%; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold;">Calculate Monthly Income</button>
+
+        <div class="result-box" id="result" style="margin-top: 25px; padding: 20px; background-color: #e9ecef; border-radius: 6px; display: none;">
+            <h3 style="margin-top: 0; color: #004085;">Calculation Results</h3>
+            <p style="margin: 8px 0;"><strong>Monthly Interest Payout:</strong> <span id="monthlyIncome">₹0</span></p>
+            <p style="margin: 8px 0;"><strong>Total Interest Earned (5 Years):</strong> <span id="totalInterest">₹0</span></p>
+            <p style="margin: 8px 0;"><strong>Total Maturity Amount:</strong> <span id="maturityAmount">₹0</span></p>
+        </div>
+    </div>
+
+    <script>
+        function calculateMIS() {
+            const investmentInput = document.getElementById('investment').value;
+            const investment = parseFloat(investmentInput);
+            const rate = parseFloat(document.getElementById('interestRate').value);
+            const resultBox = document.getElementById('result');
+
+            if (isNaN(investment) || investment < 1000) {
+                alert('Please enter a valid investment amount of at least ₹1,000.');
+                resultBox.style.display = 'none';
+                return;
+            }
+
+            if (investment > 900000) {
+                // Warning for single account limit, but calculating regardless
+            }
+
+            // Annual Interest = Investment * Rate / 100
+            // Monthly Interest = Annual Interest / 12
+            const annualInterest = investment * (rate / 100);
+            const monthlyIncome = annualInterest / 12;
+            const totalInterest = annualInterest * 5;
+            const maturityAmount = investment + totalInterest;
+
+            document.getElementById('monthlyIncome').innerText = '₹ ' + monthlyIncome.toFixed(2);
+            document.getElementById('totalInterest').innerText = '₹ ' + totalInterest.toFixed(2);
+            document.getElementById('maturityAmount').innerText = '₹ ' + maturityAmount.toFixed(2);
+
+            resultBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <div>
+    <h2>Understanding the Post Office Monthly Income Scheme (POMIS)</h2>
+    <p>The Post Office Monthly Income Scheme is a popular government-backed small savings option designed for investors seeking a safe, fixed, and regular monthly income. It is ideal for retirees or conservative investors who want predictable returns without exposure to market risks.</p>
+    
+    <h3>Key Benefits of Using Our MIS Calculator</h3>
+    <ul>
+        <li><strong>Instant Estimation:</strong> Quickly determine your guaranteed monthly payouts based on the latest interest rates.</li>
+        <li><strong>Financial Planning:</strong> Plan your monthly household expenses or cash flows effectively.</li>
+        <li><strong>Zero Risk:</strong> Understand your exact returns backed by sovereign guarantee.</li>
+    </ul>
+
+    <h3>Frequently Asked Questions</h3>
+    <p><strong>1. What is the current interest rate for the Post Office MIS?</strong><br>The interest rate is subject to change quarterly by the Ministry of Finance. Our calculator defaults to the latest prevailing rate.</p>
+    
+    <p><strong>2. What is the maximum investment limit?</strong><br>The maximum investment limit is ₹9 Lakhs for a single account and ₹15 Lakhs for a joint account.</p>
+
+    <p><strong>3. Can I withdraw my principal before 5 years?</strong><br>The maturity period for POMIS is 5 years. Premature withdrawal is permitted after 1 year with a nominal deduction from the principal amount.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+<a href="sip-calculator.html">SIP Calculator</a>
+<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>
