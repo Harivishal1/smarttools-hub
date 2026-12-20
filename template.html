@@ -5,36 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{TITLE}} | SmartTools Hub</title>
   <meta name="description" content="{{DESCRIPTION}}" />
-    <style>
+  <style>
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
     header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     header a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.2rem; }
-    .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
     .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
-    .tool-box { background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
-    input, select, button { width: 100%; padding: 0.75rem; margin: 0.5rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 1rem; box-sizing: border-box; }
-    input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
-    button { background: var(--accent); color: #ffffff; font-weight: 600; cursor: pointer; border: none; transition: background 0.2s; }
-    button:hover { background: #1d4ed8; }
-    .result-box { background: #eff6ff; color: #1e3a8a; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1rem; font-size: 1.1rem; font-weight: 500; }
-    .guide { margin-top: 2.5rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
     .related { margin-top: 2rem; }
     .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
-    .related a:hover { background: #eff6ff; border-color: var(--accent); }
     footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
   </style>
 </head>
 <body>
   <header>
     <a href="index.html">⚡ SmartTools Hub</a>
-    <a href="index.html" style="font-size:0.9rem; color:#94a3b8;">All Tools →</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569;">All Tools →</a>
   </header>
 
   <div class="container">
-    <!-- TOP AD SLOT (Paste AdSense / Monetag script here later) -->
     <div class="ad-slot">Advertisement Space</div>
-
     <h1>{{TITLE}}</h1>
     <p style="color: var(--muted);">{{DESCRIPTION}}</p>
 
@@ -42,7 +49,6 @@
       {{TOOL_HTML_AND_JS}}
     </div>
 
-    <!-- MIDDLE AD SLOT -->
     <div class="ad-slot">Advertisement Space</div>
 
     <div class="guide">
