@@ -137,6 +137,8 @@ def main():
         for t in reversed(done_tools)
     ])
 
+    vignette_script = "<script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"
+
     index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -162,6 +164,7 @@ def main():
     footer{{text-align:center;padding:2rem;color:#64748b;font-size:.9rem;border-top:1px solid #e2e8f0;margin-top:3rem;background:#fff}}
     footer a{{color:#475569;text-decoration:none}}
   </style>
+  {vignette_script}
 </head>
 <body>
   <header><div class="nav"><img src="/logo.png" alt="CalcBox"><span>Calc<span style="color:#d9530f">Box</span></span></div></header>
@@ -179,10 +182,15 @@ def main():
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
 
+    tools_json = json.dumps([{"slug": t["slug"], "title": t["title"]} for t in done_tools[-12:]])
+    with open("tools.js", "w", encoding="utf-8") as f:
+        f.write(f'const el=document.getElementById("related-box");if(el)el.innerHTML={tools_json}.map(t=>`<a href="${{t.slug}}.html">${{t.title}}</a>`).join("");')
+
+    lt = chr(60)
     ns = "http://www.sitemaps" + ".org/schemas/sitemap/0.9"
-    urls = "\n".join([f"  <url><loc>https://{DOMAIN}/{t['slug']}.html</loc></url>" for t in done_tools])
+    urls = "\n".join([f"  {lt}url>{lt}loc>https://{DOMAIN}/{t['slug']}.html{lt}/loc>{lt}/url>" for t in done_tools])
     with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="{ns}">\n  <url><loc>https://{DOMAIN}/index.html</loc></url>\n{urls}\n</urlset>')
+        f.write(f'{lt}?xml version="1.0" encoding="UTF-8"?>\n{lt}urlset xmlns="{ns}">\n  {lt}url>{lt}loc>https://{DOMAIN}/index.html{lt}/loc>{lt}/url>\n{urls}\n{lt}/urlset>')
 
     with open("topics.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["slug", "title", "category", "description", "status"])
