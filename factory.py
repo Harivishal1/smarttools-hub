@@ -91,23 +91,23 @@ def main():
 
     cards_html = "\n".join(
         [
-            f'<div style="background:#1e293b;padding:1.2rem;border-radius:10px;margin-bottom:1rem;">'
-            f'<span style="color:#38bdf8;font-size:0.8rem;font-weight:700;">{t["category"].upper()}</span>'
-            f'<h3 style="margin:0.3rem 0;"><a href="{t["slug"]}.html" style="color:#f8fafc;text-decoration:none;">{t["title"]}</a></h3>'
-            f'<p style="color:#94a3b8;margin:0;font-size:0.95rem;">{t["description"]}</p></div>'
+            f'<div style="background:#ffffff;padding:1.25rem;border-radius:10px;margin-bottom:1rem;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(15,23,42,0.04);">'
+            f'<span style="color:#2563eb;font-size:0.75rem;font-weight:700;letter-spacing:0.05em;">{t["category"].upper()}</span>'
+            f'<h3 style="margin:0.35rem 0;"><a href="{t["slug"]}.html" style="color:#0f172a;text-decoration:none;">{t["title"]}</a></h3>'
+            f'<p style="color:#475569;margin:0;font-size:0.95rem;">{t["description"]}</p></div>'
             for t in reversed(done_tools)
         ]
     )
     index_html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>SmartTools Hub - Free Online Calculators & Utilities</title></head>
-<body style="font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:2rem;">
-<div style="max-width:900px;margin:auto;">
-<h1>⚡ SmartTools Hub</h1><p style="color:#94a3b8;">Free instant calculators, converters, and utilities updated daily ({len(done_tools)} live tools).</p>
+<body style="font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:0;">
+<header style="background:#ffffff;padding:1.2rem 2rem;border-bottom:1px solid #e2e8f0;">
+<div style="max-width:900px;margin:auto;font-weight:800;font-size:1.3rem;color:#2563eb;">⚡ SmartTools Hub</div></header>
+<div style="max-width:900px;margin:2rem auto;padding:0 1rem;">
+<h1 style="margin-bottom:0.5rem;">Free Online Calculators & Utilities</h1>
+<p style="color:#475569;margin-top:0;">Fast, free, browser-based tools updated daily ({len(done_tools)} live tools).</p>
 <div style="margin-top:2rem;">{cards_html}</div></div></body></html>"""
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(index_html)
-
     sitemap_ns = "http://www.sitemaps" + ".org/schemas/sitemap/0.9"
     sitemap_urls = "\n".join(
         [f"  <url><loc>https://{DOMAIN}/{t['slug']}.html</loc></url>" for t in done_tools]
