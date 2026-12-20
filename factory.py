@@ -144,6 +144,15 @@ def main():
     )
     index_html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CalcBox - Free Online Calculators & Utilities</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+<link rel="apple-touch-icon" href="/logo.png" />
+<meta property="og:title" content="CalcBox - Free Online Calculators & Utilities" />
+<meta property="og:description" content="Fast, free, browser-based calculators and utilities updated daily." />
+<meta property="og:image" content="https://vercel.app" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://vercel.app" />
+</head>
 <title>CalcBox - Free Online Calculators & Utilities</title></head>
 <body style="font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:0;">
 <header style="background:#ffffff;padding:1.2rem 2rem;border-bottom:1px solid #e2e8f0;">
