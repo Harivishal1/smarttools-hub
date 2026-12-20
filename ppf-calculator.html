@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPF Calculator | CalcBox</title>
+  <meta name="description" content="Calculate Public Provident Fund maturity amount and interest earned" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>PPF Calculator</h1>
+    <p style="color: var(--muted);">Calculate Public Provident Fund maturity amount and interest earned</p>
+
+    <div class="tool-box">
+      <div>
+    <label for="annualInvestment">Annual Investment (₹):</label>
+    <input type="number" id="annualInvestment" value="150000" min="500" max="150000" step="500">
+
+    <label for="interestRate">Annual Interest Rate (%):</label>
+    <input type="number" id="interestRate" value="7.1" min="1" max="15" step="0.1">
+
+    <label for="timePeriod">Time Period (Years):</label>
+    <input type="number" id="timePeriod" value="15" min="15" max="50" step="1">
+
+    <button onclick="calculatePPF()">Calculate Maturity</button>
+
+    <div class="result-box" id="result"></div>
+
+    <script>
+        function calculatePPF() {
+            const p = parseFloat(document.getElementById('annualInvestment').value);
+            const r = parseFloat(document.getElementById('interestRate').value) / 100;
+            let n = parseInt(document.getElementById('timePeriod').value);
+
+            if (isNaN(p) || isNaN(r) || isNaN(n) || p <= 0 || n < 15) {
+                document.getElementById('result').innerHTML = '<p style="color: red;">Please enter valid inputs. Minimum investment is ₹500 and minimum time period is 15 years.</p>';
+                return;
+            }
+
+            let totalInvestment = 0;
+            let totalInterest = 0;
+            let balance = 0;
+
+            for (let i = 1; i <= n; i++) {
+                totalInvestment += p;
+                balance = (balance + p) * (1 + r);
+            }
+
+            totalInterest = balance - totalInvestment;
+
+            document.getElementById('result').innerHTML = 
+                '<h3>PPF Calculation Results</h3>' +
+                '<p><strong>Total Investment:</strong> ₹' + Math.round(totalInvestment).toLocaleString('en-IN') + '</p>' +
+                '<p><strong>Total Interest Earned:</strong> ₹' + Math.round(totalInterest).toLocaleString('en-IN') + '</p>' +
+                '<p><strong>Maturity Amount:</strong> ₹' + Math.round(balance).toLocaleString('en-IN') + '</p>';
+        }
+
+        // Run initial calculation on load
+        calculatePPF();
+    </script>
+</div>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <div>
+    <h2>Understanding the Public Provident Fund (PPF) Calculator</h2>
+    <p>The Public Provident Fund (PPF) is a popular long-term savings and tax-saving scheme in India backed by the government. Our PPF Calculator helps you estimate the growth of your investments over a 15-year period (or more), showing the power of compounding interest on your annual savings.</p>
+
+    <h2>How It Works & Key Formula</h2>
+    <p>PPF interest is calculated annually, compounded yearly, but applied on a monthly minimum balance basis (specifically between the 5th and the end of the month). The maturity amount formula is:</p>
+    <p><code>F = P * [({(1 + i)^n} - 1) / i]</code></p>
+    <ul>
+        <li><strong>F:</strong> Maturity amount</li>
+        <li><strong>P:</strong> Annual installment</li>
+        <li><strong>i:</strong> Annual rate of interest divided by 100</li>
+        <li><strong>n:</strong> Total number of years (minimum 15)</li>
+    </ul>
+
+    <h2>Frequently Asked Questions (FAQs)</h2>
+    <ul>
+        <li>
+            <strong>What is the maximum amount I can invest in PPF per financial year?</strong>
+            <p>The current maximum investment limit in a PPF account is ₹1,50,000 per financial year, while the minimum is ₹500.</p>
+        </li>
+        <li>
+            <strong>Can the PPF tenure be extended beyond 15 years?</strong>
+            <p>Yes, upon completing the initial 15 years, you can extend your PPF account in blocks of 5 years indefinitely, with or without making additional contributions.</p>
+        </li>
+        <li>
+            <strong>Is the PPF maturity amount tax-free?</strong>
+            <p>Yes, PPF falls under the Exempt-Exempt-Exempt (EEE) category. Your contributions qualify for tax deductions under Section 80C, the interest earned is completely tax-free, and the final maturity amount is also 100% tax-exempt.</p>
+        </li>
+    </ul>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+<a href="sip-calculator.html">SIP Calculator</a>
+<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>

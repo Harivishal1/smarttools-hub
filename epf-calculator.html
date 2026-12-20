@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPF Calculator | CalcBox</title>
+  <meta name="description" content="Estimate Employees Provident Fund corpus at retirement" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>EPF Calculator</h1>
+    <p style="color: var(--muted);">Estimate Employees Provident Fund corpus at retirement</p>
+
+    <div class="tool-box">
+      <div>
+  <label for="basicSalary">Basic Salary + Dearness Allowance (Monthly):</label>
+  <input type="number" id="basicSalary" value="25000" min="0" step="500">
+
+  <label for="age">Current Age:</label>
+  <input type="number" id="age" value="25" min="18" max="58">
+
+  <label for="retirementAge">Retirement Age:</label>
+  <input type="number" id="retirementAge" value="58" min="55" max="60">
+
+  <label for="employeeShare">Employee Contribution (% of Basic):</label>
+  <input type="number" id="employeeShare" value="12" min="12" max="100">
+
+  <label for="annualIncrement">Expected Annual Salary Increment (%):</label>
+  <input type="number" id="annualIncrement" value="5" min="0" max="20" step="0.5">
+
+  <label for="interestRate">Expected Annual Interest Rate (%):</label>
+  <input type="number" id="interestRate" value="8.25" min="1" max="15" step="0.05">
+
+  <button type="button" onclick="calculateEPF()">Calculate Corpus</button>
+
+  <div class="result-box" id="result"></div>
+
+  <script>
+    function calculateEPF() {
+      const basicSalary = parseFloat(document.getElementById('basicSalary').value);
+      const age = parseInt(document.getElementById('age').value);
+      const retirementAge = parseInt(document.getElementById('retirementAge').value);
+      const employeeSharePct = parseFloat(document.getElementById('employeeShare').value);
+      const annualIncrement = parseFloat(document.getElementById('annualIncrement').value) / 100;
+      const interestRate = parseFloat(document.getElementById('interestRate').value) / 100;
+
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(basicSalary) || isNaN(age) || isNaN(retirementAge) || basicSalary <= 0 || age >= retirementAge) {
+        resultDiv.innerHTML = '<p style="color: red;">Please enter valid inputs. Ensure retirement age is greater than current age.</p>';
+        return;
+      }
+
+      let totalYears = retirementAge - age;
+      let currentBasic = basicSalary;
+      let totalBalance = 0;
+      let totalEmployeeContribution = 0;
+      let totalEmployerContribution = 0;
+
+      // EPF Rules approximation:
+      // Employee contribution = employeeSharePct (usually 12%)
+      // Employer contribution = 3.67% to EPF, 8.33% to EPS (capped at basic 15,000 for EPS, but we simplify total EPF accumulation rate)
+      // Typically, out of 12% employer share, 3.67% goes to EPF and 8.33% goes to Pension Scheme (EPS).
+      const monthlyInterestRate = interestRate / 12;
+
+      for (let year = 0; year < totalYears; year++) {
+        let monthlyEmployeeShare = currentBasic * (employeeSharePct / 100);
+        // 3.67% goes to EPF from employer, 8.33% to EPS
+        let monthlyEmployerEPFShare = currentBasic * 0.0367;
+        let monthlyTotalAddition = monthlyEmployeeShare + monthlyEmployerEPFShare;
+
+        for (let month = 0; month < 12; month++) {
+          totalBalance = (totalBalance + monthlyTotalAddition) * (1 + monthlyInterestRate);
+          totalEmployeeContribution += monthlyEmployeeShare;
+          totalEmployerContribution += monthlyEmployerEPFShare;
+        }
+
+        currentBasic += currentBasic * annualIncrement;
+      }
+
+      const totalInterestEarned = totalBalance - (totalEmployeeContribution + totalEmployerContribution);
+
+      resultDiv.innerHTML = `
+        <h3>Estimated EPF Retirement Corpus</h3>
+        <p><strong>Total Maturity Amount:</strong> ₹${Math.round(totalBalance).toLocaleString('en-IN')}</p>
+        <p><strong>Total Employee Contribution:</strong> ₹${Math.round(totalEmployeeContribution).toLocaleString('en-IN')}</p>
+        <p><strong>Total Employer Contribution (EPF):</strong> ₹${Math.round(totalEmployerContribution).toLocaleString('en-IN')}</p>
+        <p><strong>Total Interest Earned:</strong> ₹${Math.round(totalInterestEarned).toLocaleString('en-IN')}</p>
+      `;
+    }
+  </script>
+</div>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Understanding the Employees' Provident Fund (EPF) Calculator</h2><p>The Employees' Provident Fund (EPF) is a popular government-backed retirement savings scheme designed for salaried employees. Planning your retirement corpus early helps ensure financial stability and security in your golden years. This EPF Calculator estimates the total accumulation you will have by your retirement age based on your current salary, contributions, expected annual increments, and prevailing interest rates.</p><h3>How the EPF Calculation Works</h3><ul><li><strong>Employee Contribution:</strong> Typically, 12% of your Basic Salary plus Dearness Allowance is contributed by you every month toward EPF.</li><li><strong>Employer Contribution:</strong> The employer also contributes 12%, out of which 3.67% goes into your EPF account, and the remaining 8.33% goes toward the Employees' Pension Scheme (EPS).</li><li><strong>Compounding Interest:</strong> The accumulated balance compounds monthly and is credited annually based on the interest rate declared by the government.</li><li><strong>Annual Increment:</strong> Factor in expected yearly salary hikes to project realistic future contributions rather than flat calculations.</li></ul><h3>Frequently Asked Questions (FAQs)</h3><ul><li><strong>What is the current EPF interest rate?</strong> The interest rate is periodically reviewed and declared by the Central Board of Trustees headed by the Ministry of Finance, Government of India.</li><li><strong>Can I withdraw from my EPF before retirement?</strong> Yes, partial withdrawals are permitted for specific life events such as higher education, marriage, medical emergencies, or home purchase/construction under certain conditions.</li><li><strong>Is the EPF maturity amount taxable?</strong> Generally, EPF withdrawals are tax-free if you have completed 5 continuous years of service. Otherwise, tax liabilities may apply under specific provisions.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+<a href="sip-calculator.html">SIP Calculator</a>
+<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>

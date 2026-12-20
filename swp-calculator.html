@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWP Calculator | CalcBox</title>
+  <meta name="description" content="Plan systematic withdrawals and see how long your corpus lasts" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>SWP Calculator</h1>
+    <p style="color: var(--muted);">Plan systematic withdrawals and see how long your corpus lasts</p>
+
+    <div class="tool-box">
+      <div class="container">
+  <h1>SWP Calculator</h1>
+  <p>Plan your Systematic Withdrawal Plan (SWP) and calculate how long your investment corpus will last.</p>
+  
+  <div class="form-group">
+    <label for="corpus">Initial Investment Corpus ($):</label>
+    <input type="number" id="corpus" value="100000" min="1" step="1000">
+  </div>
+  
+  <div class="form-group">
+    <label for="withdrawal">Monthly Withdrawal Amount ($):</label>
+    <input type="number" id="withdrawal" value="1000" min="1" step="100">
+  </div>
+  
+  <div class="form-group">
+    <label for="rate">Expected Annual Return Rate (%):</label>
+    <input type="number" id="rate" value="8" min="0" max="100" step="0.1">
+  </div>
+  
+  <button type="button" onclick="calculateSWP()">Calculate SWP</button>
+  
+  <div class="result-box" id="result"></div>
+</div>
+
+<script>
+  function calculateSWP() {
+    const corpusInput = parseFloat(document.getElementById('corpus').value);
+    const withdrawalInput = parseFloat(document.getElementById('withdrawal').value);
+    const rateInput = parseFloat(document.getElementById('rate').value);
+    const resultDiv = document.getElementById('result');
+
+    if (isNaN(corpusInput) || isNaN(withdrawalInput) || isNaN(rateInput) || corpusInput <= 0 || withdrawalInput <= 0 || rateInput < 0) {
+      resultDiv.innerHTML = '<p style="color: red;">Please enter valid positive numbers for all fields.</p>';
+      return;
+    }
+
+    let balance = corpusInput;
+    const monthlyRate = rateInput / 12 / 100;
+    let months = 0;
+    let totalWithdrawn = 0;
+    let totalInterestEarned = 0;
+
+    if (monthlyRate === 0 && withdrawalInput * 12 >= corpusInput) {
+      months = Math.ceil(corpusInput / withdrawalInput);
+      totalWithdrawn = corpusInput;
+      totalInterestEarned = 0;
+      balance = 0;
+    } else if (monthlyRate === 0) {
+      resultDiv.innerHTML = '<p>With 0% return and this withdrawal rate, your corpus will last forever (withdrawals are less than or equal to 0% interest).</p>';
+      return;
+    } else {
+      // Check if corpus depletes
+      // Formula check: if monthly return < monthly withdrawal, it will deplete.
+      // Using simulation loop for precision and max cap to prevent infinite loops
+      const maxMonths = 1200; // 100 years cap
+      let currentBalance = corpusInput;
+
+      while (currentBalance > 0 && months < maxMonths) {
+        months++;
+        let interestEarned = currentBalance * monthlyRate;
+        totalInterestEarned += interestEarned;
+        currentBalance += interestEarned;
+
+        if (currentBalance < withdrawalInput) {
+          totalWithdrawn += currentBalance;
+          currentBalance = 0;
+        } else {
+          currentBalance -= withdrawalInput;
+          totalWithdrawn += withdrawalInput;
+        }
+
+        if (months >= maxMonths && currentBalance > 0) {
+          break;
+        }
+      }
+      balance = currentBalance;
+    }
+
+    if (months >= 1200 && balance > 0) {
+      resultDiv.innerHTML = `<h3>SWP Results</h3>
+        <p><strong>Corpus Status:</strong> Your corpus will last indefinitely! (Over 100+ years)</p>
+        <p><strong>Total Withdrawn:</strong> $${totalWithdrawn.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+        <p><strong>Total Interest Earned:</strong> $${totalInterestEarned.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>`;
+    } else {
+      const years = Math.floor(months / 12);
+      const remMonths = months % 12;
+      resultDiv.innerHTML = `<h3>SWP Results</h3>
+        <p><strong>Corpus Lasts For:</strong> ${years} years and ${remMonths} months (${months} total months)</p>
+        <p><strong>Total Amount Withdrawn:</strong> $${totalWithdrawn.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+        <p><strong>Total Interest Earned:</strong> $${totalInterestEarned.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+        <p><strong>Final Balance:</strong> $${balance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>`;
+    }
+  }
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Mastering Your Retirement with a Systematic Withdrawal Plan (SWP) Calculator</h2>
+<p>A Systematic Withdrawal Plan (SWP) allows investors to withdraw a fixed amount of money periodically from their mutual fund or investment corpus. This tool helps you project how long your accumulated savings will sustain your regular cash flow needs, balancing investment returns against consistent withdrawals.</p>
+
+<h3>How It Works</h3>
+<p>To use the SWP calculator, simply input your total initial investment corpus, your desired monthly withdrawal amount, and the expected annual rate of return. The tool simulates month-by-month financial growth by adding interest earned and subtracting your withdrawal amount until the corpus is fully depleted or sustained.</p>
+
+<ul>
+  <li><strong>Initial Corpus:</strong> The starting principal amount available for investments.</li>
+  <li><strong>Monthly Withdrawal:</strong> The fixed sum you intend to withdraw each month.</li>
+  <li><strong>Expected Return:</strong> The estimated annual percentage yield from your investment vehicle.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+
+<h4>1. What happens if my monthly withdrawal is less than the monthly interest earned?</h4>
+<p>If your investment generates more interest each month than the amount you withdraw, your total corpus will actually grow over time rather than deplete, allowing you to sustain withdrawals indefinitely.</p>
+
+<h4>2. Are SWP withdrawals subject to taxes?</h4>
+<p>Tax implications depend heavily on your local jurisdiction and the type of asset class (e.g., equity vs. debt mutual funds). Capital gains tax usually applies only to the earnings portion of each withdrawal.</p>
+
+<h4>3. Is the expected annual return guaranteed?</h4>
+<p>No. Market returns fluctuate based on economic conditions. It is always wise to use a conservative return estimate to account for market volatility and inflation risks.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="simple-interest-calculator.html">Simple Interest Calculator</a>
+<a href="compound-interest-calculator.html">Compound Interest Calculator</a>
+<a href="sip-calculator.html">SIP Calculator</a>
+<a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>

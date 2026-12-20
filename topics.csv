@@ -14,11 +14,11 @@ compound-interest-calculator,Compound Interest Calculator,Finance & Loans,Calcul
 sip-calculator,SIP Calculator,Finance & Loans,Estimate mutual fund SIP returns over time with expected annual return,done
 step-up-sip-calculator,Step-Up SIP Calculator,Finance & Loans,Calculate SIP returns with an annual increase in monthly investment,done
 lumpsum-calculator,Lumpsum Investment Calculator,Finance & Loans,Estimate the future value of a one-time mutual fund investment,done
-swp-calculator,SWP Calculator,Finance & Loans,Plan systematic withdrawals and see how long your corpus lasts,pending
-ppf-calculator,PPF Calculator,Finance & Loans,Calculate Public Provident Fund maturity amount and interest earned,pending
-epf-calculator,EPF Calculator,Finance & Loans,Estimate Employees Provident Fund corpus at retirement,pending
-nps-calculator,NPS Calculator,Finance & Loans,Project National Pension System corpus and expected monthly pension,pending
-fd-calculator,Fixed Deposit Calculator,Finance & Loans,Calculate fixed deposit maturity value and interest earned,pending
+swp-calculator,SWP Calculator,Finance & Loans,Plan systematic withdrawals and see how long your corpus lasts,done
+ppf-calculator,PPF Calculator,Finance & Loans,Calculate Public Provident Fund maturity amount and interest earned,done
+epf-calculator,EPF Calculator,Finance & Loans,Estimate Employees Provident Fund corpus at retirement,done
+nps-calculator,NPS Calculator,Finance & Loans,Project National Pension System corpus and expected monthly pension,done
+fd-calculator,Fixed Deposit Calculator,Finance & Loans,Calculate fixed deposit maturity value and interest earned,done
 rd-calculator,Recurring Deposit Calculator,Finance & Loans,Calculate recurring deposit maturity amount for monthly deposits,pending
 sukanya-samriddhi-calculator,Sukanya Samriddhi Yojana Calculator,Finance & Loans,Estimate SSY maturity amount for your girl child account,pending
 post-office-mis-calculator,Post Office MIS Calculator,Finance & Loans,Calculate monthly income from Post Office Monthly Income Scheme,pending
