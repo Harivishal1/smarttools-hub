@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flat vs Reducing Interest Rate Calculator | CalcBox</title>
+  <meta name="description" content="Compare flat rate and reducing balance interest on the same loan" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>Flat vs Reducing Interest Rate Calculator</h1>
+    <p style="color: var(--muted);">Compare flat rate and reducing balance interest on the same loan</p>
+
+    <div class="tool-box">
+      <div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif; color: #333333; background-color: #ffffff; padding: 20px; border: 1px solid #cccccc; border-radius: 8px;">
+    <h2 style="color: #0056b3; text-align: center; margin-top: 0;">Flat vs Reducing Interest Rate Calculator</h2>
+    <p style="text-align: center; color: #666666;">Compare loan costs between flat interest rates and reducing balance rates.</p>
+
+    <div style="margin-bottom: 15px;">
+        <label for="loanAmount" style="display: block; margin-bottom: 5px; font-weight: bold;">Loan Amount ($):</label>
+        <input type="number" id="loanAmount" value="10000" min="1" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #cccccc; border-radius: 4px;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="interestRate" style="display: block; margin-bottom: 5px; font-weight: bold;">Annual Interest Rate (%):</label>
+        <input type="number" id="interestRate" value="10" step="0.1" min="0" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #cccccc; border-radius: 4px;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="loanTerm" style="display: block; margin-bottom: 5px; font-weight: bold;">Loan Term (Months):</label>
+        <input type="number" id="loanTerm" value="12" min="1" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #cccccc; border-radius: 4px;">
+    </div>
+
+    <button type="button" onclick="calculateRates()" style="width: 100%; background-color: #0056b3; color: #ffffff; padding: 10px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer;">Compare Rates</button>
+
+    <div class="result-box" id="result" style="margin-top: 20px; padding: 15px; background-color: #f9f9f9; border: 1px solid #dddddd; border-radius: 4px; display: none;">
+        <h3 style="margin-top: 0; color: #0056b3;">Comparison Results</h3>
+        <div id="resultContent"></div>
+    </div>
+</div>
+
+<script>
+function calculateRates() {
+    const principal = parseFloat(document.getElementById('loanAmount').value);
+    const annualRate = parseFloat(document.getElementById('interestRate').value);
+    const months = parseInt(document.getElementById('loanTerm').value);
+
+    const resultBox = document.getElementById('result');
+    const resultContent = document.getElementById('resultContent');
+
+    if (isNaN(principal) || isNaN(annualRate) || isNaN(months) || principal <= 0 || annualRate < 0 || months <= 0) {
+        resultBox.style.display = 'block';
+        resultContent.innerHTML = '<p style="color: #cc0000;">Please enter valid positive numbers for all fields.</p>';
+        return;
+    }
+
+    // Flat Rate Calculation
+    const totalFlatInterest = principal * (annualRate / 100) * (months / 12);
+    const totalFlatPayment = principal + totalFlatInterest;
+    const monthlyFlatPayment = totalFlatPayment / months;
+
+    // Reducing Balance Rate Calculation (Standard Amortization)
+    const monthlyRate = (annualRate / 100) / 12;
+    let monthlyReducingPayment = 0;
+    let totalReducingInterest = 0;
+
+    if (monthlyRate === 0) {
+        monthlyReducingPayment = principal / months;
+        totalReducingInterest = 0;
+    } else {
+        monthlyReducingPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+        let totalReducingPayment = monthlyReducingPayment * months;
+        totalReducingInterest = totalReducingPayment - principal;
+    }
+
+    const savings = totalFlatPayment - (principal + totalReducingInterest);
+
+    let html = `
+        <p><strong>Flat Rate Method:</strong></p>
+        <ul style="margin-top: 0; padding-left: 20px;">
+            <li>Monthly Payment: $${monthlyFlatPayment.toFixed(2)}</li>
+            <li>Total Interest: $${totalFlatInterest.toFixed(2)}</li>
+            <li>Total Cost: $${totalFlatPayment.toFixed(2)}</li>
+        </ul>
+        <p><strong>Reducing Balance Method:</strong></p>
+        <ul style="margin-top: 0; padding-left: 20px;">
+            <li>Monthly Payment: $${monthlyReducingPayment.toFixed(2)}</li>
+            <li>Total Interest: $${totalReducingInterest.toFixed(2)}</li>
+            <li>Total Cost: $${(principal + totalReducingInterest).toFixed(2)}</li>
+        </ul>
+        <hr style="border: 0; border-top: 1px solid #dddddd;">
+        <p style="font-size: 16px; color: #008000; font-weight: bold;">You save $${savings.toFixed(2)} by choosing the Reducing Balance method!</p>
+    `;
+
+    resultContent.innerHTML = html;
+    resultBox.style.display = 'block';
+}
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Understanding Flat vs Reducing Interest Rates</h2><p>When taking out a loan, understanding how interest is calculated is crucial to knowing the true cost of borrowing. Lenders typically use one of two methods: the flat interest rate or the reducing balance interest rate. This calculator helps you instantly compare both methods side by side so you can make an informed financial decision.</p><h2>How Interest Calculations Differ</h2><ul><li><strong>Flat Interest Rate:</strong> Interest is calculated on the original principal amount for the entire duration of the loan, regardless of how much you have already paid back. This generally results in higher total interest costs.</li><li><strong>Reducing Balance Rate:</strong> Interest is calculated on the remaining loan balance each month. As you pay off the principal, the interest portion of your monthly payment decreases, saving you significant money over time.</li></ul><h2>Frequently Asked Questions</h2><h3>Which interest rate is better for borrowers?</h3><p>The reducing balance rate is almost always better for borrowers because it results in lower total interest payments compared to a flat rate of the same percentage.</p><h3>Why do some lenders offer flat rates?</h3><p>Flat rates are often marketed for personal loans, vehicle financing, or micro-loans because they are simpler to calculate and understand, though they hide a higher effective APR.</p><h3>Is the monthly payment higher on a reducing balance loan?</h3><p>Not necessarily. While the initial monthly payments might be comparable, the total cost over the lifespan of a reducing balance loan is lower because you pay less interest as the principal diminishes.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+<a href="car-loan-calculator.html">Car Loan Calculator</a>
+<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>

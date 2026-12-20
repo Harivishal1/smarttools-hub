@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Balance Transfer Calculator | CalcBox</title>
+  <meta name="description" content="Compare savings from transferring your loan to a lower interest lender" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>Loan Balance Transfer Calculator</h1>
+    <p style="color: var(--muted);">Compare savings from transferring your loan to a lower interest lender</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Balance Transfer Calculator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-6">
+<div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-md border border-slate-200">
+<h1 class="text-2xl font-bold text-slate-900 mb-6 text-center">Loan Balance Transfer Calculator</h1>
+
+<div class="space-y-4">
+<div>
+<label for="balance" class="block text-sm font-medium text-slate-700 mb-1">Current Outstanding Loan Balance ($)</label>
+<input type="number" id="balance" value="50000" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+</div>
+
+<div>
+<label for="currentRate" class="block text-sm font-medium text-slate-700 mb-1">Current Interest Rate (% p.a.)</label>
+<input type="number" step="0.01" id="currentRate" value="12.5" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+</div>
+
+<div>
+<label for="newRate" class="block text-sm font-medium text-slate-700 mb-1">New Interest Rate (% p.a.)</label>
+<input type="number" step="0.01" id="newRate" value="8.5" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+</div>
+
+<div>
+<label for="remainingMonths" class="block text-sm font-medium text-slate-700 mb-1">Remaining Tenure (Months)</label>
+<input type="number" id="remainingMonths" value="36" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+</div>
+
+<div>
+<label for="processingFee" class="block text-sm font-medium text-slate-700 mb-1">New Lender Processing Fee ($)</label>
+<input type="number" id="processingFee" value="500" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+</div>
+
+<button onclick="calculateTransfer()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold p-3 rounded-lg transition">Calculate Savings</button>
+
+<div class="result-box mt-6" id="result"></div>
+</div>
+</div>
+
+<script>
+function calculateTransfer() {
+const balance = parseFloat(document.getElementById('balance').value) || 0;
+const currentRate = (parseFloat(document.getElementById('currentRate').value) || 0) / 100 / 12;
+const newRate = (parseFloat(document.getElementById('newRate').value) || 0) / 100 / 12;
+const months = parseInt(document.getElementById('remainingMonths').value) || 0;
+const fee = parseFloat(document.getElementById('processingFee').value) || 0;
+
+if (balance <= 0 || months <= 0) {
+document.getElementById('result').innerHTML = '<div class="p-4 bg-red-50 text-red-700 rounded-lg border border-red-200">Please enter valid positive values for balance and tenure.</div>';
+return;
+}
+
+// Current EMI
+const currentEMI = currentRate === 0 ? balance / months : (balance * currentRate * Math.pow(1 + currentRate, months)) / (Math.pow(1 + currentRate, months) - 1);
+const totalCurrentPayment = currentEMI * months;
+
+// New EMI
+const newEMI = newRate === 0 ? balance / months : (balance * newRate * Math.pow(1 + newRate, months)) / (Math.pow(1 + newRate, months) - 1);
+const totalNewPayment = (newEMI * months) + fee;
+
+const totalSavings = totalCurrentPayment - totalNewPayment;
+const monthlySavings = currentEMI - newEMI;
+
+let html = '<div class="p-4 bg-blue-50 rounded-lg border border-blue-200 space-y-2">';
+html += '<h3 class="font-bold text-lg text-blue-900">Transfer Summary</h3>';
+html += `<p class="text-sm text-slate-700">Current Monthly EMI: <span class="font-semibold">$${currentEMI.toFixed(2)}</span></p>`;
+html += `<p class="text-sm text-slate-700">New Monthly EMI: <span class="font-semibold">$${newEMI.toFixed(2)}</span></p>`;
+html += `<p class="text-sm text-slate-700">Monthly Savings: <span class="font-semibold text-green-600">$${monthlySavings.toFixed(2)}</span></p>`;
+html += `<hr class="border-blue-200 my-2">`;
+
+if (totalSavings > 0) {
+html += `<p class="text-base font-bold text-green-700">Net Total Savings (After Fees): $${totalSavings.toFixed(2)}</p>`;
+} else {
+html += `<p class="text-base font-bold text-red-700">Warning: Transfer is not financially beneficial after accounting for the $${fee} processing fee.</p>`;
+}
+
+html += '</div>';
+
+document.getElementById('result').innerHTML = html;
+}
+
+// Run on load
+calculateTransfer();
+</script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Maximize Savings with a Loan Balance Transfer Calculator</h2><p>A loan balance transfer is an effective financial strategy that allows borrowers to move their existing outstanding loan from one lender to another offering a significantly lower interest rate. Our Loan Balance Transfer Calculator helps you instantly evaluate whether switching lenders makes mathematical sense by factoring in your new interest rate, remaining tenure, and applicable processing fees.</p><h3>How to Use the Calculator</h3><ul><li><strong>Current Outstanding Loan Balance:</strong> Enter the exact principal amount you still owe your current lender.</li><li><strong>Current & New Interest Rates:</strong> Input your existing annual percentage rate (APR) and the promotional or standard APR offered by the new lender.</li><li><strong>Remaining Tenure:</strong> Specify how many months are left on your current repayment schedule.</li><li><strong>Processing Fee:</strong> Account for any administrative or balance transfer charges levied by the new financial institution to uncover your true net savings.</li></ul><h3>Frequently Asked Questions</h3><ul><li><strong>When should I consider a loan balance transfer?</strong> You should consider a transfer when market interest rates drop significantly, or if your credit score has improved, allowing you to qualify for a rate that is at least 1.5% to 2% lower than your current rate.</li><li><strong>Are there hidden costs involved?</strong> Yes, you must watch out for processing fees, prepayment penalties from your old lender, and legal or valuation fees that might offset your potential savings.</li><li><strong>Does refinancing affect my credit score?</strong> Applying for a new loan triggers a hard inquiry on your credit report, which can cause a minor, temporary drop in your credit score. However, successfully managing the new lower-rate loan will positively impact your score over time.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+<a href="car-loan-calculator.html">Car Loan Calculator</a>
+<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>

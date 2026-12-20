@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Eligibility Calculator | CalcBox</title>
+  <meta name="description" content="Find how much loan you can get based on income and existing obligations" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>Loan Eligibility Calculator</h1>
+    <p style="color: var(--muted);">Find how much loan you can get based on income and existing obligations</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Eligibility Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white shadow-md rounded-lg p-6 border border-slate-200">
+        <h1 class="text-2xl font-bold text-center text-slate-700 mb-6">Loan Eligibility Calculator</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="monthlyIncome" class="block text-sm font-medium text-slate-600 mb-1">Monthly Gross Income ($)</label>
+                <input type="number" id="monthlyIncome" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 5000">
+            </div>
+
+            <div>
+                <label for="existingEmi" class="block text-sm font-medium text-slate-600 mb-1">Existing Monthly Debt/EMI ($)</label>
+                <input type="number" id="existingEmi" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 500">
+            </div>
+
+            <div>
+                <label for="interestRate" class="block text-sm font-medium text-slate-600 mb-1">Interest Rate (% p.a.)</label>
+                <input type="number" step="0.1" id="interestRate" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 8.5">
+            </div>
+
+            <div>
+                <label for="loanTenure" class="block text-sm font-medium text-slate-600 mb-1">Loan Tenure (Years)</label>
+                <select id="loanTenure" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                    <option value="5">5 Years</option>
+                    <option value="10">10 Years</option>
+                    <option value="15" selected>15 Years</option>
+                    <option value="20">20 Years</option>
+                    <option value="25">25 Years</option>
+                    <option value="30">30 Years</option>
+                </select>
+            </div>
+
+            <button onclick="calculateEligibility()" class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">Calculate Eligibility</button>
+        </div>
+
+        <div class="result-box mt-6" id="result">
+            <!-- Results will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        function calculateEligibility() {
+            const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
+            const existingEmi = parseFloat(document.getElementById('existingEmi').value) || 0;
+            const annualRate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const tenureYears = parseInt(document.getElementById('loanTenure').value) || 15;
+
+            const resultBox = document.getElementById('result');
+
+            if (income <= 0) {
+                resultBox.innerHTML = '<div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm">Please enter a valid monthly income.</div>';
+                return;
+            }
+
+            // Assuming a standard Fixed-Obligation to Income Ratio (FOIR) of 50%
+            const maxAllowableEmi = (income * 0.5) - existingEmi;
+
+            if (maxAllowableEmi <= 0) {
+                resultBox.innerHTML = '<div class="p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-md text-sm">Your existing monthly obligations meet or exceed 50% of your income. You may not qualify for a new loan at this time.</div>';
+                return;
+            }
+
+            const monthlyRate = (annualRate / 100) / 12;
+            const months = tenureYears * 12;
+
+            let maxLoanAmount = 0;
+            if (monthlyRate > 0) {
+                maxLoanAmount = maxAllowableEmi * ((Math.pow(1 + monthlyRate, months) - 1) / (monthlyRate * Math.pow(1 + monthlyRate, months)));
+            } else {
+                maxLoanAmount = maxAllowableEmi * months;
+            }
+
+            resultBox.innerHTML = `
+                <div class="p-4 bg-blue-50 border border-blue-200 rounded-md space-y-2 text-sm text-blue-900">
+                    <p class="font-semibold text-base">Eligibility Results:</p>
+                    <p>Max Recommended EMI: <span class="font-bold">$${maxAllowableEmi.toFixed(2)}</span></p>
+                    <p>Estimated Max Loan Amount: <span class="font-bold text-blue-700 text-lg">$${maxLoanAmount.toLocaleString('en-US', {maximumFractionDigits: 2})}</span></p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Understanding Your Loan Eligibility</h2><p>Securing a loan requires careful financial planning. Lenders evaluate your income, existing debts, and credit history to determine how much money they can safely lend you. Our Loan Eligibility Calculator helps you estimate your maximum borrowing capacity instantly based on industry-standard financial metrics.</p><h3>Key Factors That Affect Loan Eligibility</h3><ul><li><strong>Monthly Gross Income:</strong> Higher income demonstrates a stronger capacity to repay borrowed funds.</li><li><strong>Existing Debt Obligations (FOIR):</strong> Lenders generally prefer that your total monthly debt payments (including the new loan) do not exceed 40% to 50% of your gross monthly income.</li><li><strong>Interest Rate and Tenure:</strong> Lower interest rates and longer repayment tenures generally increase the total loan amount you can qualify for, though longer tenures increase the overall interest paid.</li><li><strong>Credit Score:</strong> A solid credit history can grant you better interest rates and improve your overall approval odds.</li></ul><h2>Frequently Asked Questions</h2><h3>1. What is FOIR and how does it impact my loan?</h3><p>FOIR stands for Fixed-Obligation to Income Ratio. It is a metric lenders use to determine what portion of your income is already committed to existing debts. A lower FOIR significantly improves your chances of securing a higher loan amount.</p><h3>2. Can I include my spouse's income to increase eligibility?</h3><p>Yes, many financial institutions allow co-applicants. Combining incomes can lower your FOIR and substantially increase the maximum loan amount you are eligible to receive.</p><h3>3. How can I improve my loan eligibility?</h3><p>You can improve your eligibility by paying off existing small debts, increasing your down payment, opting for a longer loan tenure, or applying with a co-borrower who has a stable income.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+<a href="car-loan-calculator.html">Car Loan Calculator</a>
+<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>

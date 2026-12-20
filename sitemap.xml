@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://calcbox-tools.vercel.app/index.html</loc></url>
+  <url><loc>https://calcbox-tools.vercel.app/emi-calculator.html</loc></url>
+  <url><loc>https://calcbox-tools.vercel.app/home-loan-emi-calculator.html</loc></url>
+  <url><loc>https://calcbox-tools.vercel.app/car-loan-calculator.html</loc></url>
+  <url><loc>https://calcbox-tools.vercel.app/personal-loan-calculator.html</loc></url>
+  <url><loc>https://calcbox-tools.vercel.app/education-loan-calculator.html</loc></url>
   <url><loc>https://calcbox-tools.vercel.app/swp-calculator.html</loc></url>
   <url><loc>https://calcbox-tools.vercel.app/ppf-calculator.html</loc></url>
   <url><loc>https://calcbox-tools.vercel.app/epf-calculator.html</loc></url>
