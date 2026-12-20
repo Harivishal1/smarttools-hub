@@ -1,11 +1,12 @@
 import csv
 import os
 import json
+import time
 import urllib.request
 import urllib.error
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
-BATCH_SIZE = 2
+BATCH_SIZE = 5  # 5 tools x 2 runs/day = 10 tools per day
 
 def call_gemini(prompt):
     payload = {
@@ -19,98 +20,19 @@ def call_gemini(prompt):
     }
 
     host = "generativelanguage" + ".googleapis.com"
-    url = f"https://{host}/v1beta/models/gemini-3.8-flash:generateContent"
+    models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 
-    try:
-        req = urllib.request.Request(url, data=data_bytes, headers=headers)
-        with urllib.request.urlopen(req) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"API Error {e.code}: {e.read().decode('utf-8')}")
-
-def main():
-    with open("template.html", "r", encoding="utf-8") as f:
-        template = f.read()
-
-    with open("topics.csv", "r", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-
-    generated_count = 0
-    for row in rows:
-        if row["status"].strip().lower() == "pending" and generated_count < BATCH_SIZE:
-            print(f"Building tool: {row['title']}...")
-            prompt = f"""
-            Build a complete, working, self-contained HTML + inline Vanilla JavaScript calculator/tool for:
-            Title: {row['title']}
-            Description: {row['description']}
-
-            Return strictly a JSON object with two keys:
-            1. "tool_code": Clean HTML form inputs, a calculate button, a <div class="result-box" id="result"></div>, and inline <script> that calculates accurate results on click with input validation. Do NOT include <html>, <head>, or <body> tags.
-            2. "seo_guide": Clean HTML (<h2>, <p>, <ul>, <li>) explaining the formula, how to use the tool, and 3 helpful FAQs (around 300 words).
-            """
-            result = call_gemini(prompt)
-            row["status"] = "done"
-            row["tool_code"] = result["tool_code"]
-            row["seo_guide"] = result["seo_guide"]
-            generated_count += 1
-
-    done_tools = [r for r in rows if r["status"].strip().lower() == "done"]
-
-    related_html = "\n".join(
-        [f'<a href="{t["slug"]}.html">{t["title"]}</a>' for t in done_tools[-10:]]
-    )
-
-    for row in rows:
-        if "tool_code" in row:
-            page_html = (
-                template.replace("{{TITLE}}", row["title"])
-                .replace("{{DESCRIPTION}}", row["description"])
-                .replace("{{TOOL_HTML_AND_JS}}", row["tool_code"])
-                .replace("{{SEO_GUIDE_HTML}}", row["seo_guide"])
-                .replace("{{RELATED_LINKS}}", related_html)
-            )
-            with open(f"{row['slug']}.html", "w", encoding="utf-8") as f:
-                f.write(page_html)
-
-    cards_html = "\n".join(
-        [
-            f'<div style="background:#1e293b;padding:1.2rem;border-radius:10px;margin-bottom:1rem;">'
-            f'<span style="color:#38bdf8;font-size:0.8rem;font-weight:700;">{t["category"].upper()}</span>'
-            f'<h3 style="margin:0.3rem 0;"><a href="{t["slug"]}.html" style="color:#f8fafc;text-decoration:none;">{t["title"]}</a></h3>'
-            f'<p style="color:#94a3b8;margin:0;font-size:0.95rem;">{t["description"]}</p></div>'
-            for t in done_tools
-        ]
-    )
-    index_html = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SmartTools Hub - Free Online Calculators & Utilities</title></head>
-<body style="font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:2rem;">
-<div style="max-width:900px;margin:auto;">
-<h1>⚡ SmartTools Hub</h1><p style="color:#94a3b8;">Free instant calculators and utilities updated daily.</p>
-<div style="margin-top:2rem;">{cards_html}</div></div></body></html>"""
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(index_html)
-
-    sitemap_ns = "http://www.sitemaps" + ".org/schemas/sitemap/0.9"
-    sitemap_urls = "\n".join(
-        [f"  <url><loc>https://YOUR-DOMAIN-HERE/{t['slug']}.html</loc></url>" for t in done_tools]
-    )
-    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="{sitemap_ns}">
-  <url><loc>https://YOUR-DOMAIN-HERE/index.html</loc></url>
-{sitemap_urls}
-</urlset>"""
-    with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(sitemap_xml)
-
-    with open("topics.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["slug", "title", "category", "description", "status"])
-        writer.writeheader()
-        for r in rows:
-            writer.writerow({k: r[k] for k in ["slug", "title", "category", "description", "status"]})
-
-    print(f"Done! Generated {generated_count} new tools. Total live tools: {len(done_tools)}.")
-
-if __name__ == "__main__":
-    main()
+    for attempt in range(4):
+        model = models[attempt % len(models)]
+        url = f"https://{host}/v1beta/models/{model}:generateContent"
+        try:
+            req = urllib.request.Request(url, data=data_bytes, headers=headers)
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 503) and attempt < 3:
+                print(f"Model {model} busy ({e.code}), retrying in 10s...")
+                time.sleep(10)
+                continue
+            raise RuntimeError(f"API Error {e.code}: {e.read().decode('utf-8')}")
