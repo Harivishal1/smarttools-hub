@@ -115,7 +115,7 @@ def main():
                 print(f"Skipping {row['title']} for now due to error: {err}")
                 break
 
-    done_tools = [r for r in rows if r["status"].strip().lower() == "done"]
+        done_tools = [r for r in rows if r["status"].strip().lower() == "done" and os.path.exists(f"{r['slug']}.html")]
 
     related_html = "\n".join(
         [f'<a href="{t["slug"]}.html">{t["title"]}</a>' for t in done_tools[-12:]]
