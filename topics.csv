@@ -1,11 +1,11 @@
 slug,title,category,description,status
 emi-calculator,EMI Calculator,Finance & Loans,Calculate monthly EMI for any loan using principal / interest rate and tenure,done
 home-loan-emi-calculator,Home Loan EMI Calculator,Finance & Loans,Compute monthly home loan EMI with total interest and amortization schedule,done
-car-loan-calculator,Car Loan Calculator,Finance & Loans,Estimate monthly car loan payments and total interest cost,pending
-personal-loan-calculator,Personal Loan Calculator,Finance & Loans,Calculate personal loan EMI and total repayment amount,pending
-education-loan-calculator,Education Loan Calculator,Finance & Loans,Estimate education loan EMI including moratorium period interest,pending
-loan-eligibility-calculator,Loan Eligibility Calculator,Finance & Loans,Find how much loan you can get based on income and existing obligations,pending
-loan-prepayment-calculator,Loan Prepayment Calculator,Finance & Loans,See interest saved and tenure reduced by making part prepayments,pending
+car-loan-calculator,Car Loan Calculator,Finance & Loans,Estimate monthly car loan payments and total interest cost,done
+personal-loan-calculator,Personal Loan Calculator,Finance & Loans,Calculate personal loan EMI and total repayment amount,done
+education-loan-calculator,Education Loan Calculator,Finance & Loans,Estimate education loan EMI including moratorium period interest,done
+loan-eligibility-calculator,Loan Eligibility Calculator,Finance & Loans,Find how much loan you can get based on income and existing obligations,done
+loan-prepayment-calculator,Loan Prepayment Calculator,Finance & Loans,See interest saved and tenure reduced by making part prepayments,done
 loan-amortization-calculator,Loan Amortization Calculator,Finance & Loans,Generate a full month-by-month loan amortization schedule,pending
 balance-transfer-calculator,Loan Balance Transfer Calculator,Finance & Loans,Compare savings from transferring your loan to a lower interest lender,pending
 flat-vs-reducing-rate-calculator,Flat vs Reducing Interest Rate Calculator,Finance & Loans,Compare flat rate and reducing balance interest on the same loan,pending

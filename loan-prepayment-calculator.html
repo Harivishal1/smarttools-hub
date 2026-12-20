@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Prepayment Calculator | SmartTools Hub</title>
+  <meta name="description" content="See interest saved and tenure reduced by making part prepayments" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">⚡ SmartTools Hub</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot">Advertisement Space</div>
+    <h1>Loan Prepayment Calculator</h1>
+    <p style="color: var(--muted);">See interest saved and tenure reduced by making part prepayments</p>
+
+    <div class="tool-box">
+      <div>
+  <p>Calculate how much interest you save and how much your loan tenure is reduced by making regular or lumpsum prepayments.</p>
+  
+  <div>
+    <label for="loanAmount">Loan Amount:</label>
+    <input type="number" id="loanAmount" value="500000" min="1000" step="1000">
+  </div>
+  
+  <div>
+    <label for="interestRate">Annual Interest Rate (%):</label>
+    <input type="number" id="interestRate" value="8.5" min="0.1" step="0.1">
+  </div>
+  
+  <div>
+    <label for="loanTenureYears">Loan Tenure (Years):</label>
+    <input type="number" id="loanTenureYears" value="20" min="1" max="50">
+  </div>
+  
+  <div>
+    <label for="prepaymentType">Prepayment Frequency:</label>
+    <select id="prepaymentType">
+      <option value="onetime">One-Time Prepayment</option>
+      <option value="monthly">Monthly Prepayment</option>
+      <option value="yearly">Yearly Prepayment</option>
+    </select>
+  </div>
+  
+  <div>
+    <label for="prepaymentAmount">Prepayment Amount:</label>
+    <input type="number" id="prepaymentAmount" value="10000" min="0" step="500">
+  </div>
+  
+  <button type="button" onclick="calculatePrepayment()">Calculate Savings</button>
+  
+  <div class="result-box" id="result"></div>
+</div>
+
+<script>
+function calculatePrepayment() {
+  const principal = parseFloat(document.getElementById('loanAmount').value);
+  const annualRate = parseFloat(document.getElementById('interestRate').value);
+  const tenureYears = parseInt(document.getElementById('loanTenureYears').value);
+  const prepayType = document.getElementById('prepaymentType').value;
+  const prepayAmount = parseFloat(document.getElementById('prepaymentAmount').value);
+  
+  const resultDiv = document.getElementById('result');
+  
+  if (isNaN(principal) || isNaN(annualRate) || isNaN(tenureYears) || principal <= 0 || annualRate <= 0 || tenureYears <= 0) {
+    resultDiv.innerHTML = '<p>Please enter valid positive numbers for all required fields.</p>';
+    return;
+  }
+  
+  const monthlyRate = annualRate / 12 / 100;
+  const totalMonths = tenureYears * 12;
+  
+  // Standard EMI calculation
+  const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+  
+  // Original Scenario
+  let origBalance = principal;
+  let origTotalInterest = 0;
+  for (let m = 1; m <= totalMonths; m++) {
+    let interest = origBalance * monthlyRate;
+    let principalPaid = emi - interest;
+    origTotalInterest += interest;
+    origBalance -= principalPaid;
+  }
+  
+  // Prepayment Scenario
+  let prepayBalance = principal;
+  let prepayTotalInterest = 0;
+  let monthsElapsed = 0;
+  let isLoanPaidOff = false;
+  
+  while (prepayBalance > 0 && monthsElapsed < 1200) {
+    monthsElapsed++;
+    let interest = prepayBalance * monthlyRate;
+    let principalPaid = emi - interest;
+    
+    // Apply prepayment
+    let extraPayment = 0;
+    if (prepayType === 'onetime' && monthsElapsed === 1) {
+      extraPayment = prepayAmount;
+    } else if (prepayType === 'monthly') {
+      extraPayment = prepayAmount;
+    } else if (prepayType === 'yearly' && monthsElapsed % 12 === 0) {
+      extraPayment = prepayAmount;
+    }
+    
+    let totalPrincipalForMonth = principalPaid + extraPayment;
+    
+    if (prepayBalance <= totalPrincipalForMonth) {
+      prepayTotalInterest += (prepayBalance * monthlyRate);
+      prepayBalance = 0;
+      isLoanPaidOff = true;
+      break;
+    } else {
+      prepayBalance -= totalPrincipalForMonth;
+      prepayTotalInterest += interest;
+    }
+  }
+  
+  const interestSaved = origTotalInterest - prepayTotalInterest;
+  const monthsReduced = totalMonths - monthsElapsed;
+  const yearsReduced = (monthsReduced / 12).toFixed(1);
+  
+  resultDiv.innerHTML = `
+    <h3>Prepayment Results</h3>
+    <p><strong>Standard Monthly EMI:</strong> ${emi.toFixed(2)}</p>
+    <p><strong>Original Total Interest:</strong> ${origTotalInterest.toFixed(2)}</p>
+    <p><strong>New Total Interest:</strong> ${prepayTotalInterest.toFixed(2)}</p>
+    <p><strong>Interest Saved:</strong> ${interestSaved > 0 ? interestSaved.toFixed(2) : '0.00'}</p>
+    <p><strong>Original Tenure:</strong> ${tenureYears} Years (${totalMonths} Months)</p>
+    <p><strong>New Tenure:</strong> ${(monthsElapsed / 12).toFixed(1)} Years (${monthsElapsed} Months)</p>
+    <p><strong>Tenure Reduced by:</strong> ${monthsReduced > 0 ? monthsReduced + ' Months (~' + yearsReduced + ' Years)' : '0 Months'}</p>
+  `;
+}
+</script>
+    </div>
+
+    <div class="ad-slot">Advertisement Space</div>
+
+    <div class="guide">
+      <h2>How the Loan Prepayment Calculator Works</h2><p>Making prepayments toward your loan reduces the outstanding principal balance faster than your standard amortization schedule. Because interest is calculated on the remaining principal, lowering that balance sooner dramatically cuts down the total interest paid and shortens your overall loan tenure.</p><h2>Key Formulas & Tips</h2><ul><li><strong>EMI Formula:</strong> <code>EMI = [P x r x (1 + r)^n] / [(1 + r)^n - 1]</code> where P is Principal, r is monthly interest rate, and n is tenure in months.</li><li><strong>Early Action:</strong> Prepayments made during the earlier years of a loan yield the highest interest savings because a larger portion of early EMIs typically goes toward interest.</li><li><strong>Frequency Matters:</strong> Even small recurring monthly prepayments can shave years off long-term loans like mortgages.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>Does prepayment reduce my EMI or my tenure?</strong> Most lenders give you the option to either keep your EMI constant and reduce your loan tenure (which maximizes interest savings) or lower your monthly EMI while keeping the tenure the same.</li><li><strong>Are there penalties for loan prepayment?</strong> Many modern floating-rate home loans do not charge prepayment penalties, but you should always check with your specific lender regarding any hidden fees or lock-in periods.</li><li><strong>Is it better to prepay or invest elsewhere?</strong> If your loan interest rate is higher than the guaranteed return you can get from safe investments, prepaying the loan is generally a financially sound choice.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+<a href="car-loan-calculator.html">Car Loan Calculator</a>
+<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 SmartTools Hub • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>

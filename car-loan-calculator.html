@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Loan Calculator | SmartTools Hub</title>
+  <meta name="description" content="Estimate monthly car loan payments and total interest cost" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">⚡ SmartTools Hub</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot">Advertisement Space</div>
+    <h1>Car Loan Calculator</h1>
+    <p style="color: var(--muted);">Estimate monthly car loan payments and total interest cost</p>
+
+    <div class="tool-box">
+      <div>
+    <label for="carPrice">Car Price ($):</label>
+    <input type="number" id="carPrice" value="25000" min="0" step="100">
+
+    <label for="downPayment">Down Payment ($):</label>
+    <input type="number" id="downPayment" value="3000" min="0" step="100">
+
+    <label for="tradeIn">Trade-in Value ($):</label>
+    <input type="number" id="tradeIn" value="0" min="0" step="100">
+
+    <label for="interestRate">Interest Rate (% APR):</label>
+    <input type="number" id="interestRate" value="5.5" min="0" max="100" step="0.1">
+
+    <label for="loanTerm">Loan Term (Months):</label>
+    <select id="loanTerm">
+        <option value="12">12 Months (1 Year)</option>
+        <option value="24">24 Months (2 Years)</option>
+        <option value="36">36 Months (3 Years)</option>
+        <option value="48">48 Months (4 Years)</option>
+        <option value="60" selected>60 Months (5 Years)</option>
+        <option value="72">72 Months (6 Years)</option>
+        <option value="84">84 Months (7 Years)</option>
+    </select>
+
+    <button type="button" id="calculateBtn">Calculate Loan</button>
+
+    <div class="result-box" id="result"></div>
+</div>
+
+<script>
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+        const carPrice = parseFloat(document.getElementById('carPrice').value) || 0;
+        const downPayment = parseFloat(document.getElementById('downPayment').value) || 0;
+        const tradeIn = parseFloat(document.getElementById('tradeIn').value) || 0;
+        const annualRate = parseFloat(document.getElementById('interestRate').value) || 0;
+        const months = parseInt(document.getElementById('loanTerm').value) || 60;
+
+        const resultDiv = document.getElementById('result');
+
+        const loanAmount = carPrice - downPayment - tradeIn;
+
+        if (loanAmount <= 0) {
+            resultDiv.innerHTML = '<p>Error: Total payments (down payment + trade-in) cannot exceed or equal the car price.</p>';
+            return;
+        }
+
+        const monthlyRate = annualRate / 100 / 12;
+        let monthlyPayment = 0;
+
+        if (monthlyRate === 0) {
+            monthlyPayment = loanAmount / months;
+        } else {
+            monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+        }
+
+        const totalPaid = monthlyPayment * months;
+        const totalInterest = totalPaid - loanAmount;
+
+        resultDiv.innerHTML = `
+            <h3>Loan Summary</h3>
+            <p><strong>Loan Amount:</strong> $${loanAmount.toFixed(2)}</p>
+            <p><strong>Estimated Monthly Payment:</strong> $${monthlyPayment.toFixed(2)}</p>
+            <p><strong>Total Interest Cost:</strong> $${totalInterest.toFixed(2)}</p>
+            <p><strong>Total Cost of Car:</strong> $${(totalPaid + downPayment + tradeIn).toFixed(2)}</p>
+        `;
+    });
+</script>
+    </div>
+
+    <div class="ad-slot">Advertisement Space</div>
+
+    <div class="guide">
+      <h2>How the Car Loan Calculator Works</h2>
+<p>Our Car Loan Calculator helps you estimate your monthly auto loan payments and the overall cost of financing a vehicle. By entering the car price, your down payment, trade-in value, interest rate, and loan term, you get an immediate breakdown of your financial commitment before visiting a dealership.</p>
+
+<h2>Key Formulas and Tips</h2>
+<p>Auto loans typically rely on the standard amortization formula to determine fixed monthly payments:</p>
+<p><strong>M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1]</strong></p>
+<ul>
+    <li><strong>M:</strong> Total monthly payment</li>
+    <li><strong>P:</strong> Principal loan amount (Car Price minus Down Payment and Trade-in)</li>
+    <li><strong>i:</strong> Monthly interest rate (Annual rate divided by 12)</li>
+    <li><strong>n:</strong> Number of payments (Loan term in months)</li>
+</ul>
+<p><strong>Tip:</strong> Opting for a shorter loan term (like 36 or 48 months) reduces the total interest paid significantly, even though the monthly payment will be higher compared to a 72 or 84-month loan.</p>
+
+<h2>Frequently Asked Questions (FAQs)</h2>
+<ul>
+    <li>
+        <strong>Does the monthly payment include taxes and fees?</strong>
+        <p>No, the calculator strictly computes the loan principal and interest based on the inputs provided. You should manually add estimated state taxes, registration fees, and dealership documentation fees to your vehicle price.</p>
+    </li>
+    <li>
+        <strong>How can I lower my monthly car payment?</strong>
+        <p>You can lower your monthly payment by increasing your down payment, trading in a vehicle, securing a lower interest rate, or extending the loan term.</p>
+    </li>
+    <li>
+        <strong>Is a larger down payment always better?</strong>
+        <p>Generally, yes. A larger down payment reduces the total amount you need to borrow, which lowers your monthly payment and protects you from being "upside down" (owing more than the car is worth) on your loan.</p>
+    </li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+<a href="car-loan-calculator.html">Car Loan Calculator</a>
+<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 SmartTools Hub • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>

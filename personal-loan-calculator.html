@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Loan Calculator | SmartTools Hub</title>
+  <meta name="description" content="Calculate personal loan EMI and total repayment amount" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">⚡ SmartTools Hub</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot">Advertisement Space</div>
+    <h1>Personal Loan Calculator</h1>
+    <p style="color: var(--muted);">Calculate personal loan EMI and total repayment amount</p>
+
+    <div class="tool-box">
+      <div>
+  <p>Calculate your monthly EMI, total interest, and total payment for a personal loan.</p>
+  
+  <div>
+    <label for="loanAmount">Loan Amount ($):</label>
+    <input type="number" id="loanAmount" value="10000" min="1" step="100">
+  </div>
+
+  <div>
+    <label for="interestRate">Annual Interest Rate (%):</label>
+    <input type="number" id="interestRate" value="7.5" min="0.1" step="0.1">
+  </div>
+
+  <div>
+    <label for="loanTerm">Loan Term (Years):</label>
+    <input type="number" id="loanTerm" value="3" min="1" step="1">
+  </div>
+
+  <button type="button" onclick="calculateLoan()">Calculate Loan</button>
+
+  <div class="result-box" id="result"></div>
+</div>
+
+<script>
+  function calculateLoan() {
+    const amountInput = document.getElementById('loanAmount').value;
+    const rateInput = document.getElementById('interestRate').value;
+    const termInput = document.getElementById('loanTerm').value;
+    const resultDiv = document.getElementById('result');
+
+    const principal = parseFloat(amountInput);
+    const annualRate = parseFloat(rateInput);
+    const years = parseFloat(termInput);
+
+    if (isNaN(principal) || isNaN(annualRate) || isNaN(years) || principal <= 0 || annualRate < 0 || years <= 0) {
+      resultDiv.innerHTML = '<p>Please enter valid positive numbers for all fields.</p>';
+      return;
+    }
+
+    const monthlyRate = (annualRate / 100) / 12;
+    const totalPayments = years * 12;
+
+    let emi = 0;
+    let totalPayment = 0;
+    let totalInterest = 0;
+
+    if (monthlyRate === 0) {
+      emi = principal / totalPayments;
+      totalPayment = principal;
+      totalInterest = 0;
+    } else {
+      const x = Math.pow(1 + monthlyRate, totalPayments);
+      emi = (principal * monthlyRate * x) / (x - 1);
+      totalPayment = emi * totalPayments;
+      totalInterest = totalPayment - principal;
+    }
+
+    resultDiv.innerHTML = `
+      <h3>Loan Summary</h3>
+      <p><strong>Monthly EMI:</strong> $${emi.toFixed(2)}</p>
+      <p><strong>Total Interest:</strong> $${totalInterest.toFixed(2)}</p>
+      <p><strong>Total Payment:</strong> $${totalPayment.toFixed(2)}</p>
+    `;
+  }
+
+  // Calculate default values on load
+  window.onload = function() {
+    calculateLoan();
+  };
+</script>
+    </div>
+
+    <div class="ad-slot">Advertisement Space</div>
+
+    <div class="guide">
+      <h2>Understanding the Personal Loan Calculator</h2>
+<p>Our Personal Loan Calculator is a straightforward, client-side financial tool designed to help you quickly estimate your monthly loan payments, total interest accrued, and overall repayment cost. Whether you are planning to consolidate debt, finance a major purchase, or cover unexpected expenses, knowing your numbers beforehand ensures you borrow responsibly.</p>
+
+<h3>Key Formulas & Financial Tips</h3>
+<p>The tool uses the standard amortization formula to calculate your Equated Monthly Installment (EMI):</p>
+<p><strong>EMI = [P x r x (1 + r)^n] / [(1 + r)^n - 1]</strong></p>
+<ul>
+  <li><strong>P</strong> stands for the Principal loan amount.</li>
+  <li><strong>r</strong> stands for the monthly interest rate (Annual Interest Rate divided by 12 months and 100).</li>
+  <li><strong>n</strong> stands for the total number of monthly payments (Loan Term in years multiplied by 12).</li>
+</ul>
+<p><strong>Tip:</strong> Even a slight reduction in your interest rate or a shorter loan term can significantly decrease the total interest you pay over the life of the loan.</p>
+
+<h3>Frequently Asked Questions</h3>
+<ul>
+  <li>
+    <strong>What is a personal loan EMI?</strong>
+    <p>EMI stands for Equated Monthly Installment. It is the fixed amount you pay to the lender every month until the loan is fully paid off, covering both principal and interest components.</p>
+  </li>
+  <li>
+    <strong>Does this calculator account for processing fees?</strong>
+    <p>No, this tool calculates the raw loan amortization based strictly on principal, interest rate, and term. Always check with your lender for any additional origination or processing fees.</p>
+  </li>
+  <li>
+    <strong>Is it better to choose a shorter or longer loan term?</strong>
+    <p>A shorter loan term means higher monthly payments but significantly less total interest paid overall. A longer term lowers your monthly burden but increases the total cost of borrowing.</p>
+  </li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
+<a href="car-loan-calculator.html">Car Loan Calculator</a>
+<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 SmartTools Hub • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>
