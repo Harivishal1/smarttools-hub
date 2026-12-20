@@ -7,7 +7,7 @@ import urllib.error
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 BATCH_SIZE = 5  # 5 tools x 2 runs/day = 10 new tools every 24 hours
-DOMAIN = "smarttools-hub-pi.vercel.app"
+DOMAIN = "calcbox-tools.vercel.app"
 
 def call_gemini(prompt):
     payload = {
@@ -38,6 +38,40 @@ def call_gemini(prompt):
             time.sleep(10)
     raise RuntimeError(f"API failed after 4 attempts. Last error: {last_err}")
 
+def replenish_topics(rows):
+    existing_slugs = {r["slug"].strip().lower() for r in rows}
+    sample_titles = ", ".join([r["title"] for r in rows[-20:]])
+    print("Queue running low. Auto-discovering 25 new high-traffic tool ideas...")
+
+    prompt = f"""
+    Act as an SEO strategist. Generate 25 brand-new, high-search-volume, single-purpose web tools or calculators.
+    Avoid duplicating any of these recent tools: {sample_titles}
+
+    Rules:
+    - Every tool MUST run 100% client-side in Vanilla HTML/JavaScript (NO backend server tools like PDF-to-Word or video downloaders).
+    - Mix categories: Personal Finance & Indian/Global Tax, Student & Exam Calculators, Browser Image/PDF Converters (HTML5 Canvas / pdf-lib), Health & Fitness, Text & SEO Tools, and Developer Utilities.
+    - Return strictly a JSON object with a single key "tools" containing a list of 25 objects, each with:
+      "slug" (lowercase hyphens only), "title", "category", "description" (1 crisp sentence).
+    """
+    try:
+        data = call_gemini(prompt)
+        added = 0
+        for item in data.get("tools", []):
+            slug = item.get("slug", "").strip().lower().replace(" ", "-")
+            if slug and slug not in existing_slugs:
+                rows.append({
+                    "slug": slug,
+                    "title": item["title"].strip(),
+                    "category": item["category"].strip(),
+                    "description": item["description"].strip(),
+                    "status": "pending"
+                })
+                existing_slugs.add(slug)
+                added += 1
+        print(f"Auto-added {added} new unique tool ideas to topics.csv!")
+    except Exception as err:
+        print(f"Topic auto-discovery skipped this run: {err}")
+
 def main():
     if not API_KEY:
         raise ValueError("Missing GEMINI_API_KEY secret.")
@@ -47,6 +81,11 @@ def main():
 
     with open("topics.csv", "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+
+    # Automatically refill topics.csv if fewer than 10 pending tools remain
+    pending_count = sum(1 for r in rows if r["status"].strip().lower() == "pending")
+    if pending_count < 10:
+        replenish_topics(rows)
 
     generated_count = 0
     for row in rows:
@@ -105,10 +144,10 @@ def main():
     )
     index_html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Calcbox - Free Online Calculators & Utilities</title></head>
+<title>CalcBox - Free Online Calculators & Utilities</title></head>
 <body style="font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:0;">
 <header style="background:#ffffff;padding:1.2rem 2rem;border-bottom:1px solid #e2e8f0;">
-<div style="max-width:900px;margin:auto;font-weight:800;font-size:1.3rem;color:#2563eb;">⚡CalcBox </div></header>
+<div style="max-width:900px;margin:auto;font-weight:800;font-size:1.3rem;color:#2563eb;">🧮 CalcBox</div></header>
 <div style="max-width:900px;margin:2rem auto;padding:0 1rem;">
 <h1 style="margin-bottom:0.5rem;">Free Online Calculators & Utilities</h1>
 <p style="color:#475569;margin-top:0;">Fast, free, browser-based tools updated daily ({len(done_tools)} live tools).</p>
