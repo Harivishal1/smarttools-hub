@@ -9,11 +9,11 @@ loan-prepayment-calculator,Loan Prepayment Calculator,Finance & Loans,See intere
 loan-amortization-calculator,Loan Amortization Calculator,Finance & Loans,Generate a full month-by-month loan amortization schedule,done
 balance-transfer-calculator,Loan Balance Transfer Calculator,Finance & Loans,Compare savings from transferring your loan to a lower interest lender,done
 flat-vs-reducing-rate-calculator,Flat vs Reducing Interest Rate Calculator,Finance & Loans,Compare flat rate and reducing balance interest on the same loan,done
-simple-interest-calculator,Simple Interest Calculator,Finance & Loans,Calculate simple interest on a principal amount over time,pending
-compound-interest-calculator,Compound Interest Calculator,Finance & Loans,Calculate compound interest with flexible compounding frequency,pending
-sip-calculator,SIP Calculator,Finance & Loans,Estimate mutual fund SIP returns over time with expected annual return,pending
-step-up-sip-calculator,Step-Up SIP Calculator,Finance & Loans,Calculate SIP returns with an annual increase in monthly investment,pending
-lumpsum-calculator,Lumpsum Investment Calculator,Finance & Loans,Estimate the future value of a one-time mutual fund investment,pending
+simple-interest-calculator,Simple Interest Calculator,Finance & Loans,Calculate simple interest on a principal amount over time,done
+compound-interest-calculator,Compound Interest Calculator,Finance & Loans,Calculate compound interest with flexible compounding frequency,done
+sip-calculator,SIP Calculator,Finance & Loans,Estimate mutual fund SIP returns over time with expected annual return,done
+step-up-sip-calculator,Step-Up SIP Calculator,Finance & Loans,Calculate SIP returns with an annual increase in monthly investment,done
+lumpsum-calculator,Lumpsum Investment Calculator,Finance & Loans,Estimate the future value of a one-time mutual fund investment,done
 swp-calculator,SWP Calculator,Finance & Loans,Plan systematic withdrawals and see how long your corpus lasts,done
 ppf-calculator,PPF Calculator,Finance & Loans,Calculate Public Provident Fund maturity amount and interest earned,done
 epf-calculator,EPF Calculator,Finance & Loans,Estimate Employees Provident Fund corpus at retirement,done

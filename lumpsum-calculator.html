@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumpsum Investment Calculator | CalcBox</title>
+  <meta name="description" content="Estimate the future value of a one-time mutual fund investment" />
+  <link rel="canonical" href="https://vercel.applumpsum-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Lumpsum Investment Calculator | CalcBox" />
+  <meta property="og:description" content="Estimate the future value of a one-time mutual fund investment" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Lumpsum Investment Calculator</h1>
+    <p style="color: var(--muted);">Estimate the future value of a one-time mutual fund investment</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumpsum Investment Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-white text-gray-800">
+    <div class="max-w-4xl mx-auto p-6">
+        <h1 class="text-3xl font-bold mb-6 text-blue-600">Lumpsum Investment Calculator</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <div>
+                    <label for="investment" class="block font-semibold mb-1">Total Investment ($)</label>
+                    <input type="number" id="investment" value="100000" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+                </div>
+                <div>
+                    <label for="rate" class="block font-semibold mb-1">Expected Annual Return Rate (%)</label>
+                    <input type="number" id="rate" value="12" step="0.1" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+                </div>
+                <div>
+                    <label for="years" class="block font-semibold mb-1">Time Period (Years)</label>
+                    <input type="number" id="years" value="10" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+                </div>
+                <button onclick="calculateLumpsum()" class="w-full bg-blue-600 text-white font-semibold p-3 rounded hover:bg-blue-700 transition">Calculate</button>
+            </div>
+            <div class="flex flex-col justify-between">
+                <div id="result" class="result-box bg-gray-50 p-4 rounded border border-gray-200 space-y-2">
+                    <h3 class="text-lg font-semibold text-gray-700">Result Summary</h3>
+                    <p>Invested Amount: <span id="res-invested" class="font-bold text-gray-900">$100,000</span></p>
+                    <p>Est. Returns: <span id="res-returns" class="font-bold text-green-600">$210,585</span></p>
+                    <p>Total Value: <span id="res-total" class="font-bold text-blue-600">$310,585</span></p>
+                </div>
+                <div class="mt-4">
+                    <canvas id="lumpsumChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let myChart = null;
+
+        function calculateLumpsum() {
+            const p = parseFloat(document.getElementById('investment').value);
+            const r = parseFloat(document.getElementById('rate').value) / 100;
+            const n = parseFloat(document.getElementById('years').value);
+
+            if (isNaN(p) || isNaN(r) || isNaN(n) || p <= 0 || r < 0 || n <= 0) {
+                alert('Please enter valid positive numbers.');
+                return;
+            }
+
+            const futureValue = p * Math.pow((1 + r), n);
+            const estReturns = futureValue - p;
+
+            document.getElementById('res-invested').innerText = '$' + p.toLocaleString('en-US', {maximumFractionDigits: 0});
+            document.getElementById('res-returns').innerText = '$' + estReturns.toLocaleString('en-US', {maximumFractionDigits: 0});
+            document.getElementById('res-total').innerText = '$' + futureValue.toLocaleString('en-US', {maximumFractionDigits: 0});
+
+            updateChart(p, estReturns);
+        }
+
+        function updateChart(invested, returns) {
+            const ctx = document.getElementById('lumpsumChart').getContext('2d');
+            if (myChart) {
+                myChart.destroy();
+            }
+            myChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Invested Amount', 'Est. Returns'],
+                    datasets: [{
+                        data: [invested, returns],
+                        backgroundColor: ['#3b82f6', '#10b981']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initial calculation on load
+        calculateLumpsum();
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div><h2>Understanding Lumpsum Investments and Future Value</h2><p>A lumpsum investment involves putting a significant, one-time sum of money into an asset class, such as mutual funds, stocks, or bonds, rather than spreading contributions out over time (like dollar-cost averaging in SIPs). This strategy works exceptionally well when you have a windfall of cash—such as a bonus, inheritance, or sale of property—and want it to start compounding immediately.</p><h2>How the Lumpsum Calculator Works</h2><p>Our tool utilizes the standard compound interest formula to project your wealth growth over time:</p><p><strong>Future Value = P × (1 + r)^n</strong></p><ul><li><strong>P:</strong> Principal investment amount</li><li><strong>r:</strong> Annual expected rate of return (divided by 100)</li><li><strong>n:</strong> Investment duration in years</li></ul><p>By inputting your initial capital, estimated annual return percentage, and timeline, the calculator instantly computes your potential total wealth and earnings breakdown, backed by a visual chart.</p><h2>Frequently Asked Questions</h2><ul><li><strong>Is a lumpsum investment better than an SIP?</strong><br>Lumpsum investments historically outperform SIPs if the market rises immediately, because the entire amount starts compounding from day one. However, SIPs mitigate the risk of market timing volatility.</li><li><strong>What is a realistic expected rate of return?</strong><br>Depending on your risk appetite and asset allocation (equity vs. debt), historical equity mutual fund returns typically range between 10% to 15% annually over long horizons.</li><li><strong>Can I use this calculator for any currency?</strong><br>Yes! The math applies universally. You can treat the dollar sign as your local currency.</li></ul></div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="personal-loan-calculator.html">Personal Loan Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+<a href="loan-amortization-calculator.html">Loan Amortization Calculator</a>
+<a href="balance-transfer-calculator.html">Loan Balance Transfer Calculator</a>
+<a href="flat-vs-reducing-rate-calculator.html">Flat vs Reducing Interest Rate Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
