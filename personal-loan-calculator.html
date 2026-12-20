@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Loan Calculator | CalcBox</title>
+  <meta name="description" content="Calculate personal loan EMI and total repayment amount" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:image" content="https://vercel.app" />
+  <meta name="twitter:image" content="https://vercel.app" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+  <img src="logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+  <span>Calc<span style="color:#d9530f;">Box</span></span>
+</a>
+  </header>
+
+  <div class="container">
+    <h1>Personal Loan Calculator</h1>
+    <p style="color: var(--muted);">Calculate personal loan EMI and total repayment amount</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Loan Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+        }
+        .calculator-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-left: 5px solid #3498db;
+            border-radius: 4px;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .result-item span {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Personal Loan Calculator</h1>
+        <div class="form-group">
+            <label for="loan-amount">Loan Amount ($):</label>
+            <input type="number" id="loan-amount" placeholder="e.g., 10000" min="1" required>
+        </div>
+        <div class="form-group">
+            <label for="interest-rate">Annual Interest Rate (%):</label>
+            <input type="number" id="interest-rate" placeholder="e.g., 7.5" step="0.1" min="0" required>
+        </div>
+        <div class="form-group">
+            <label for="loan-term">Loan Term (Years):</label>
+            <input type="number" id="loan-term" placeholder="e.g., 3" min="1" required>
+        </div>
+        <button type="button" onclick="calculateLoan()">Calculate EMI</button>
+        
+        <div class="result-box" id="result">
+            <div class="result-item">Monthly EMI: <span id="emi-val">$0.00</span></div>
+            <div class="result-item">Total Interest: <span id="interest-val">$0.00</span></div>
+            <div class="result-item">Total Payment: <span id="total-val">$0.00</span></div>
+        </div>
+    </div>
+
+    <script>
+        function calculateLoan() {
+            const amountInput = document.getElementById('loan-amount').value;
+            const rateInput = document.getElementById('interest-rate').value;
+            const termInput = document.getElementById('loan-term').value;
+
+            const principal = parseFloat(amountInput);
+            const annualRate = parseFloat(rateInput);
+            const years = parseFloat(termInput);
+
+            if (isNaN(principal) || isNaN(annualRate) || isNaN(years) || principal <= 0 || annualRate < 0 || years <= 0) {
+                document.getElementById('emi-val').innerText = 'Invalid Input';
+                document.getElementById('interest-val').innerText = '-';
+                document.getElementById('total-val').innerText = '-';
+                return;
+            }
+
+            const monthlyRate = (annualRate / 100) / 12;
+            const numberOfPayments = years * 12;
+
+            let emi = 0;
+            let totalPayment = 0;
+            let totalInterest = 0;
+
+            if (monthlyRate === 0) {
+                emi = principal / numberOfPayments;
+                totalPayment = principal;
+                totalInterest = 0;
+            } else {
+                emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+                totalPayment = emi * numberOfPayments;
+                totalInterest = totalPayment - principal;
+            }
+
+            document.getElementById('emi-val').innerText = '$' + emi.toFixed(2);
+            document.getElementById('interest-val').innerText = '$' + totalInterest.toFixed(2);
+            document.getElementById('total-val').innerText = '$' + totalPayment.toFixed(2);
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Master Your Finances with Our Personal Loan Calculator</h2><p>Taking out a personal loan is a major financial decision. Whether you are consolidating debt, funding a home improvement project, or covering unexpected medical expenses, knowing your exact monthly financial commitment is crucial. Our free Personal Loan Calculator helps you seamlessly estimate your monthly Equated Monthly Installment (EMI), total interest payable, and overall repayment amount in seconds.</p><h3>How to Use the Personal Loan Calculator</h3><ul><li><strong>Loan Amount:</strong> Enter the total sum of money you plan to borrow from the lender.</li><li><strong>Annual Interest Rate:</strong> Input the percentage rate offered by your bank or financial institution.</li><li><strong>Loan Term:</strong> Specify the duration over which you will repay the loan, typically measured in years.</li></ul><h3>Why Calculate Your Loan EMI Beforehand?</h3><p>Planning your budget ahead of time prevents financial strain. By evaluating different loan terms and interest rates, you can choose a repayment plan that comfortably fits your monthly cash flow, saving you from potential defaults and excessive interest charges.</p><h2>Frequently Asked Questions</h2><ul><li><strong>What is an EMI?</strong> EMI stands for Equated Monthly Installment. It is the fixed amount paid by a borrower to a lender every month to pay off both principal and interest.</li><li><strong>How is personal loan interest calculated?</strong> Most personal loans use a reducing balance method, meaning interest is calculated on the remaining loan principal rather than the initial amount.</li><li><strong>Can I reduce my monthly EMI?</strong> Yes, you can lower your EMI by extending the loan term, securing a lower interest rate, or making a larger upfront down payment.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+    </div>
+  </div>
+
+<footer>
+  © 2026 CalcBox • <a href="about.html" style="color:var(--muted);">About</a> • <a href="contact.html" style="color:var(--muted);">Contact</a> • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+</footer>
+</body>
+</html>
