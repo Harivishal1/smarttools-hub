@@ -105,7 +105,7 @@ def main():
     )
     index_html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SmartTools Hub - Free Online Calculators & Utilities</title></head>
+<title>Calcbox - Free Online Calculators & Utilities</title></head>
 <body style="font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:0;">
 <header style="background:#ffffff;padding:1.2rem 2rem;border-bottom:1px solid #e2e8f0;">
 <div style="max-width:900px;margin:auto;font-weight:800;font-size:1.3rem;color:#2563eb;">⚡CalcBox </div></header>
