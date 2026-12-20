@@ -1,0 +1,244 @@
+slug,title,category,description,status
+emi-calculator,EMI Calculator,Finance & Loans,Calculate monthly EMI for any loan using principal / interest rate and tenure,done
+home-loan-emi-calculator,Home Loan EMI Calculator,Finance & Loans,Compute monthly home loan EMI with total interest and amortization schedule,done
+car-loan-calculator,Car Loan Calculator,Finance & Loans,Estimate monthly car loan payments and total interest cost,pending
+personal-loan-calculator,Personal Loan Calculator,Finance & Loans,Calculate personal loan EMI and total repayment amount,pending
+education-loan-calculator,Education Loan Calculator,Finance & Loans,Estimate education loan EMI including moratorium period interest,pending
+loan-eligibility-calculator,Loan Eligibility Calculator,Finance & Loans,Find how much loan you can get based on income and existing obligations,pending
+loan-prepayment-calculator,Loan Prepayment Calculator,Finance & Loans,See interest saved and tenure reduced by making part prepayments,pending
+loan-amortization-calculator,Loan Amortization Calculator,Finance & Loans,Generate a full month-by-month loan amortization schedule,pending
+balance-transfer-calculator,Loan Balance Transfer Calculator,Finance & Loans,Compare savings from transferring your loan to a lower interest lender,pending
+flat-vs-reducing-rate-calculator,Flat vs Reducing Interest Rate Calculator,Finance & Loans,Compare flat rate and reducing balance interest on the same loan,pending
+simple-interest-calculator,Simple Interest Calculator,Finance & Loans,Calculate simple interest on a principal amount over time,pending
+compound-interest-calculator,Compound Interest Calculator,Finance & Loans,Calculate compound interest with flexible compounding frequency,pending
+sip-calculator,SIP Calculator,Finance & Loans,Estimate mutual fund SIP returns over time with expected annual return,pending
+step-up-sip-calculator,Step-Up SIP Calculator,Finance & Loans,Calculate SIP returns with an annual increase in monthly investment,pending
+lumpsum-calculator,Lumpsum Investment Calculator,Finance & Loans,Estimate the future value of a one-time mutual fund investment,pending
+swp-calculator,SWP Calculator,Finance & Loans,Plan systematic withdrawals and see how long your corpus lasts,pending
+ppf-calculator,PPF Calculator,Finance & Loans,Calculate Public Provident Fund maturity amount and interest earned,pending
+epf-calculator,EPF Calculator,Finance & Loans,Estimate Employees Provident Fund corpus at retirement,pending
+nps-calculator,NPS Calculator,Finance & Loans,Project National Pension System corpus and expected monthly pension,pending
+fd-calculator,Fixed Deposit Calculator,Finance & Loans,Calculate fixed deposit maturity value and interest earned,pending
+rd-calculator,Recurring Deposit Calculator,Finance & Loans,Calculate recurring deposit maturity amount for monthly deposits,pending
+sukanya-samriddhi-calculator,Sukanya Samriddhi Yojana Calculator,Finance & Loans,Estimate SSY maturity amount for your girl child account,pending
+post-office-mis-calculator,Post Office MIS Calculator,Finance & Loans,Calculate monthly income from Post Office Monthly Income Scheme,pending
+senior-citizen-savings-calculator,Senior Citizen Savings Scheme Calculator,Finance & Loans,Calculate SCSS quarterly interest and maturity benefits,pending
+nsc-calculator,NSC Calculator,Finance & Loans,Calculate National Savings Certificate maturity value,pending
+kisan-vikas-patra-calculator,Kisan Vikas Patra Calculator,Finance & Loans,Find maturity value and doubling period for KVP investments,pending
+retirement-calculator,Retirement Calculator,Finance & Loans,Estimate the corpus you need to retire comfortably,pending
+fire-calculator,FIRE Calculator,Finance & Loans,Calculate your financial independence retire early number,pending
+inflation-calculator,Inflation Calculator,Finance & Loans,See how inflation erodes purchasing power over time,pending
+cagr-calculator,CAGR Calculator,Finance & Loans,Calculate compound annual growth rate of any investment,pending
+xirr-calculator,XIRR Calculator,Finance & Loans,Compute annualized returns for irregular cash flows,pending
+roi-calculator,ROI Calculator,Finance & Loans,Calculate return on investment percentage and annualized ROI,pending
+rule-of-72-calculator,Rule of 72 Calculator,Finance & Loans,Estimate how long it takes to double your money,pending
+credit-card-payoff-calculator,Credit Card Payoff Calculator,Finance & Loans,Find how long to clear credit card debt and interest paid,pending
+credit-card-interest-calculator,Credit Card Interest Calculator,Finance & Loans,Calculate interest charged on credit card outstanding balance,pending
+debt-snowball-calculator,Debt Snowball Calculator,Finance & Loans,Plan debt payoff using the snowball method,pending
+debt-avalanche-calculator,Debt Avalanche Calculator,Finance & Loans,Plan debt payoff by highest interest rate first,pending
+savings-goal-calculator,Savings Goal Calculator,Finance & Loans,Find monthly savings needed to reach a target amount,pending
+emergency-fund-calculator,Emergency Fund Calculator,Finance & Loans,Calculate how much emergency fund you should maintain,pending
+net-worth-calculator,Net Worth Calculator,Finance & Loans,Add assets and liabilities to compute your net worth,pending
+budget-planner-calculator,Monthly Budget Planner,Finance & Loans,Plan income and expenses with the 50/30/20 budgeting rule,pending
+rent-vs-buy-calculator,Rent vs Buy Calculator,Finance & Loans,Compare the long-term cost of renting versus buying a home,pending
+mortgage-calculator,Mortgage Calculator,Finance & Loans,Calculate monthly mortgage payment with taxes and insurance,pending
+mortgage-affordability-calculator,Mortgage Affordability Calculator,Finance & Loans,Find how much house you can afford based on income and debts,pending
+refinance-calculator,Refinance Calculator,Finance & Loans,Check if refinancing your loan saves money,pending
+down-payment-calculator,Down Payment Calculator,Finance & Loans,Calculate down payment needed for a home or car,pending
+property-tax-calculator,Property Tax Calculator,Finance & Loans,Estimate annual property tax from assessed value and rate,pending
+stamp-duty-calculator,Stamp Duty Calculator,Finance & Loans,Estimate stamp duty and registration charges on property purchase,pending
+rental-yield-calculator,Rental Yield Calculator,Finance & Loans,Calculate gross and net rental yield of an investment property,pending
+break-even-calculator,Break-Even Calculator,Finance & Loans,Find the sales volume needed to cover all costs,pending
+profit-margin-calculator,Profit Margin Calculator,Finance & Loans,Calculate gross / operating and net profit margins,pending
+markup-calculator,Markup Calculator,Finance & Loans,Calculate selling price from cost and markup percentage,pending
+discount-calculator,Discount Calculator,Finance & Loans,Calculate sale price and savings after percentage discount,pending
+gst-calculator,GST Calculator,Indian & Global Tax/Salary,Add or remove GST from any amount at 5 / 12 / 18 / 28 percent slabs,pending
+reverse-gst-calculator,Reverse GST Calculator,Indian & Global Tax/Salary,Extract base price and GST amount from a GST inclusive price,pending
+vat-calculator,VAT Calculator,Indian & Global Tax/Salary,Add or subtract VAT for any country rate,pending
+sales-tax-calculator,Sales Tax Calculator,Indian & Global Tax/Salary,Calculate US sales tax and total price by state rate,pending
+income-tax-calculator-india,Income Tax Calculator India,Indian & Global Tax/Salary,Compute income tax under old and new regime for the current year,pending
+old-vs-new-tax-regime-calculator,Old vs New Tax Regime Calculator,Indian & Global Tax/Salary,Compare tax liability under both Indian tax regimes,pending
+hra-exemption-calculator,HRA Exemption Calculator,Indian & Global Tax/Salary,Calculate tax exempt House Rent Allowance portion,pending
+tds-calculator,TDS Calculator,Indian & Global Tax/Salary,Calculate TDS on salary / rent / professional fees and more,pending
+advance-tax-calculator,Advance Tax Calculator,Indian & Global Tax/Salary,Compute advance tax installments and due dates,pending
+capital-gains-tax-calculator,Capital Gains Tax Calculator,Indian & Global Tax/Salary,Calculate short term and long term capital gains tax,pending
+section-80c-calculator,Section 80C Deduction Calculator,Indian & Global Tax/Salary,Plan eligible 80C investments and see tax saved,pending
+gratuity-calculator,Gratuity Calculator,Indian & Global Tax/Salary,Calculate gratuity payable based on last salary and years of service,pending
+leave-encashment-calculator,Leave Encashment Calculator,Indian & Global Tax/Salary,Estimate leave encashment amount and taxable portion,pending
+ctc-to-in-hand-salary-calculator,CTC to In-Hand Salary Calculator,Indian & Global Tax/Salary,Convert annual CTC to monthly take-home salary,pending
+salary-breakup-calculator,Salary Breakup Calculator,Indian & Global Tax/Salary,Split CTC into basic / HRA / allowances and deductions,pending
+professional-tax-calculator,Professional Tax Calculator,Indian & Global Tax/Salary,Find state wise professional tax on monthly salary,pending
+pf-contribution-calculator,PF Contribution Calculator,Indian & Global Tax/Salary,Calculate employee and employer provident fund contributions,pending
+esi-calculator,ESI Calculator,Indian & Global Tax/Salary,Calculate ESI employee and employer contribution,pending
+bonus-calculator-india,Statutory Bonus Calculator,Indian & Global Tax/Salary,Compute payable bonus under the Payment of Bonus Act,pending
+hourly-to-salary-calculator,Hourly to Salary Calculator,Indian & Global Tax/Salary,Convert hourly wage to daily / weekly / monthly and annual pay,pending
+salary-to-hourly-calculator,Salary to Hourly Calculator,Indian & Global Tax/Salary,Convert annual salary into an hourly rate,pending
+overtime-pay-calculator,Overtime Pay Calculator,Indian & Global Tax/Salary,Calculate overtime earnings at custom multiplier rates,pending
+salary-hike-calculator,Salary Hike Calculator,Indian & Global Tax/Salary,Find new salary and hike percentage after an increment,pending
+us-paycheck-calculator,US Paycheck Calculator,Indian & Global Tax/Salary,Estimate US take-home pay after federal tax and FICA,pending
+us-federal-income-tax-calculator,US Federal Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax by filing status and brackets,pending
+uk-income-tax-calculator,UK Income Tax Calculator,Indian & Global Tax/Salary,Calculate UK income tax and National Insurance,pending
+canada-income-tax-calculator,Canada Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax in Canada by bracket,pending
+australia-tax-calculator,Australia Tax Calculator,Indian & Global Tax/Salary,Calculate Australian income tax and Medicare levy,pending
+self-employment-tax-calculator,Self Employment Tax Calculator,Indian & Global Tax/Salary,Estimate US self employment tax for freelancers,pending
+freelancer-rate-calculator,Freelancer Rate Calculator,Indian & Global Tax/Salary,Work out the hourly rate you need to hit your income goal,pending
+tip-calculator,Tip Calculator,Indian & Global Tax/Salary,Calculate tip and split the bill between people,pending
+currency-converter-offline,Currency Converter,Indian & Global Tax/Salary,Convert amounts between currencies using manually entered rates,pending
+cgpa-to-percentage-calculator,CGPA to Percentage Calculator,Student & Exam Calculators,Convert CGPA to percentage using CBSE and university formulas,pending
+percentage-to-cgpa-calculator,Percentage to CGPA Calculator,Student & Exam Calculators,Convert marks percentage to CGPA on a 10 point scale,pending
+sgpa-calculator,SGPA Calculator,Student & Exam Calculators,Calculate semester grade point average from credits and grades,pending
+cgpa-calculator,CGPA Calculator,Student & Exam Calculators,Calculate cumulative grade point average across semesters,pending
+gpa-calculator,GPA Calculator,Student & Exam Calculators,Calculate GPA on a 4.0 scale from courses and credit hours,pending
+weighted-gpa-calculator,Weighted GPA Calculator,Student & Exam Calculators,Calculate weighted GPA with honors and AP course weighting,pending
+college-gpa-calculator,College GPA Calculator,Student & Exam Calculators,Track semester and cumulative college GPA,pending
+high-school-gpa-calculator,High School GPA Calculator,Student & Exam Calculators,Compute weighted and unweighted high school GPA,pending
+percentage-calculator,Percentage Calculator,Student & Exam Calculators,Solve any percentage problem including percent of and percent change,pending
+marks-percentage-calculator,Marks Percentage Calculator,Student & Exam Calculators,Calculate percentage from obtained and total marks,pending
+average-marks-calculator,Average Marks Calculator,Student & Exam Calculators,Find the average of marks across multiple subjects,pending
+grade-calculator,Grade Calculator,Student & Exam Calculators,Calculate your current course grade from assignment scores,pending
+final-grade-calculator,Final Grade Calculator,Student & Exam Calculators,Find the score needed on the final exam to reach a target grade,pending
+attendance-calculator,Attendance Percentage Calculator,Student & Exam Calculators,Calculate attendance percentage and classes needed for 75 percent,pending
+bunk-calculator,Bunk Calculator,Student & Exam Calculators,Find how many classes you can skip while keeping required attendance,pending
+jee-main-percentile-calculator,JEE Main Percentile Calculator,Student & Exam Calculators,Estimate JEE Main percentile from your raw score,pending
+neet-score-calculator,NEET Score Calculator,Student & Exam Calculators,Calculate NEET marks with correct and incorrect answer scoring,pending
+cat-percentile-calculator,CAT Percentile Calculator,Student & Exam Calculators,Estimate CAT percentile from expected score,pending
+gate-score-calculator,GATE Score Calculator,Student & Exam Calculators,Calculate normalized GATE score from marks,pending
+upsc-prelims-score-calculator,UPSC Prelims Score Calculator,Student & Exam Calculators,Calculate UPSC prelims marks with negative marking,pending
+sat-score-calculator,SAT Score Calculator,Student & Exam Calculators,Estimate SAT scaled score from raw section scores,pending
+ielts-band-score-calculator,IELTS Band Score Calculator,Student & Exam Calculators,Convert IELTS section scores to overall band score,pending
+toefl-score-calculator,TOEFL Score Calculator,Student & Exam Calculators,Add TOEFL section scores to get your total,pending
+negative-marking-calculator,Negative Marking Calculator,Student & Exam Calculators,Calculate exam score with negative marking per wrong answer,pending
+rank-predictor-calculator,Exam Rank Predictor,Student & Exam Calculators,Estimate expected rank from marks and past year trends,pending
+study-planner-calculator,Study Time Planner,Student & Exam Calculators,Plan daily study hours based on syllabus and exam date,pending
+pomodoro-timer,Pomodoro Timer,Student & Exam Calculators,Focus timer with work and break intervals,pending
+exam-countdown-timer,Exam Countdown Timer,Student & Exam Calculators,Count days hours and minutes left until your exam,pending
+scientific-calculator,Scientific Calculator,Student & Exam Calculators,Online scientific calculator with trig / log and exponent functions,pending
+fraction-calculator,Fraction Calculator,Student & Exam Calculators,Add / subtract / multiply and divide fractions with steps,pending
+quadratic-equation-solver,Quadratic Equation Solver,Student & Exam Calculators,Solve quadratic equations with roots and discriminant,pending
+lcm-hcf-calculator,LCM and HCF Calculator,Student & Exam Calculators,Find least common multiple and highest common factor,pending
+prime-number-checker,Prime Number Checker,Student & Exam Calculators,Check whether a number is prime and list prime factors,pending
+standard-deviation-calculator,Standard Deviation Calculator,Student & Exam Calculators,Calculate mean / variance and standard deviation of a data set,pending
+mean-median-mode-calculator,Mean Median Mode Calculator,Student & Exam Calculators,Find mean / median / mode and range of numbers,pending
+permutation-combination-calculator,Permutation and Combination Calculator,Student & Exam Calculators,Calculate nPr and nCr values instantly,pending
+image-resizer,Image Resizer,Image Resizers/Compressors,Resize images to custom pixel dimensions in your browser,pending
+image-compressor,Image Compressor,Image Resizers/Compressors,Compress JPG and PNG images with adjustable quality,pending
+compress-image-to-20kb,Compress Image to 20KB,Image Resizers/Compressors,Reduce image size to under 20KB for form uploads,pending
+compress-image-to-50kb,Compress Image to 50KB,Image Resizers/Compressors,Reduce image size to under 50KB for online applications,pending
+compress-image-to-100kb,Compress Image to 100KB,Image Resizers/Compressors,Reduce image size to under 100KB without visible quality loss,pending
+compress-image-to-200kb,Compress Image to 200KB,Image Resizers/Compressors,Reduce image size to under 200KB for web and email,pending
+compress-image-to-500kb,Compress Image to 500KB,Image Resizers/Compressors,Reduce image size to under 500KB quickly,pending
+passport-size-photo-maker,Passport Size Photo Maker,Image Resizers/Compressors,Crop and resize photos to passport size dimensions,pending
+signature-resizer,Signature Image Resizer,Image Resizers/Compressors,Resize signature images to exact dimensions and file size,pending
+resize-image-to-kb,Resize Image to Specific KB,Image Resizers/Compressors,Resize image to a target file size in kilobytes,pending
+resize-image-for-instagram,Instagram Image Resizer,Image Resizers/Compressors,Resize images to Instagram post and story dimensions,pending
+resize-image-for-youtube-thumbnail,YouTube Thumbnail Resizer,Image Resizers/Compressors,Resize images to 1280x720 YouTube thumbnail size,pending
+resize-image-for-facebook-cover,Facebook Cover Photo Resizer,Image Resizers/Compressors,Resize images to Facebook cover photo dimensions,pending
+resize-image-for-linkedin-banner,LinkedIn Banner Resizer,Image Resizers/Compressors,Resize images to LinkedIn banner dimensions,pending
+resize-image-for-whatsapp-dp,WhatsApp DP Resizer,Image Resizers/Compressors,Crop and resize pictures for WhatsApp profile photos,pending
+jpg-to-png-converter,JPG to PNG Converter,Image Resizers/Compressors,Convert JPG images to PNG format in the browser,pending
+png-to-jpg-converter,PNG to JPG Converter,Image Resizers/Compressors,Convert PNG images to JPG with adjustable quality,pending
+webp-to-jpg-converter,WebP to JPG Converter,Image Resizers/Compressors,Convert WebP images to JPG format,pending
+jpg-to-webp-converter,JPG to WebP Converter,Image Resizers/Compressors,Convert JPG images to modern WebP format,pending
+png-to-webp-converter,PNG to WebP Converter,Image Resizers/Compressors,Convert PNG images to smaller WebP files,pending
+webp-to-png-converter,WebP to PNG Converter,Image Resizers/Compressors,Convert WebP images to lossless PNG,pending
+image-to-base64-converter,Image to Base64 Converter,Image Resizers/Compressors,Encode any image as a Base64 data URI string,pending
+base64-to-image-converter,Base64 to Image Converter,Image Resizers/Compressors,Decode a Base64 string back into a downloadable image,pending
+image-cropper,Image Cropper,Image Resizers/Compressors,Crop images to custom area or fixed aspect ratios,pending
+image-rotator-flipper,Image Rotator and Flipper,Image Resizers/Compressors,Rotate and flip images horizontally or vertically,pending
+image-to-grayscale-converter,Image to Grayscale Converter,Image Resizers/Compressors,Convert color photos to black and white,pending
+image-color-picker,Image Color Picker,Image Resizers/Compressors,Pick HEX and RGB color codes from any uploaded image,pending
+image-watermark-tool,Image Watermark Tool,Image Resizers/Compressors,Add text or logo watermark to images,pending
+favicon-generator,Favicon Generator,Image Resizers/Compressors,Generate favicon sizes from any image,pending
+image-blur-tool,Image Blur Tool,Image Resizers/Compressors,Blur images or regions of images using canvas filters,pending
+meme-generator,Meme Generator,Image Resizers/Compressors,Add top and bottom captions to any image,pending
+word-counter,Word Counter,Text & SEO Utilities,Count words / characters / sentences and paragraphs instantly,pending
+character-counter,Character Counter,Text & SEO Utilities,Count characters with and without spaces,pending
+reading-time-calculator,Reading Time Calculator,Text & SEO Utilities,Estimate how long a text takes to read,pending
+case-converter,Case Converter,Text & SEO Utilities,Convert text to uppercase / lowercase / title case and sentence case,pending
+text-reverser,Text Reverser,Text & SEO Utilities,Reverse text / words or letters in a string,pending
+remove-duplicate-lines,Remove Duplicate Lines,Text & SEO Utilities,Delete duplicate lines from any list,pending
+sort-lines-alphabetically,Sort Lines Alphabetically,Text & SEO Utilities,Sort lines of text A to Z or Z to A,pending
+remove-extra-spaces,Remove Extra Spaces,Text & SEO Utilities,Strip extra spaces and blank lines from text,pending
+find-and-replace-tool,Find and Replace Tool,Text & SEO Utilities,Bulk find and replace text with regex support,pending
+lorem-ipsum-generator,Lorem Ipsum Generator,Text & SEO Utilities,Generate placeholder text by paragraphs or words,pending
+slug-generator,URL Slug Generator,Text & SEO Utilities,Turn any title into an SEO friendly URL slug,pending
+meta-tag-generator,Meta Tag Generator,Text & SEO Utilities,Generate title / description and viewport meta tags,pending
+open-graph-tag-generator,Open Graph Tag Generator,Text & SEO Utilities,Create Open Graph tags for social media sharing,pending
+twitter-card-generator,Twitter Card Generator,Text & SEO Utilities,Generate Twitter Card meta tags for your pages,pending
+robots-txt-generator,Robots.txt Generator,Text & SEO Utilities,Build a robots.txt file with allow and disallow rules,pending
+sitemap-xml-generator,Sitemap XML Generator,Text & SEO Utilities,Create sitemap.xml from a list of URLs,pending
+schema-markup-generator,Schema Markup Generator,Text & SEO Utilities,Generate JSON-LD structured data for articles and FAQs,pending
+faq-schema-generator,FAQ Schema Generator,Text & SEO Utilities,Produce FAQ page JSON-LD from questions and answers,pending
+keyword-density-checker,Keyword Density Checker,Text & SEO Utilities,Analyze keyword frequency and density in your content,pending
+serp-snippet-preview-tool,SERP Snippet Preview Tool,Text & SEO Utilities,Preview how your title and description appear in Google,pending
+title-length-checker,Title Tag Length Checker,Text & SEO Utilities,Check title tag length in characters and pixels,pending
+meta-description-length-checker,Meta Description Length Checker,Text & SEO Utilities,Check meta description length against Google limits,pending
+utm-link-builder,UTM Link Builder,Text & SEO Utilities,Build campaign URLs with UTM parameters,pending
+hashtag-generator,Hashtag Generator,Text & SEO Utilities,Create relevant hashtags from keywords for social posts,pending
+instagram-bio-font-generator,Fancy Text Generator,Text & SEO Utilities,Convert text to stylish Unicode fonts for social bios,pending
+text-to-speech-reader,Text to Speech Reader,Text & SEO Utilities,Read text aloud using the browser speech synthesis API,pending
+speech-to-text-dictation,Speech to Text Dictation,Text & SEO Utilities,Dictate text using the browser speech recognition API,pending
+text-diff-checker,Text Diff Checker,Text & SEO Utilities,Compare two texts and highlight differences,pending
+plagiarism-free-text-cleaner,Text Cleaner,Text & SEO Utilities,Remove HTML / special characters and formatting from pasted text,pending
+password-generator,Password Generator,Text & SEO Utilities,Generate strong random passwords with custom rules,pending
+random-number-generator,Random Number Generator,Text & SEO Utilities,Generate random numbers in any range,pending
+qr-code-generator,QR Code Generator,Text & SEO Utilities,Create QR codes for URLs / text and Wi-Fi,pending
+barcode-generator,Barcode Generator,Text & SEO Utilities,Generate Code128 and EAN barcodes as images,pending
+json-formatter,JSON Formatter and Validator,Developer Converters,Beautify / minify and validate JSON data,pending
+json-to-csv-converter,JSON to CSV Converter,Developer Converters,Convert JSON arrays into downloadable CSV,pending
+csv-to-json-converter,CSV to JSON Converter,Developer Converters,Convert CSV data into JSON format,pending
+json-to-xml-converter,JSON to XML Converter,Developer Converters,Convert JSON objects to XML markup,pending
+xml-to-json-converter,XML to JSON Converter,Developer Converters,Convert XML documents to JSON,pending
+yaml-to-json-converter,YAML to JSON Converter,Developer Converters,Convert YAML configuration into JSON,pending
+json-to-yaml-converter,JSON to YAML Converter,Developer Converters,Convert JSON into clean YAML,pending
+html-formatter,HTML Beautifier,Developer Converters,Format and indent messy HTML code,pending
+css-minifier,CSS Minifier,Developer Converters,Minify CSS to reduce file size,pending
+javascript-minifier,JavaScript Minifier,Developer Converters,Compress JavaScript by removing whitespace and comments,pending
+html-minifier,HTML Minifier,Developer Converters,Minify HTML to speed up page loads,pending
+sql-formatter,SQL Formatter,Developer Converters,Beautify and format SQL queries,pending
+base64-encoder-decoder,Base64 Encoder and Decoder,Developer Converters,Encode or decode text using Base64,pending
+url-encoder-decoder,URL Encoder and Decoder,Developer Converters,Percent encode or decode URLs and query strings,pending
+html-entity-encoder-decoder,HTML Entity Encoder and Decoder,Developer Converters,Convert special characters to HTML entities and back,pending
+jwt-decoder,JWT Decoder,Developer Converters,Decode JSON Web Token header and payload,pending
+md5-hash-generator,MD5 Hash Generator,Developer Converters,Generate MD5 hash from any text,pending
+sha256-hash-generator,SHA-256 Hash Generator,Developer Converters,Generate SHA-256 hashes using the Web Crypto API,pending
+uuid-generator,UUID Generator,Developer Converters,Generate random UUID v4 identifiers in bulk,pending
+timestamp-converter,Unix Timestamp Converter,Developer Converters,Convert Unix epoch time to human readable dates,pending
+regex-tester,Regex Tester,Developer Converters,Test regular expressions with live match highlighting,pending
+markdown-to-html-converter,Markdown to HTML Converter,Developer Converters,Convert Markdown text into clean HTML,pending
+html-to-markdown-converter,HTML to Markdown Converter,Developer Converters,Convert HTML markup into Markdown,pending
+markdown-previewer,Markdown Live Previewer,Developer Converters,Write Markdown and preview rendered output live,pending
+color-converter,Color Converter,Developer Converters,Convert between HEX / RGB / HSL and CMYK,pending
+color-palette-generator,Color Palette Generator,Developer Converters,Generate harmonious color palettes from a base color,pending
+css-gradient-generator,CSS Gradient Generator,Developer Converters,Create linear and radial CSS gradients with live preview,pending
+css-box-shadow-generator,CSS Box Shadow Generator,Developer Converters,Design box shadows visually and copy the CSS,pending
+css-border-radius-generator,CSS Border Radius Generator,Developer Converters,Generate border radius CSS visually,pending
+px-to-rem-converter,PX to REM Converter,Developer Converters,Convert pixels to rem and em units,pending
+number-base-converter,Number Base Converter,Developer Converters,Convert between binary / octal / decimal and hexadecimal,pending
+binary-to-text-converter,Binary to Text Converter,Developer Converters,Translate binary code into readable text and back,pending
+text-to-ascii-converter,Text to ASCII Converter,Developer Converters,Convert characters to ASCII codes and back,pending
+roman-numeral-converter,Roman Numeral Converter,Developer Converters,Convert numbers to Roman numerals and back,pending
+cron-expression-generator,Cron Expression Generator,Developer Converters,Build and explain cron schedule expressions,pending
+unit-converter,Unit Converter,Developer Converters,Convert length / weight / volume and temperature units,pending
+bmi-calculator,BMI Calculator,Health/Fitness Calculators,Calculate body mass index with weight category,pending
+bmr-calculator,BMR Calculator,Health/Fitness Calculators,Estimate basal metabolic rate using Mifflin-St Jeor equation,pending
+tdee-calculator,TDEE Calculator,Health/Fitness Calculators,Calculate total daily energy expenditure by activity level,pending
+calorie-calculator,Calorie Calculator,Health/Fitness Calculators,Find daily calorie needs for weight loss / maintenance or gain,pending
+macro-calculator,Macro Calculator,Health/Fitness Calculators,Split daily calories into protein / carbs and fat targets,pending
+protein-intake-calculator,Protein Intake Calculator,Health/Fitness Calculators,Estimate daily protein requirement by body weight and goal,pending
+water-intake-calculator,Water Intake Calculator,Health/Fitness Calculators,Calculate recommended daily water intake,pending
+ideal-weight-calculator,Ideal Weight Calculator,Health/Fitness Calculators,Estimate ideal body weight using standard formulas,pending
+body-fat-percentage-calculator,Body Fat Percentage Calculator,Health/Fitness Calculators,Estimate body fat using the US Navy method,pending
+waist-to-hip-ratio-calculator,Waist to Hip Ratio Calculator,Health/Fitness Calculators,Calculate waist to hip ratio and health risk level,pending
+pregnancy-due-date-calculator,Pregnancy Due Date Calculator,Health/Fitness Calculators,Estimate due date from last menstrual period,pending
+ovulation-calculator,Ovulation Calculator,Health/Fitness Calculators,Predict fertile window and ovulation day,pending
+period-calculator,Period Calculator,Health/Fitness Calculators,Track and predict your next menstrual cycle dates,pending
+conception-date-calculator,Conception Date Calculator,Health/Fitness Calculators,Estimate conception date from due date,pending
+age-calculator,Age Calculator,Health/Fitness Calculators,Calculate exact age in years / months and days,pending
+date-difference-calculator,Date Difference Calculator,Health/Fitness Calculators,Find days / weeks and months between two dates,pending
+heart-rate-zone-calculator,Heart Rate Zone Calculator,Health/Fitness Calculators,Calculate training heart rate zones by age,pending
+one-rep-max-calculator,One Rep Max Calculator,Health/Fitness Calculators,Estimate your 1RM from weight and reps,pending
+running-pace-calculator,Running Pace Calculator,Health/Fitness Calculators,Calculate pace / time and distance for runs,pending
+calories-burned-calculator,Calories Burned Calculator,Health/Fitness Calculators,Estimate calories burned during common activities,pending
+step-to-km-calculator,Steps to Km Calculator,Health/Fitness Calculators,Convert steps to distance and calories burned,pending
+sleep-calculator,Sleep Cycle Calculator,Health/Fitness Calculators,Find best bedtime or wake time using 90 minute cycles,pending
