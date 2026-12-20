@@ -21,22 +21,22 @@ def call_gemini(prompt):
     }
 
     host = "generativelanguage" + ".googleapis.com"
-    models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+    models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 
+    last_err = None
     for attempt in range(4):
         model = models[attempt % len(models)]
         url = f"https://{host}/v1beta/models/{model}:generateContent"
         try:
             req = urllib.request.Request(url, data=data_bytes, headers=headers)
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=90) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-        except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and attempt < 3:
-                print(f"Model {model} busy ({e.code}), retrying in 10s...")
-                time.sleep(10)
-                continue
-            raise RuntimeError(f"API Error {e.code}: {e.read().decode('utf-8')}")
+        except Exception as e:
+            last_err = str(e)
+            print(f"Attempt {attempt + 1} on {model} failed ({last_err}), retrying in 10s...")
+            time.sleep(10)
+    raise RuntimeError(f"API failed after 4 attempts. Last error: {last_err}")
 
 def main():
     if not API_KEY:
@@ -66,11 +66,15 @@ def main():
               1. "tool_code": Clean HTML inputs/file upload, action button, <div class="result-box" id="result"></div>, and inline <script> with input validation. Do NOT include <html>, <head>, or <body> tags.
               2. "seo_guide": Clean HTML (<h2>, <p>, <ul>, <li>) explaining how it works, key formulas/tips, and 3 helpful FAQs (around 300 words).
             """
-            result = call_gemini(prompt)
-            row["status"] = "done"
-            row["tool_code"] = result["tool_code"]
-            row["seo_guide"] = result["seo_guide"]
-            generated_count += 1
+            try:
+                result = call_gemini(prompt)
+                row["status"] = "done"
+                row["tool_code"] = result["tool_code"]
+                row["seo_guide"] = result["seo_guide"]
+                generated_count += 1
+            except Exception as err:
+                print(f"Skipping {row['title']} for now due to error: {err}")
+                break
 
     done_tools = [r for r in rows if r["status"].strip().lower() == "done"]
 
