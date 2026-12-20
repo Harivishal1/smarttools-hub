@@ -4,25 +4,22 @@ import json
 import random
 import time
 import urllib.request
-import urllib.error
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 BATCH_SIZE = 5
 DOMAIN = "calcbox-tools.vercel.app"
 
 NICHES = [
-    "Indian Personal Finance, Income Tax, GST, EPF, PPF & Banking Calculators",
-    "US & Global Mortgage, 401k, Credit Card Payoff & Investment Calculators",
-    "Engineering, Physics, Chemistry & Electrical Formula Calculators",
-    "University & Competitive Exam CGPA, GPA, Cutoff & Percentile Converters",
-    "Client-Side Image Resizers, Croppers, Format Converters & Color Pickers (HTML5 Canvas)",
-    "Client-Side PDF Merge, Split, Page Counter & Watermark Tools (using pdf-lib CDN)",
-    "Social Media Creator Calculators (YouTube RPM, Engagement Rate, Video Bitrate & Aspect Ratio)",
-    "Health, Pregnancy, Fitness Macros, Sleep Cycle & Hydration Calculators",
-    "Developer Utilities (Regex Tester, JWT Decoder, Base64, Cron Parser, CSS Box-Shadow Generator)",
-    "Small Business & E-Commerce Calculators (Shopify Profit Margin, Break-Even, Discount & Markup)",
-    "Construction, Real Estate, Land Area (Square Feet/Ground/Cent/Acre) & Paint Calculators",
-    "Date, Timezone, Countdown, Work Hours & Age Milestone Calculators"
+    "Indian Personal Finance, Income Tax, GST, EPF, PPF and Banking Calculators",
+    "US and Global Mortgage, 401k, Credit Card Payoff and Investment Calculators",
+    "Engineering, Physics, Chemistry and Electrical Formula Calculators",
+    "University and Competitive Exam CGPA, GPA, Cutoff and Percentile Converters",
+    "Client-Side Image Resizers, Croppers, Format Converters and Color Pickers using HTML5 Canvas",
+    "Client-Side PDF Merge, Split, Page Counter and Watermark Tools using pdf-lib CDN",
+    "Social Media Creator Calculators for YouTube RPM, Engagement Rate and Video Bitrate",
+    "Health, Pregnancy, Fitness Macros, Sleep Cycle and Hydration Calculators",
+    "Developer Utilities like Regex Tester, JWT Decoder, Base64, Cron Parser and CSS Generators",
+    "Small Business, E-Commerce Profit Margin, Break-Even, Land Area and Paint Calculators"
 ]
 
 def call_gemini(prompt):
@@ -31,11 +28,7 @@ def call_gemini(prompt):
         "generationConfig": {"responseMimeType": "application/json"}
     }
     data_bytes = json.dumps(payload).encode("utf-8")
-    headers = {
-        "Content-Type": "application/json",
-        "x-goog-api-key": API_KEY
-    }
-
+    headers = {"Content-Type": "application/json", "x-goog-api-key": API_KEY}
     host = "generativelanguage" + ".googleapis.com"
     models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 
@@ -58,23 +51,16 @@ def replenish_topics(rows):
     existing_slugs = {r["slug"].strip().lower().replace(" ", "-") for r in rows}
     chosen_niche = random.choice(NICHES)
     recent_titles = ", ".join([r["title"] for r in rows[-30:]])
-    print(f"Queue low. Auto-discovering 25 new tools in niche: {chosen_niche}...")
+    print(f"Auto-discovering 25 new tools in niche: {chosen_niche}...")
 
     prompt = f"""
-    Act as an SEO keyword researcher. Generate 25 unique, high-search-volume, single-purpose web tools or calculators specifically within this niche:
-    Niche: {chosen_niche}
-
-    Strictly avoid duplicating any of these existing tools: {recent_titles}
-
-    Rules:
-    - Every tool MUST run 100% client-side in Vanilla HTML/JavaScript (NO backend server tools like PDF-to-Word, OCR, or video downloaders).
-    - Target specific long-tail search queries people actually type into Google.
-    - Return strictly a JSON object with a single key "tools" containing 25 objects, each with:
-      "slug" (lowercase letters and hyphens only, no spaces), "title", "category", "description" (1 crisp sentence).
+    Generate 25 unique, high-search-volume, single-purpose web tools or calculators in this niche: {chosen_niche}.
+    Avoid duplicating: {recent_titles}.
+    Rules: Must run 100% client-side in Vanilla HTML/JS (no backend server tools).
+    Return strictly JSON: {{"tools": [{{"slug": "lowercase-hyphens", "title": "...", "category": "...", "description": "..."}}]}}
     """
     try:
         data = call_gemini(prompt)
-        added = 0
         for item in data.get("tools", []):
             slug = item.get("slug", "").strip().lower().replace(" ", "-")
             if slug and slug not in existing_slugs:
@@ -86,10 +72,8 @@ def replenish_topics(rows):
                     "status": "pending"
                 })
                 existing_slugs.add(slug)
-                added += 1
-        print(f"Auto-added {added} new unique tools in {chosen_niche}!")
     except Exception as err:
-        print(f"Topic auto-discovery skipped this run: {err}")
+        print(f"Topic auto-discovery skipped: {err}")
 
 def main():
     if not API_KEY:
@@ -104,8 +88,7 @@ def main():
     for r in rows:
         r["slug"] = r["slug"].strip().lower().replace(" ", "-")
 
-    pending_count = sum(1 for r in rows if r["status"].strip().lower() == "pending")
-    if pending_count < 10:
+    if sum(1 for r in rows if r["status"].strip().lower() == "pending") < 10:
         replenish_topics(rows)
 
     generated_count = 0
@@ -113,18 +96,11 @@ def main():
         if row["status"].strip().lower() == "pending" and generated_count < BATCH_SIZE:
             print(f"Building tool: {row['title']}...")
             prompt = f"""
-            Build a complete, working, self-contained HTML + inline Vanilla JavaScript tool for:
-            Title: {row['title']}
-            Category: {row['category']}
-            Description: {row['description']}
-
-            Rules:
-            - Must work 100% client-side in the browser.
-            - Do NOT include any style tags, inline dark backgrounds, or inline color overrides—use clean semantic HTML elements (label, input, select, button) so the page's built-in light stylesheet handles styling cleanly.
-            - If the tool needs PDF manipulation, QR codes, or charts, include a reliable jsDelivr/cdnjs script tag directly inside tool_code.
-            - Return strictly a JSON object with two keys:
-              1. "tool_code": Clean HTML inputs/file upload, action button, div with class="result-box" id="result", and inline script with input validation. Do NOT include html, head, or body tags.
-              2. "seo_guide": Clean HTML (h2, p, ul, li) explaining how it works, key formulas/tips, and 3 helpful FAQs (around 300 words).
+            Build a complete, working, client-side HTML + Vanilla JS tool for:
+            Title: {row['title']} | Category: {row['category']} | Description: {row['description']}
+            Rules: No <style> tags or dark colors. Use semantic <label>, <input>, <select>, <button>, and <div class="result-box" id="result"></div>.
+            Include jsDelivr/cdnjs <script> if PDF/QR/chart libraries are needed.
+            Return JSON with keys: "tool_code" (HTML + inline JS only) and "seo_guide" (HTML h2/p/ul/li guide + 3 FAQs, ~300 words).
             """
             try:
                 result = call_gemini(prompt)
@@ -133,17 +109,12 @@ def main():
                 row["seo_guide"] = result["seo_guide"]
                 generated_count += 1
             except Exception as err:
-                print(f"Skipping {row['title']} for now due to error: {err}")
+                print(f"Skipping {row['title']}: {err}")
                 break
 
     done_tools = [r for r in rows if r["status"].strip().lower() == "done" and os.path.exists(f"{r['slug']}.html")]
-
-    LT = "\x3c"
-    related_html = "\n".join(
-        [f'{LT}a href="{t["slug"]}.html">{t["title"]}{LT}/a>' for t in done_tools[-12:]]
-    )
-
-    logo_url = "https://" + DOMAIN + "/logo.png"
+    logo_url = f"https://{DOMAIN}/logo.png"
+    related_html = "\n".join([f'<a href="{t["slug"]}.html">{t["title"]}</a>' for t in done_tools[-12:]])
 
     for row in rows:
         if "tool_code" in row:
@@ -159,78 +130,67 @@ def main():
             with open(f"{row['slug']}.html", "w", encoding="utf-8") as f:
                 f.write(page_html)
 
-    cards_html = "\n".join(
-        [
-            f'{LT}div class="tool-card" style="background:#ffffff;padding:1.25rem;border-radius:10px;margin-bottom:1rem;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(15,23,42,0.04);">'
-            f'{LT}span style="color:#d9530f;font-size:0.75rem;font-weight:700;letter-spacing:0.05em;">{t["category"].upper()}{LT}/span>'
-            f'{LT}h3 style="margin:0.35rem 0;">{LT}a href="{t["slug"]}.html" style="color:#0f172a;text-decoration:none;">{t["title"]}{LT}/a>{LT}/h3>'
-            f'{LT}p style="color:#475569;margin:0;font-size:0.95rem;">{t["description"]}{LT}/p>{LT}/div>'
-            for t in reversed(done_tools)
-        ]
-    )
+    cards_html = "\n".join([
+        f'<div class="card"><span>{t["category"].upper()}</span>'
+        f'<h3><a href="{t["slug"]}.html">{t["title"]}</a></h3>'
+        f'<p>{t["description"]}</p></div>'
+        for t in reversed(done_tools)
+    ])
 
-    index_lines = [
-        f'{LT}!DOCTYPE html>',
-        f'{LT}html lang="en">',
-        f'{LT}head>',
-        f'  {LT}meta charset="UTF-8" />',
-        f'  {LT}meta name="viewport" content="width=device-width,initial-scale=1.0" />',
-        f'  {LT}title>CalcBox - Free Online Calculators & Utilities{LT}/title>',
-        f'  {LT}meta name="description" content="Fast, free, browser-based calculators, converters, and utilities updated daily." />',
-        f'  {LT}link rel="canonical" href="https://{DOMAIN}/" />',
-        f'  {LT}link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />',
-        f'  {LT}link rel="apple-touch-icon" href="/logo.png" />',
-        f'  {LT}meta property="og:title" content="CalcBox - Free Online Calculators & Utilities" />',
-        f'  {LT}meta property="og:description" content="Fast, free, browser-based calculators and utilities updated daily." />',
-        f'  {LT}meta property="og:image" content="{logo_url}" />',
-        f'  {LT}meta name="twitter:card" content="summary" />',
-        f'  {LT}meta name="twitter:image" content="{logo_url}" />',
-        f'{LT}/head>',
-        f'{LT}body style="font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:0;">',
-        f'  {LT}header style="background:#ffffff;padding:1.1rem 2rem;border-bottom:1px solid #e2e8f0;">',
-        f'    {LT}div style="max-width:900px;margin:auto;display:flex;align-items:center;gap:0.65rem;font-weight:800;font-size:1.35rem;color:#0f172a;">',
-        f'      {LT}img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />',
-        f'      {LT}span>Calc{LT}span style="color:#d9530f;">Box{LT}/span>{LT}/span>',
-        f'    {LT}/div>',
-        f'  {LT}/header>',
-        f'  {LT}div style="max-width:900px;margin:2rem auto;padding:0 1rem;">',
-f'    {LT}h1 style="margin-bottom:0.5rem;">Free Online Calculators & Utilities{LT}/h1>',
-f'    {LT}p style="color:#475569;margin-top:0;">Fast, free, browser-based tools updated daily ({len(done_tools)} live tools).{LT}/p>',
-f'    {LT}input type="text" id="searchBox" onkeyup="filterTools()" placeholder="Search {len(done_tools)} calculators & tools..." style="width:100%;padding:0.85rem;margin:1rem 0 1.5rem;border-radius:8px;border:1px solid #cbd5e1;font-size:1rem;box-sizing:border-box;" />',
-f'    {LT}div id="toolList">{cards_html}{LT}/div>',
-f'  {LT}/div>',
-f'  {LT}footer style="text-align:center;padding:2rem;color:#64748b;font-size:0.9rem;border-top:1px solid #e2e8f0;margin-top:3rem;background:#ffffff;">',
-f'    © 2026 CalcBox • {LT}a href="about.html" style="color:#475569;text-decoration:none;">About{LT}/a> • {LT}a href="contact.html" style="color:#475569;text-decoration:none;">Contact{LT}/a> • {LT}a href="privacy.html" style="color:#475569;text-decoration:none;">Privacy Policy{LT}/a>',
-f'  {LT}/footer>',
-f'  {LT}script>',
-f'    function filterTools() {{',
-f'      const q = document.getElementById("searchBox").value.toLowerCase();',
-f'      document.querySelectorAll(".tool-card").forEach(card => {{',
-f'        card.style.display = card.innerText.toLowerCase().includes(q) ? "block" : "none";',
-f'      }});',
-f'    }}',
-f'  {LT}/script>',
-f'{LT}/body>',
-f'{LT}/html>'
-]
-with open("index.html", "w", encoding="utf-8") as f:
-f.write("\n".join(index_lines))
-sitemap_ns = "http://www.sitemaps" + ".org/schemas/sitemap/0.9"
-sitemap_lines = [
-f'{LT}?xml version="1.0" encoding="UTF-8"?>',
-f'{LT}urlset xmlns="{sitemap_ns}">',
-f'  {LT}url>{LT}loc>https://{DOMAIN}/index.html{LT}/loc>{LT}/url>'
-]
-for t in done_tools:
-sitemap_lines.append(f'  {LT}url>{LT}loc>https://{DOMAIN}/{t["slug"]}.html{LT}/loc>{LT}/url>')
-sitemap_lines.append(f'{LT}/urlset>')
-with open("sitemap.xml", "w", encoding="utf-8") as f:
-f.write("\n".join(sitemap_lines))
-with open("topics.csv", "w", newline="", encoding="utf-8") as f:
-writer = csv.DictWriter(f, fieldnames=["slug", "title", "category", "description", "status"])
-writer.writeheader()
-for r in rows:
-writer.writerow({k: r[k] for k in ["slug", "title", "category", "description", "status"]})
-print(f"Done! Generated {generated_count} new tools. Total live tools: {len(done_tools)}.")
-if name == "main":
-main()
+    index_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>CalcBox - Free Online Calculators & Utilities</title>
+  <meta name="description" content="Fast, free, browser-based calculators, converters, and utilities updated daily.">
+  <link rel="canonical" href="https://{DOMAIN}/">
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <meta property="og:title" content="CalcBox - Free Online Calculators & Utilities">
+  <meta property="og:image" content="{logo_url}">
+  <meta name="twitter:card" content="summary"><meta name="twitter:image" content="{logo_url}">
+  <style>
+    body{{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0}}
+    header{{background:#fff;padding:1.1rem 2rem;border-bottom:1px solid #e2e8f0}}
+    .nav{{max-width:900px;margin:auto;display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.35rem}}
+    .nav img{{width:34px;height:34px;border-radius:8px;object-fit:cover}}
+    .wrap{{max-width:900px;margin:2rem auto;padding:0 1rem}}
+    input{{width:100%;padding:.85rem;margin:1rem 0 1.5rem;border-radius:8px;border:1px solid #cbd5e1;font-size:1rem;box-sizing:border-box}}
+    .card{{background:#fff;padding:1.25rem;border-radius:10px;margin-bottom:1rem;border:1px solid #e2e8f0}}
+    .card span{{color:#d9530f;font-size:.75rem;font-weight:700}}
+    .card h3{{margin:.35rem 0}} .card a{{color:#0f172a;text-decoration:none}} .card p{{color:#475569;margin:0;font-size:.95rem}}
+    footer{{text-align:center;padding:2rem;color:#64748b;font-size:.9rem;border-top:1px solid #e2e8f0;margin-top:3rem;background:#fff}}
+    footer a{{color:#475569;text-decoration:none}}
+  </style>
+</head>
+<body>
+  <header><div class="nav"><img src="/logo.png" alt="CalcBox"><span>Calc<span style="color:#d9530f">Box</span></span></div></header>
+  <div class="wrap">
+    <h1>Free Online Calculators & Utilities</h1>
+    <p style="color:#475569">Fast, free, browser-based tools updated daily ({len(done_tools)} live tools).</p>
+    <input type="text" id="q" onkeyup="f()" placeholder="Search {len(done_tools)} calculators & tools...">
+    <div id="list">{cards_html}</div>
+  </div>
+  <footer>&copy; 2026 CalcBox &bull; <a href="about.html">About</a> &bull; <a href="contact.html">Contact</a> &bull; <a href="privacy.html">Privacy Policy</a></footer>
+  <script>function f(){{const v=document.getElementById("q").value.toLowerCase();document.querySelectorAll(".card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none")}}</script>
+</body>
+</html>"""
+
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(index_html)
+
+    ns = "http://www.sitemaps" + ".org/schemas/sitemap/0.9"
+    urls = "\n".join([f"  <url><loc>https://{DOMAIN}/{t['slug']}.html</loc></url>" for t in done_tools])
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="{ns}">\n  <url><loc>https://{DOMAIN}/index.html</loc></url>\n{urls}\n</urlset>')
+
+    with open("topics.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["slug", "title", "category", "description", "status"])
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({k: r[k] for k in ["slug", "title", "category", "description", "status"]})
+
+    print(f"Done! Generated {generated_count} new tools. Total live tools: {len(done_tools)}.")
+
+if __name__ == "__main__":
+    main()
