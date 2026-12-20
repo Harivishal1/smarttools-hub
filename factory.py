@@ -108,7 +108,7 @@ def main():
 <title>SmartTools Hub - Free Online Calculators & Utilities</title></head>
 <body style="font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:0;">
 <header style="background:#ffffff;padding:1.2rem 2rem;border-bottom:1px solid #e2e8f0;">
-<div style="max-width:900px;margin:auto;font-weight:800;font-size:1.3rem;color:#2563eb;">⚡ SmartTools Hub</div></header>
+<div style="max-width:900px;margin:auto;font-weight:800;font-size:1.3rem;color:#2563eb;">⚡CalcBox </div></header>
 <div style="max-width:900px;margin:2rem auto;padding:0 1rem;">
 <h1 style="margin-bottom:0.5rem;">Free Online Calculators & Utilities</h1>
 <p style="color:#475569;margin-top:0;">Fast, free, browser-based tools updated daily ({len(done_tools)} live tools).</p>
