@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Amortization Calculator | CalcBox</title>
+  <meta name="description" content="Generate a full month-by-month loan amortization schedule" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">🧮 CalcBox</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Loan Amortization Calculator</h1>
+    <p style="color: var(--muted);">Generate a full month-by-month loan amortization schedule</p>
+
+    <div class="tool-box">
+      <div>
+  <form id="loan-form">
+    <div>
+      <label for="loan-amount">Loan Amount ($):</label>
+      <input type="number" id="loan-amount" value="250000" min="1" step="any" required>
+    </div>
+    <div>
+      <label for="interest-rate">Annual Interest Rate (%):</label>
+      <input type="number" id="interest-rate" value="6.5" min="0" step="0.01" required>
+    </div>
+    <div>
+      <label for="loan-term">Loan Term (Years):</label>
+      <input type="number" id="loan-term" value="30" min="1" step="1" required>
+    </div>
+    <button type="button" id="calc-btn">Calculate Amortization</button>
+  </form>
+  
+  <div class="result-box" id="result">
+    <p>Enter your loan details above and click 'Calculate Amortization' to view the schedule.</p>
+  </div>
+
+  <script>
+    document.getElementById('calc-btn').addEventListener('click', function() {
+      const principal = parseFloat(document.getElementById('loan-amount').value);
+      const annualRate = parseFloat(document.getElementById('interest-rate').value);
+      const years = parseInt(document.getElementById('loan-term').value);
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(principal) || principal <= 0 || isNaN(annualRate) || annualRate < 0 || isNaN(years) || years <= 0) {
+        resultDiv.innerHTML = '<p style="color: red;">Please enter valid positive numbers for all fields.</p>';
+        return;
+      }
+
+      const monthlyRate = annualRate / 100 / 12;
+      const totalPayments = years * 12;
+
+      let monthlyPayment;
+      if (monthlyRate === 0) {
+        monthlyPayment = principal / totalPayments;
+      } else {
+        monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) / (Math.pow(1 + monthlyRate, totalPayments) - 1);
+      }
+
+      let balance = principal;
+      let totalInterestPaid = 0;
+
+      let html = '<h3>Summary</h3>';
+      html += '<p><strong>Monthly Payment:</strong> $' + monthlyPayment.toFixed(2) + '</p>';
+      html += '<p><strong>Total Payments:</strong> $' + (monthlyPayment * totalPayments).toFixed(2) + '</p>';
+      html += '<p><strong>Total Interest:</strong> $' + ((monthlyPayment * totalPayments) - principal).toFixed(2) + '</p>';
+      
+      html += '<h3>Amortization Schedule</h3>';
+      html += '<div style="max-height: 400px; overflow-y: auto;"><table border="1" cellpadding="5" cellspacing="0" style="width: 100%; border-collapse: collapse; text-align: right;">';
+      html += '<thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>';
+
+      for (let month = 1; month <= totalPayments; month++) {
+        let interestPayment = balance * monthlyRate;
+        let principalPayment = monthlyPayment - interestPayment;
+        balance -= principalPayment;
+        totalInterestPaid += interestPayment;
+
+        if (balance < 0) balance = 0;
+
+        html += '<tr>';
+        html += '<td>' + month + '</td>';
+        html += '<td>$' + monthlyPayment.toFixed(2) + '</td>';
+        html += '<td>$' + principalPayment.toFixed(2) + '</td>';
+        html += '<td>$' + interestPayment.toFixed(2) + '</td>';
+        html += '<td>$' + balance.toFixed(2) + '</td>';
+        html += '</tr>';
+      }
+
+      html += '</tbody></table></div>';
+      resultDiv.innerHTML = html;
+    });
+  </script>
+</div>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Understanding the Loan Amortization Calculator</h2><p>A loan amortization calculator is an essential financial tool designed to help borrowers break down their regular loan payments into specific principal and interest components. Over the course of a standard fixed-rate loan, the proportion of each payment going toward interest decreases, while the portion paying down the principal increases. This tool gives you full transparency into your debt repayment trajectory month by month.</p><h2>How It Works & Key Formulas</h2><p>The core calculation relies on the standard amortization formula to determine your fixed monthly payment:</p><p><strong>M = P [ r(1 + r)^n ] / [ (1 + r)^n - 1 ]</strong></p><ul><li><strong>M</strong> = Total monthly payment</li><li><strong>P</strong> = Principal loan amount</li><li><strong>r</strong> = Monthly interest rate (Annual rate divided by 12)</li><li><strong>n</strong> = Total number of payments (Months)</li></ul><p>Each month, the remaining loan balance is multiplied by the monthly interest rate to determine that month's interest charge. Subtracting that interest from your total monthly payment reveals how much principal you've successfully paid off.</p><h2>Frequently Asked Questions</h2><ul><li><strong>What is loan amortization?</strong> Amortization is the process of spreading out a loan into a series of fixed periodic payments over time, consisting of both principal and interest.</li><li><strong>How can I pay off my loan faster?</strong> You can significantly reduce your total interest and shorten your loan term by making extra payments directly toward the principal balance.</li><li><strong>Does this calculator work for all loan types?</strong> This tool is optimized for fixed-rate loans such as standard mortgages, auto loans, and personal loans where the interest rate remains constant.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loan Eligibility Calculator | SmartTools Hub</title>
+  <title>Loan Eligibility Calculator | CalcBox</title>
   <meta name="description" content="Find how much loan you can get based on income and existing obligations" />
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
     header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
     .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
     .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
     .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
@@ -28,6 +28,7 @@
     }
     .tool-box button:hover { background: #1d4ed8 !important; }
     .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
     .related { margin-top: 2rem; }
     .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
@@ -36,126 +37,105 @@
 </head>
 <body>
   <header>
-    <a href="index.html">⚡ SmartTools Hub</a>
-    <a href="index.html" style="font-size:0.9rem; color:#475569;">All Tools →</a>
+    <a href="index.html">🧮 CalcBox</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600;">All Tools →</a>
   </header>
 
   <div class="container">
-    <div class="ad-slot">Advertisement Space</div>
     <h1>Loan Eligibility Calculator</h1>
     <p style="color: var(--muted);">Find how much loan you can get based on income and existing obligations</p>
 
     <div class="tool-box">
       <div>
-    <label for="monthlyIncome">Monthly Income ($):</label>
-    <input type="number" id="monthlyIncome" placeholder="e.g., 5000" min="0">
-
-    <label for="monthlyDebts">Existing Monthly Debt Obligations ($):</label>
-    <input type="number" id="monthlyDebts" placeholder="e.g., 500" min="0">
-
-    <label for="interestRate">Annual Interest Rate (%):</label>
-    <input type="number" id="interestRate" placeholder="e.g., 6.5" step="0.1" min="0">
-
-    <label for="loanTerm">Loan Term (Years):</label>
-    <select id="loanTerm">
-        <option value="15">15 Years</option>
-        <option value="20">20 Years</option>
-        <option value="30" selected>30 Years</option>
-    </select>
-
-    <label for="maxDti">Maximum Allowable DTI Ratio (%):</label>
-    <input type="number" id="maxDti" value="43" min="1" max="100">
-
-    <button onclick="calculateEligibility()">Calculate Eligibility</button>
-
-    <div class="result-box" id="result"></div>
-
-    <script>
-        function calculateEligibility() {
-            const income = parseFloat(document.getElementById('monthlyIncome').value);
-            const debts = parseFloat(document.getElementById('monthlyDebts').value) || 0;
-            const annualRate = parseFloat(document.getElementById('interestRate').value);
-            const years = parseInt(document.getElementById('loanTerm').value);
-            const maxDtiPercent = parseFloat(document.getElementById('maxDti').value);
-            const resultDiv = document.getElementById('result');
-
-            if (isNaN(income) || income <= 0) {
-                resultDiv.innerHTML = '<p style="color: red;">Please enter a valid monthly income.</p>';
-                return;
-            }
-
-            if (isNaN(annualRate) || annualRate < 0) {
-                resultDiv.innerHTML = '<p style="color: red;">Please enter a valid interest rate.</p>';
-                return;
-            }
-
-            const maxTotalMonthlyDebt = income * (maxDtiPercent / 100);
-            const availableMonthlyPayment = maxTotalMonthlyDebt - debts;
-
-            if (availableMonthlyPayment <= 0) {
-                resultDiv.innerHTML = '<p style="color: red;">Your existing monthly debts exceed or meet the maximum allowable debt-to-income ratio limit. Loan eligibility is $0.</p>';
-                return;
-            }
-
-            const monthlyRate = (annualRate / 100) / 12;
-            const totalMonths = years * 12;
-
-            let maxLoanAmount = 0;
-            if (monthlyRate === 0) {
-                maxLoanAmount = availableMonthlyPayment * totalMonths;
-            } else {
-                maxLoanAmount = availableMonthlyPayment * (Math.pow(1 + monthlyRate, totalMonths) - 1) / (monthlyRate * Math.pow(1 + monthlyRate, totalMonths));
-            }
-
-            resultDiv.innerHTML = `
-                <h3>Your Loan Eligibility Results</h3>
-                <p><strong>Maximum Estimated Loan Amount:</strong> $${maxLoanAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
-                <p><strong>Maximum Allowable Monthly Payment:</strong> $${availableMonthlyPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
-                <p><strong>Total Debt-to-Income (DTI) Limit:</strong> ${maxDtiPercent}%</p>
-            `;
-        }
-    </script>
+  <form id="loanForm" onsubmit="event.preventDefault(); calculateLoan();">
+    <div>
+      <label for="monthlyIncome">Monthly Gross Income ($):</label>
+      <input type="number" id="monthlyIncome" required min="0" step="any">
+    </div>
+    <div>
+      <label for="existingDebt">Existing Monthly Debt Obligations ($):</label>
+      <input type="number" id="existingDebt" required min="0" step="any">
+    </div>
+    <div>
+      <label for="interestRate">Annual Interest Rate (%):</label>
+      <input type="number" id="interestRate" required min="0" max="100" step="0.01" value="6.5">
+    </div>
+    <div>
+      <label for="loanTerm">Loan Term (Years):</label>
+      <input type="number" id="loanTerm" required min="1" max="50" value="30">
+    </div>
+    <div>
+      <label for="dtiLimit">Maximum Allowed DTI Ratio (%):</label>
+      <input type="number" id="dtiLimit" required min="1" max="100" value="43">
+    </div>
+    <button type="submit">Calculate Eligibility</button>
+  </form>
+  
+  <div class="result-box" id="result"></div>
 </div>
+
+<script>
+function calculateLoan() {
+  const income = parseFloat(document.getElementById('monthlyIncome').value);
+  const debt = parseFloat(document.getElementById('existingDebt').value);
+  const annualRate = parseFloat(document.getElementById('interestRate').value);
+  const years = parseInt(document.getElementById('loanTerm').value);
+  const dtiLimit = parseFloat(document.getElementById('dtiLimit').value) / 100;
+
+  const resultDiv = document.getElementById('result');
+
+  if (isNaN(income) || isNaN(debt) || isNaN(annualRate) || isNaN(years) || isNaN(dtiLimit)) {
+    resultDiv.innerHTML = '<p style="color:red;">Please fill in all fields with valid numbers.</p>';
+    return;
+  }
+
+  const maxTotalDebt = income * dtiLimit;
+  const maxNewPayment = maxTotalDebt - debt;
+
+  if (maxNewPayment <= 0) {
+    resultDiv.innerHTML = '<h3>Not Eligible</h3><p>Your existing debt obligations already meet or exceed the maximum allowed Debt-to-Income (DTI) ratio.</p>';
+    return;
+  }
+
+  const monthlyRate = annualRate / 100 / 12;
+  const totalPayments = years * 12;
+
+  // Formula: PV = PMT * [1 - (1 + r)^-n] / r
+  let maxLoanAmount = 0;
+  if (monthlyRate === 0) {
+    maxLoanAmount = maxNewPayment * totalPayments;
+  } else {
+    maxLoanAmount = maxNewPayment * (1 - Math.pow(1 + monthlyRate, -totalPayments)) / monthlyRate;
+  }
+
+  const currentDti = (debt / income) * 100;
+
+  resultDiv.innerHTML = `
+    <h3>Eligibility Results</h3>
+    <p><strong>Maximum Estimated Loan Amount:</strong> $${maxLoanAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+    <p><strong>Maximum Allowable New Monthly Payment:</strong> $${maxNewPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+    <p><strong>Current Debt-to-Income (DTI) Ratio:</strong> ${currentDti.toFixed(1)}%</p>
+  `;
+}
+</script>
     </div>
 
-    <div class="ad-slot">Advertisement Space</div>
-
-    <div class="guide">
+    <div class="app-promo">
       <div>
-    <h2>Understanding the Loan Eligibility Calculator</h2>
-    <p>Our Loan Eligibility Calculator helps you determine the maximum loan amount you can qualify for based on your monthly income, existing financial liabilities, and standard lending criteria. Lenders typically look at your Debt-to-Income (DTI) ratio to gauge your financial health and ability to repay borrowed funds.</p>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
 
-    <h2>Key Formulas and Tips</h2>
-    <ul>
-        <li><strong>Debt-to-Income (DTI) Ratio:</strong> This represents the percentage of your gross monthly income that goes toward paying debts. Most traditional lenders prefer a maximum DTI of 43% to ensure you have enough buffer for living expenses.</li>
-        <li><strong>Available Monthly Payment:</strong> Calculated by multiplying your gross monthly income by the maximum allowed DTI percentage, then subtracting your current recurring monthly debts (e.g., student loans, auto loans, credit card minimums).</li>
-        <li><strong>Loan Amortization:</strong> The maximum loan principal is derived using the standard mortgage/loan formula that factors in your available monthly payment, loan term in years, and annual interest rate.</li>
-    </ul>
-
-    <h2>Frequently Asked Questions (FAQs)</h2>
-    <ul>
-        <li>
-            <strong>What is a good DTI ratio for loan approval?</strong>
-            <p>A DTI ratio of 36% or lower is generally considered healthy by lenders. However, depending on the loan program, some lenders may approve borrowers with a DTI up to 43% or even higher if compensating factors like high credit scores or substantial savings exist.</p>
-        </li>
-        <li>
-            <strong>Does this calculator factor in property taxes and insurance?</strong>
-            <p>This tool calculates the principal and interest loan amount based on your inputs. If you are applying for a mortgage, remember to account for property taxes, homeowners insurance, and private mortgage insurance (PMI), which will reduce the actual maximum home purchase price.</p>
-        </li>
-        <li>
-            <strong>How can I increase my loan eligibility amount?</strong>
-            <p>You can improve your borrowing power by paying down existing debts to lower your monthly obligations, increasing your gross monthly income, securing a longer loan term, or shopping around for a lower interest rate.</p>
-        </li>
-    </ul>
-</div>
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>Understanding the Loan Eligibility Calculator</h2><p>Our Loan Eligibility Calculator is a powerful, client-side tool designed to help you determine how much financing you can comfortably secure based on your current financial standing. Lenders look closely at your income, existing financial commitments, and key metrics like the Debt-to-Income (DTI) ratio to decide approval amounts.</p><h2>Key Formulas and Financial Tips</h2><p>Lenders typically operate under strict DTI limits, often capping total monthly debt payments at 43% of your gross monthly income. The calculation relies on two main steps:</p><ul><li><strong>DTI Capacity:</strong> Your gross monthly income is multiplied by the maximum allowed DTI percentage to find your total allowable debt limit. Subtracting your existing monthly obligations reveals how much room you have for a new loan payment.</li><li><strong>Present Value of Annuity:</strong> Using the maximum allowable monthly payment, annual interest rate, and loan term, the tool uses standard amortization formulas to calculate the total principal loan amount you can afford.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>What is a Debt-to-Income (DTI) ratio?</strong> DTI is the percentage of your gross monthly income that goes toward paying debts such as mortgages, student loans, car payments, and credit cards. A lower DTI indicates better financial health and increases loan eligibility.</li><li><strong>Can I use this calculator for any type of loan?</strong> Yes, this tool provides a general estimate suitable for mortgages, personal loans, and auto loans, though specific lenders may enforce stricter guidelines or require additional fees.</li><li><strong>How can I improve my maximum loan eligibility?</strong> You can increase the amount you are eligible to borrow by paying down existing debts, increasing your gross monthly income, securing a longer loan term, or shopping around for a lower interest rate.</li></ul>
     </div>
 
     <div class="related">
-      <h3>More Free Tools</h3>
+      <h3>More Free CalcBox Tools</h3>
       <a href="emi-calculator.html">EMI Calculator</a>
-<a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
-<a href="car-loan-calculator.html">Car Loan Calculator</a>
-<a href="personal-loan-calculator.html">Personal Loan Calculator</a>
 <a href="education-loan-calculator.html">Education Loan Calculator</a>
 <a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
 <a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
@@ -163,7 +143,7 @@
   </div>
 
   <footer>
-    © 2026 SmartTools Hub • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+    © 2026 CalcBox • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
   </footer>
 </body>
 </html>

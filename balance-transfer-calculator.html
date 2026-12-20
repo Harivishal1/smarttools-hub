@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Balance Transfer Calculator | CalcBox</title>
+  <meta name="description" content="Compare savings from transferring your loan to a lower interest lender" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .ad-slot { background: #f1f5f9; border: 1px dashed #cbd5e1; color: var(--muted); text-align: center; padding: 1rem; margin: 1.5rem 0; border-radius: 8px; font-size: 0.85rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">🧮 CalcBox</a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Loan Balance Transfer Calculator</h1>
+    <p style="color: var(--muted);">Compare savings from transferring your loan to a lower interest lender</p>
+
+    <div class="tool-box">
+      <div>
+    <p>Compare the total costs of your current loan against a new balance transfer offer to see if you can save money.</p>
+    
+    <div>
+        <label for="currentBalance">Current Loan Balance ($):</label>
+        <input type="number" id="currentBalance" value="20000" min="0" step="100">
+    </div>
+    
+    <div>
+        <label for="currentRate">Current Interest Rate (% APR):</label>
+        <input type="number" id="currentRate" value="12.5" min="0" step="0.01">
+    </div>
+    
+    <div>
+        <label for="newRate">New Interest Rate (% APR):</label>
+        <input type="number" id="newRate" value="7.5" min="0" step="0.01">
+    </div>
+    
+    <div>
+        <label for="remainingMonths">Remaining Term (Months):</label>
+        <input type="number" id="remainingMonths" value="36" min="1" step="1">
+    </div>
+    
+    <div>
+        <label for="transferFeePct">Balance Transfer Fee (% of Balance):</label>
+        <input type="number" id="transferFeePct" value="3.0" min="0" step="0.1">
+    </div>
+    
+    <div>
+        <button type="button" id="calculateBtn">Calculate Savings</button>
+    </div>
+
+    <div class="result-box" id="result"></div>
+</div>
+
+<script>
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+        const balance = parseFloat(document.getElementById('currentBalance').value);
+        const currentRate = parseFloat(document.getElementById('currentRate').value) / 100 / 12;
+        const newRate = parseFloat(document.getElementById('newRate').value) / 100 / 12;
+        const months = parseInt(document.getElementById('remainingMonths').value);
+        const transferFeePct = parseFloat(document.getElementById('transferFeePct').value) / 100;
+
+        const resultDiv = document.getElementById('result');
+
+        if (isNaN(balance) || isNaN(currentRate) || isNaN(newRate) || isNaN(months) || isNaN(transferFeePct) || balance <= 0 || months <= 0) {
+            resultDiv.innerHTML = '<p style="color: red;">Please enter valid positive numbers for all fields.</p>';
+            return;
+        }
+
+        // Current Loan Monthly Payment & Total Cost
+        let currentMonthlyPayment = 0;
+        let currentTotalCost = 0;
+        if (currentRate === 0) {
+            currentMonthlyPayment = balance / months;
+            currentTotalCost = balance;
+        } else {
+            currentMonthlyPayment = (balance * currentRate * Math.pow(1 + currentRate, months)) / (Math.pow(1 + currentRate, months) - 1);
+            currentTotalCost = currentMonthlyPayment * months;
+        }
+
+        // Transfer Fee
+        const transferFee = balance * transferFeePct;
+        const newPrincipal = balance + transferFee;
+
+        // New Loan Monthly Payment & Total Cost
+        let newMonthlyPayment = 0;
+        let newTotalCost = 0;
+        if (newRate === 0) {
+            newMonthlyPayment = newPrincipal / months;
+            newTotalCost = newPrincipal;
+        } else {
+            newMonthlyPayment = (newPrincipal * newRate * Math.pow(1 + newRate, months)) / (Math.pow(1 + newRate, months) - 1);
+            newTotalCost = newMonthlyPayment * months;
+        }
+
+        const netSavings = currentTotalCost - newTotalCost;
+        const monthlySavings = currentMonthlyPayment - newMonthlyPayment;
+
+        let recommendationHtml = '';
+        if (netSavings > 0) {
+            recommendationHtml = `<p><strong>Recommendation:</strong> Transferring your balance could save you money overall!</p>`;
+        } else {
+            recommendationHtml = `<p><strong>Recommendation:</strong> The transfer fee outweighs the interest savings. It might not be worth transferring.</p>`;
+        }
+
+        resultDiv.innerHTML = `
+            <h3>Calculation Results</h3>
+            <p><strong>Current Monthly Payment:</strong> $${currentMonthlyPayment.toFixed(2)}</p>
+            <p><strong>New Monthly Payment:</strong> $${newMonthlyPayment.toFixed(2)}</p>
+            <p><strong>Monthly Savings:</strong> $${monthlySavings.toFixed(2)}</p>
+            <hr>
+            <p><strong>Transfer Fee Amount:</strong> $${transferFee.toFixed(2)}</p>
+            <p><strong>Current Total Remaining Cost:</strong> $${currentTotalCost.toFixed(2)}</p>
+            <p><strong>New Total Cost (incl. fee):</strong> $${newTotalCost.toFixed(2)}</p>
+            <p><strong>Net Total Savings:</strong> $${netSavings.toFixed(2)}</p>
+            ${recommendationHtml}
+        `;
+    });
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+<script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <div class="guide">
+      <h2>How to Use the Loan Balance Transfer Calculator</h2>
+<p>A balance transfer involves moving your existing loan or credit card debt to a new lender that offers a lower interest rate. This tool helps you weigh the interest savings against any upfront balance transfer fees to determine if the switch makes financial sense.</p>
+
+<h3>Key Formulas & Tips</h3>
+<ul>
+  <li><strong>Amortization Formula:</strong> Calculates your fixed monthly payments based on principal, monthly interest rate, and remaining term.</li>
+  <li><strong>Transfer Fee Impact:</strong> Many lenders charge a percentage (e.g., 3%) of the transferred amount. This fee is typically added to your new principal balance.</li>
+  <li><strong>Term Consistency:</strong> For an accurate comparison, keep the remaining term (in months) equal to your original debt's timeline, or adjust your payments accordingly.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+<ul>
+  <li><strong>Does a balance transfer hurt my credit score?</strong> Applying for a new loan usually triggers a hard inquiry, which can cause a temporary, minor dip in your credit score. However, lowering your utilization and paying off debt faster generally improves your score over time.</li>
+  <li><strong>Are there promotional 0% APR balance transfers?</strong> Yes, many credit cards offer 0% APR intro periods for balance transfers. If you utilize a 0% offer, set your new interest rate to 0% in the calculator to see maximum potential savings.</li>
+  <li><strong>What if the transfer fee is higher than my savings?</strong> If the net savings calculate as negative, the upfront fee erodes any interest benefits, meaning you are better off sticking with your current lender.</li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <a href="emi-calculator.html">EMI Calculator</a>
+<a href="education-loan-calculator.html">Education Loan Calculator</a>
+<a href="loan-eligibility-calculator.html">Loan Eligibility Calculator</a>
+<a href="loan-prepayment-calculator.html">Loan Prepayment Calculator</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="privacy.html" style="color:var(--muted);">Privacy Policy</a>
+  </footer>
+</body>
+</html>
