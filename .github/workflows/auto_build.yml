@@ -5,6 +5,10 @@ on:
     - cron: '0 */12 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: tool-factory-lock
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -30,4 +34,4 @@ jobs:
           git config --global user.name "ToolFactoryBot"
           git config --global user.email "bot@https://github.com"
           git add .
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-generate new tools" && git pull --rebase && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-generate new tools" && git pull --rebase -X ours && git push)
