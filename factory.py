@@ -6,7 +6,8 @@ import urllib.request
 import urllib.error
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
-BATCH_SIZE = 5  # 5 tools x 2 runs/day = 10 tools per day
+BATCH_SIZE = 5  # 5 tools x 2 runs/day = 10 new tools every 24 hours
+DOMAIN = "smarttools-hub-pi.vercel.app"
 
 def call_gemini(prompt):
     payload = {
@@ -36,3 +37,96 @@ def call_gemini(prompt):
                 time.sleep(10)
                 continue
             raise RuntimeError(f"API Error {e.code}: {e.read().decode('utf-8')}")
+
+def main():
+    if not API_KEY:
+        raise ValueError("Missing GEMINI_API_KEY secret.")
+
+    with open("template.html", "r", encoding="utf-8") as f:
+        template = f.read()
+
+    with open("topics.csv", "r", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    generated_count = 0
+    for row in rows:
+        if row["status"].strip().lower() == "pending" and generated_count < BATCH_SIZE:
+            print(f"Building tool: {row['title']}...")
+            prompt = f"""
+            Build a complete, working, self-contained HTML + inline Vanilla JavaScript tool for:
+            Title: {row['title']}
+            Category: {row['category']}
+            Description: {row['description']}
+
+            Rules:
+            - Must work 100% client-side in the browser.
+            - If the tool needs PDF manipulation, QR codes, or charts, include a reliable jsDelivr/cdnjs <script> tag directly inside tool_code.
+            - Return strictly a JSON object with two keys:
+              1. "tool_code": Clean HTML inputs/file upload, action button, <div class="result-box" id="result"></div>, and inline <script> with input validation. Do NOT include <html>, <head>, or <body> tags.
+              2. "seo_guide": Clean HTML (<h2>, <p>, <ul>, <li>) explaining how it works, key formulas/tips, and 3 helpful FAQs (around 300 words).
+            """
+            result = call_gemini(prompt)
+            row["status"] = "done"
+            row["tool_code"] = result["tool_code"]
+            row["seo_guide"] = result["seo_guide"]
+            generated_count += 1
+
+    done_tools = [r for r in rows if r["status"].strip().lower() == "done"]
+
+    related_html = "\n".join(
+        [f'<a href="{t["slug"]}.html">{t["title"]}</a>' for t in done_tools[-12:]]
+    )
+
+    for row in rows:
+        if "tool_code" in row:
+            page_html = (
+                template.replace("{{TITLE}}", row["title"])
+                .replace("{{DESCRIPTION}}", row["description"])
+                .replace("{{TOOL_HTML_AND_JS}}", row["tool_code"])
+                .replace("{{SEO_GUIDE_HTML}}", row["seo_guide"])
+                .replace("{{RELATED_LINKS}}", related_html)
+            )
+            with open(f"{row['slug']}.html", "w", encoding="utf-8") as f:
+                f.write(page_html)
+
+    cards_html = "\n".join(
+        [
+            f'<div style="background:#1e293b;padding:1.2rem;border-radius:10px;margin-bottom:1rem;">'
+            f'<span style="color:#38bdf8;font-size:0.8rem;font-weight:700;">{t["category"].upper()}</span>'
+            f'<h3 style="margin:0.3rem 0;"><a href="{t["slug"]}.html" style="color:#f8fafc;text-decoration:none;">{t["title"]}</a></h3>'
+            f'<p style="color:#94a3b8;margin:0;font-size:0.95rem;">{t["description"]}</p></div>'
+            for t in reversed(done_tools)
+        ]
+    )
+    index_html = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SmartTools Hub - Free Online Calculators & Utilities</title></head>
+<body style="font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:2rem;">
+<div style="max-width:900px;margin:auto;">
+<h1>⚡ SmartTools Hub</h1><p style="color:#94a3b8;">Free instant calculators, converters, and utilities updated daily ({len(done_tools)} live tools).</p>
+<div style="margin-top:2rem;">{cards_html}</div></div></body></html>"""
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(index_html)
+
+    sitemap_ns = "http://www.sitemaps" + ".org/schemas/sitemap/0.9"
+    sitemap_urls = "\n".join(
+        [f"  <url><loc>https://{DOMAIN}/{t['slug']}.html</loc></url>" for t in done_tools]
+    )
+    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="{sitemap_ns}">
+  <url><loc>https://{DOMAIN}/index.html</loc></url>
+{sitemap_urls}
+</urlset>"""
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(sitemap_xml)
+
+    with open("topics.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["slug", "title", "category", "description", "status"])
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({k: r[k] for k in ["slug", "title", "category", "description", "status"]})
+
+    print(f"Done! Generated {generated_count} new tools. Total live tools: {len(done_tools)}.")
+
+if __name__ == "__main__":
+    main()
