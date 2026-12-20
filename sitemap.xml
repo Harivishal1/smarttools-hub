@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-DOMAIN-HERE/index.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN-HERE/emi-calculator.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN-HERE/home-loan-emi-calculator.html</loc></url>
+  <url><loc>https://smarttools-hub-pi.vercel.app/index.html</loc></url>
+  <url><loc>https://smarttools-hub-pi.vercel.app/emi-calculator.html</loc></url>
+  <url><loc>https://smarttools-hub-pi.vercel.app/home-loan-emi-calculator.html</loc></url>
 </urlset>
