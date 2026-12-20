@@ -25,7 +25,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python factory.py
 
-       - name: Commit and push generated tools
+      - name: Commit and push generated tools
         run: |
           git config --global user.name "ToolFactoryBot"
           git config --global user.email "bot@https://github.com"
