@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Card Payoff Calculator | CalcBox</title>
+  <meta name="description" content="Find how long to clear credit card debt and interest paid" />
+  <link rel="canonical" href="https://vercel.appcredit-card-payoff-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Credit Card Payoff Calculator | CalcBox" />
+  <meta property="og:description" content="Find how long to clear credit card debt and interest paid" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Credit Card Payoff Calculator</h1>
+    <p style="color: var(--muted);">Find how long to clear credit card debt and interest paid</p>
+
+    <div class="tool-box">
+      <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="max-w-4xl mx-auto p-4 sm:p-6 bg-white rounded-xl shadow-md border border-slate-200">
+  <div class="mb-6 text-center">
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-800">Credit Card Payoff Calculator</h1>
+    <p class="text-slate-600 text-sm sm:text-base mt-1">Calculate payoff time, interest costs, or required monthly payments.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Inputs Panel -->
+    <div class="space-y-4 bg-slate-50 p-5 rounded-lg border border-slate-200">
+      <div>
+        <label for="calc-mode" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Calculation Goal</label>
+        <select id="calc-mode" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-medium">
+          <option value="fixed-payment">Fixed Monthly Payment (Find Payoff Time)</option>
+          <option value="fixed-time">Target Payoff Date (Find Monthly Payment)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="card-balance" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Current Card Balance ($)</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-medium">$</span>
+          <input type="number" id="card-balance" value="5000" min="1" step="any" class="w-full pl-8 pr-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-medium" placeholder="5000">
+        </div>
+      </div>
+
+      <div>
+        <label for="interest-rate" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Annual Percentage Rate (APR %)</label>
+        <div class="relative">
+          <input type="number" id="interest-rate" value="21.99" min="0" max="100" step="0.01" class="w-full pl-3 pr-8 py-2 bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-medium" placeholder="21.99">
+          <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 font-medium">%</span>
+        </div>
+      </div>
+
+      <div id="payment-input-group">
+        <label for="monthly-payment" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Monthly Payment ($)</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-medium">$</span>
+          <input type="number" id="monthly-payment" value="200" min="1" step="any" class="w-full pl-8 pr-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-medium" placeholder="200">
+        </div>
+      </div>
+
+      <div id="months-input-group" class="hidden">
+        <label for="target-months" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Desired Payoff Time (Months)</label>
+        <div class="relative">
+          <input type="number" id="target-months" value="24" min="1" max="360" step="1" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 font-medium" placeholder="24">
+        </div>
+      </div>
+
+      <button type="button" id="calc-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-md shadow transition duration-150 ease-in-out cursor-pointer">
+        Calculate Payoff Plan
+      </button>
+    </div>
+
+    <!-- Outputs & Chart Panel -->
+    <div class="flex flex-col justify-between space-y-4">
+      <div class="result-box" id="result">
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-5">
+          <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="bg-white p-3 rounded-md shadow-sm border border-blue-100">
+              <p class="text-xs text-slate-500 font-semibold uppercase tracking-wide">Payoff Time</p>
+              <p class="text-xl font-bold text-blue-700 mt-1" id="out-time">-</p>
+            </div>
+            <div class="bg-white p-3 rounded-md shadow-sm border border-blue-100">
+              <p class="text-xs text-slate-500 font-semibold uppercase tracking-wide">Monthly Payment</p>
+              <p class="text-xl font-bold text-slate-800 mt-1" id="out-payment">-</p>
+            </div>
+            <div class="bg-white p-3 rounded-md shadow-sm border border-blue-100">
+              <p class="text-xs text-slate-500 font-semibold uppercase tracking-wide">Total Interest</p>
+              <p class="text-xl font-bold text-rose-600 mt-1" id="out-interest">-</p>
+            </div>
+            <div class="bg-white p-3 rounded-md shadow-sm border border-blue-100">
+              <p class="text-xs text-slate-500 font-semibold uppercase tracking-wide">Total Cost</p>
+              <p class="text-xl font-bold text-emerald-700 mt-1" id="out-total">-</p>
+            </div>
+          </div>
+          <div id="status-msg" class="mt-3 text-xs text-slate-600 text-center font-medium"></div>
+        </div>
+      </div>
+
+      <div class="bg-white p-3 rounded-lg border border-slate-200 flex-1 flex flex-col justify-center min-h-[200px]">
+        <canvas id="payoffChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let chartInstance = null;
+
+  const calcMode = document.getElementById('calc-mode');
+  const paymentGroup = document.getElementById('payment-input-group');
+  const monthsGroup = document.getElementById('months-input-group');
+  const balanceInput = document.getElementById('card-balance');
+  const aprInput = document.getElementById('interest-rate');
+  const paymentInput = document.getElementById('monthly-payment');
+  const monthsInput = document.getElementById('target-months');
+  const calcBtn = document.getElementById('calc-btn');
+
+  const outTime = document.getElementById('out-time');
+  const outPayment = document.getElementById('out-payment');
+  const outInterest = document.getElementById('out-interest');
+  const outTotal = document.getElementById('out-total');
+  const statusMsg = document.getElementById('status-msg');
+
+  calcMode.addEventListener('change', () => {
+    if (calcMode.value === 'fixed-payment') {
+      paymentGroup.classList.remove('hidden');
+      monthsGroup.classList.add('hidden');
+    } else {
+      paymentGroup.classList.add('hidden');
+      monthsGroup.classList.remove('hidden');
+    }
+    calculate();
+  });
+
+  calcBtn.addEventListener('click', calculate);
+  balanceInput.addEventListener('input', calculate);
+  aprInput.addEventListener('input', calculate);
+  paymentInput.addEventListener('input', calculate);
+  monthsInput.addEventListener('input', calculate);
+
+  function formatCurrency(val) {
+    return '$' + Math.max(0, val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function calculate() {
+    const balance = parseFloat(balanceInput.value) || 0;
+    const apr = parseFloat(aprInput.value) || 0;
+    const monthlyRate = (apr / 100) / 12;
+    const mode = calcMode.value;
+
+    if (balance <= 0) {
+      statusMsg.textContent = 'Please enter a balance greater than 0.';
+      statusMsg.className = 'mt-3 text-xs text-rose-600 text-center font-medium';
+      return;
+    }
+
+    let monthlyPayment = 0;
+    let totalMonths = 0;
+    let totalInterest = 0;
+    let schedule = [];
+
+    if (mode === 'fixed-payment') {
+      monthlyPayment = parseFloat(paymentInput.value) || 0;
+      const monthlyInterestCharge = balance * monthlyRate;
+
+      if (monthlyPayment <= monthlyInterestCharge) {
+        outTime.textContent = 'Never';
+        outPayment.textContent = formatCurrency(monthlyPayment);
+        outInterest.textContent = 'Infinity';
+        outTotal.textContent = 'Infinity';
+        statusMsg.textContent = `Warning: Payment must exceed monthly interest (${formatCurrency(monthlyInterestCharge)}) to reduce balance.`;
+        statusMsg.className = 'mt-3 text-xs text-rose-600 text-center font-medium';
+        if (chartInstance) chartInstance.destroy();
+        return;
+      }
+
+      // Simulation
+      let currBal = balance;
+      schedule.push({ month: 0, balance: currBal, interest: 0 });
+
+      while (currBal > 0.005 && totalMonths < 600) {
+        totalMonths++;
+        let interest = currBal * monthlyRate;
+        let principal = monthlyPayment - interest;
+        
+        if (currBal < principal) {
+          principal = currBal;
+          interest = currBal * monthlyRate;
+        }
+
+        currBal -= principal;
+        totalInterest += interest;
+        schedule.push({ month: totalMonths, balance: Math.max(0, currBal), interest: totalInterest });
+      }
+
+      if (totalMonths >= 600) {
+        statusMsg.textContent = 'Payoff exceeds 50 years. Consider increasing payment.';
+        statusMsg.className = 'mt-3 text-xs text-amber-600 text-center font-medium';
+      } else {
+        statusMsg.textContent = 'Calculated based on standard monthly compounding amortisation.';
+        statusMsg.className = 'mt-3 text-xs text-slate-600 text-center font-medium';
+      }
+    } else {
+      totalMonths = parseInt(monthsInput.value, 10) || 1;
+      if (totalMonths < 1) totalMonths = 1;
+
+      if (monthlyRate === 0) {
+        monthlyPayment = balance / totalMonths;
+      } else {
+        monthlyPayment = balance * (monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+      }
+
+      let currBal = balance;
+      schedule.push({ month: 0, balance: currBal, interest: 0 });
+      for (let m = 1; m <= totalMonths; m++) {
+        let interest = currBal * monthlyRate;
+        let principal = monthlyPayment - interest;
+        currBal -= principal;
+        totalInterest += interest;
+        schedule.push({ month: m, balance: Math.max(0, currBal), interest: totalInterest });
+      }
+      statusMsg.textContent = 'Calculated based on target payoff timeline.';
+      statusMsg.className = 'mt-3 text-xs text-slate-600 text-center font-medium';
+    }
+
+    const years = Math.floor(totalMonths / 12);
+    const remMonths = totalMonths % 12;
+    let timeStr = '';
+    if (years > 0) timeStr += `${years} yr${years > 1 ? 's' : ''} `;
+    if (remMonths > 0 || years === 0) timeStr += `${remMonths} mo${remMonths > 1 ? 's' : ''}`;
+
+    outTime.textContent = timeStr.trim();
+    outPayment.textContent = formatCurrency(monthlyPayment);
+    outInterest.textContent = formatCurrency(totalInterest);
+    outTotal.textContent = formatCurrency(balance + totalInterest);
+
+    renderChart(schedule);
+  }
+
+  function renderChart(schedule) {
+    const ctx = document.getElementById('payoffChart').getContext('2d');
+    const step = Math.max(1, Math.floor(schedule.length / 20));
+    const sampled = schedule.filter((_, idx) => idx % step === 0 || idx === schedule.length - 1);
+
+    const labels = sampled.map(item => `M ${item.month}`);
+    const balanceData = sampled.map(item => item.balance);
+    const interestData = sampled.map(item => item.interest);
+
+    if (chartInstance) {
+      chartInstance.destroy();
+    }
+
+    chartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Remaining Balance',
+            data: balanceData,
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.08)',
+            fill: true,
+            tension: 0.2
+          },
+          {
+            label: 'Cumulative Interest',
+            data: interestData,
+            borderColor: '#e11d48',
+            backgroundColor: 'rgba(225, 29, 72, 0.05)',
+            fill: true,
+            tension: 0.2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { boxWidth: 12, font: { size: 11 } }
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: val => '$' + val.toLocaleString()
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // Initial calculation
+  calculate();
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>How to Use the Credit Card Payoff Calculator</h2>
+<p>Credit cards carry some of the highest revolving interest rates in personal finance. Making only minimum payments can trap cardholders in multi-decade payoff cycles where interest outweighs the original balance. This free <strong>Credit Card Payoff Calculator</strong> lets you simulate two clear strategies:</p>
+<ul>
+  <li><strong>Fixed Payment Strategy:</strong> Discover exactly how many months and how much total interest you will pay based on a regular, consistent monthly payment.</li>
+  <li><strong>Target Timeline Strategy:</strong> Pick the exact number of months by which you want to be debt-free (e.g., 12 or 24 months) to uncover the exact monthly payment required.</li>
+</ul>
+
+<h2>Proven Strategies to Accelerate Credit Card Debt Payoff</h2>
+<p>To eliminate card balances faster and save hundreds or thousands in finance charges, apply these debt acceleration methods:</p>
+<ul>
+  <li><strong>Pay More Than the Minimum:</strong> Minimum payments typically cover interest plus a meager 1% of the principal balance. Bumping payments even by $50 to $100 per month cuts years off your timeline.</li>
+  <li><strong>The Debt Avalanche Method:</strong> If you carry balances across multiple cards, allocate extra cash toward the card with the highest APR first, while paying minimums on the rest. Mathematically, this minimizes total interest paid.</li>
+  <li><strong>0% APR Balance Transfer:</strong> Moving high-interest balances to a promotional 0% APR credit card allows 100% of your payment to eliminate principal during the promotional window.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How does credit card interest compound?</h3>
+<p>Credit card interest usually compounds on an <em>average daily balance</em> basis. The card issuer divides your APR by 365 to find your daily periodic rate, multiplies it by your balance daily, and adds the accumulated interest to your balance at the close of each billing cycle.</p>
+
+<h3>What happens if I only make the minimum monthly payment?</h3>
+<p>Paying only the minimum drags payoff duration out to 10–25 years for moderate balances, often resulting in paying two to three times the initial balance in interest charges alone.</p>
+
+<h3>Can paying off credit card debt improve my credit score?</h3>
+<p>Yes. Credit utilization makes up roughly 30% of your credit score. As your payoff progress lowers your balances relative to your credit limits, your credit utilization ratio drops, which typically boosts your credit score significantly.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

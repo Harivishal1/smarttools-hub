@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROI Calculator | CalcBox</title>
+  <meta name="description" content="Calculate return on investment percentage and annualized ROI" />
+  <link rel="canonical" href="https://vercel.approi-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="ROI Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate return on investment percentage and annualized ROI" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>ROI Calculator</h1>
+    <p style="color: var(--muted);">Calculate return on investment percentage and annualized ROI</p>
+
+    <div class="tool-box">
+      <div style="max-width: 650px; margin: 20px auto; padding: 25px; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1e293b;">
+  <h2 style="margin-top: 0; color: #0f172a; font-size: 1.5rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">Return on Investment (ROI) Calculator</h2>
+  
+  <form id="roiForm" onsubmit="event.preventDefault(); calculateROI();" style="display: grid; grid-gap: 16px; margin-top: 15px;">
+    <div>
+      <label for="initialInvestment" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #334155;">Initial Investment ($)</label>
+      <input type="number" id="initialInvestment" step="any" required min="0.01" placeholder="e.g., 5000" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; box-sizing: border-box;">
+    </div>
+
+    <div>
+      <label for="finalValue" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #334155;">Final Value / Returned Amount ($)</label>
+      <input type="number" id="finalValue" step="any" required min="0" placeholder="e.g., 7500" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; box-sizing: border-box;">
+    </div>
+
+    <div>
+      <label for="additionalIncome" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #334155;">Additional Income / Dividends ($) <span style="font-weight: 400; color: #64748b;">(Optional)</span></label>
+      <input type="number" id="additionalIncome" step="any" min="0" value="0" placeholder="e.g., 200" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; box-sizing: border-box;">
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; grid-gap: 12px;">
+      <div>
+        <label for="holdingPeriod" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #334155;">Investment Duration</label>
+        <input type="number" id="holdingPeriod" step="any" min="0.01" required value="1" placeholder="e.g., 2.5" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; box-sizing: border-box;">
+      </div>
+      <div>
+        <label for="periodUnit" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #334155;">Unit</label>
+        <select id="periodUnit" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; background-color: #ffffff; box-sizing: border-box;">
+          <option value="years" selected>Years</option>
+          <option value="months">Months</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 8px;">
+      <button type="submit" style="flex: 2; background-color: #2563eb; color: #ffffff; border: none; padding: 12px; font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer;">Calculate ROI</button>
+      <button type="button" onclick="resetForm()" style="flex: 1; background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 12px; font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer;">Reset</button>
+    </div>
+  </form>
+
+  <div class="result-box" id="result" style="margin-top: 24px; display: none;"></div>
+</div>
+
+<script>
+function calculateROI() {
+  const initial = parseFloat(document.getElementById('initialInvestment').value);
+  const finalVal = parseFloat(document.getElementById('finalValue').value);
+  const income = parseFloat(document.getElementById('additionalIncome').value) || 0;
+  const periodRaw = parseFloat(document.getElementById('holdingPeriod').value);
+  const unit = document.getElementById('periodUnit').value;
+
+  if (isNaN(initial) || initial <= 0 || isNaN(finalVal) || isNaN(periodRaw) || periodRaw <= 0) {
+    alert('Please enter valid, positive numeric values.');
+    return;
+  }
+
+  const totalReturn = finalVal + income;
+  const netProfit = totalReturn - initial;
+  const totalRoi = (netProfit / initial) * 100;
+  
+  const years = unit === 'months' ? periodRaw / 12 : periodRaw;
+  
+  let annualizedRoi = 0;
+  if (totalReturn > 0) {
+    annualizedRoi = (Math.pow(totalReturn / initial, 1 / years) - 1) * 100;
+  } else {
+    annualizedRoi = -100;
+  }
+
+  const isProfit = netProfit >= 0;
+  const profitColor = isProfit ? '#059669' : '#dc2626';
+  const profitSign = isProfit ? '+' : '';
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML = `
+    <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background-color: #f8fafc;">
+      <h3 style="margin-top: 0; margin-bottom: 14px; font-size: 1.1rem; color: #0f172a;">Investment Summary</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 12px;">
+        <div style="background: #ffffff; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 600;">Total ROI</span>
+          <p style="margin: 4px 0 0; font-size: 1.25rem; font-weight: 700; color: ${profitColor};">${profitSign}${totalRoi.toFixed(2)}%</p>
+        </div>
+        <div style="background: #ffffff; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 600;">Annualized ROI</span>
+          <p style="margin: 4px 0 0; font-size: 1.25rem; font-weight: 700; color: ${profitColor};">${profitSign}${annualizedRoi.toFixed(2)}%</p>
+        </div>
+        <div style="background: #ffffff; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 600;">Net Profit / Loss</span>
+          <p style="margin: 4px 0 0; font-size: 1.25rem; font-weight: 700; color: ${profitColor};">${profitSign}$${netProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+        </div>
+      </div>
+
+      <div style="font-size: 0.85rem; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 10px;">
+        Over an investment horizon of <strong>${years.toFixed(2)} years</strong>, your total capital changed from 
+        <strong>$${initial.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> to 
+        <strong>$${totalReturn.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>.
+      </div>
+    </div>
+  `;
+}
+
+function resetForm() {
+  document.getElementById('roiForm').reset();
+  const resultDiv = document.getElementById('result');
+  resultDiv.style.display = 'none';
+  resultDiv.innerHTML = '';
+}
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Return on Investment (ROI)</h2><p>Return on Investment (ROI) is one of the most widely used financial metrics for evaluating the profitability and efficiency of an investment. It measures the net return generated relative to the initial cost incurred. Whether analyzing stock market performance, real estate purchases, or business initiatives, ROI provides a universal benchmark for comparing alternative investment options.</p><h2>Simple ROI vs. Annualized ROI</h2><p>While simple ROI expresses total gain or loss over the lifetime of an asset, it does not account for the holding duration:</p><ul><li><strong>Simple ROI:</strong> Calculated as <code>((Final Value + Income - Initial Cost) / Initial Cost) &times; 100</code>. This metric reflects aggregate nominal return.</li><li><strong>Annualized ROI (CAGR):</strong> Calculates the geometric compound rate of return per year. Comparing a 20% gain over 1 year versus a 20% gain over 5 years is significantly different; annualized ROI normalizes the timeline to provide an accurate annual yield.</li></ul><h2>How to Use the Calculator</h2><p>To compute your yields, input your starting cost, the final valuation, any dividends or cash flow generated, and the holding timeframe. The calculator will instantly determine the net dollar return, simple return percentage, and annualized compound rate.</p><h2>Frequently Asked Questions</h2><h3>What constitutes a "good" ROI?</h3><p>A good ROI depends heavily on the asset class and market conditions. For equity markets like the S&amp;P 500, an average historical annualized return of roughly 7% to 10% (adjusted for inflation) is typical. High-risk investments generally demand higher potential ROI to justify volatility.</p><h3>Can an ROI calculation result in a negative percentage?</h3><p>Yes. If the total proceeds from the investment are less than your original outlay, the net profit is negative, resulting in a negative ROI percentage that illustrates your capital loss.</p><h3>Why is annualized ROI critical for long-term investments?</h3><p>Annualized ROI standardizes returns into annual terms, allowing investors to compare investments held over unequal timeframes (e.g., comparing a 3-year mutual fund return against a 6-month bond yield).</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

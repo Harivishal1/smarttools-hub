@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XIRR Calculator | CalcBox</title>
+  <meta name="description" content="Compute annualized returns for irregular cash flows" />
+  <link rel="canonical" href="https://vercel.appxirr-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="XIRR Calculator | CalcBox" />
+  <meta property="og:description" content="Compute annualized returns for irregular cash flows" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>XIRR Calculator</h1>
+    <p style="color: var(--muted);">Compute annualized returns for irregular cash flows</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XIRR Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg mt-10">
+        <h1 class="text-2xl font-bold mb-6 text-blue-600">XIRR Calculator</h1>
+        <p class="text-sm text-gray-600 mb-6">Calculate the Extended Internal Rate of Return (XIRR) for cash flows occurring at irregular intervals.</p>
+        
+        <div id="cash-flows-container" class="space-y-4 mb-6">
+            <div class="flex gap-4 items-center cash-flow-row">
+                <div class="flex-1">
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Date</label>
+                    <input type="date" class="cf-date w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" value="2023-01-01">
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Amount</label>
+                    <input type="number" step="any" class="cf-amount w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" value="-10000">
+                </div>
+                <button type="button" class="mt-5 px-3 py-2 bg-red-100 text-red-600 rounded hover:bg-red-200 transition" onclick="removeRow(this)">Remove</button>
+            </div>
+            <div class="flex gap-4 items-center cash-flow-row">
+                <div class="flex-1">
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Date</label>
+                    <input type="date" class="cf-date w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" value="2024-01-01">
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Amount</label>
+                    <input type="number" step="any" class="cf-amount w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" value="11200">
+                </div>
+                <button type="button" class="mt-5 px-3 py-2 bg-red-100 text-red-600 rounded hover:bg-red-200 transition" onclick="removeRow(this)">Remove</button>
+            </div>
+        </div>
+
+        <div class="flex gap-4 mb-6">
+            <button type="button" class="px-4 py-2 bg-gray-200 text-gray-700 font-semibold rounded hover:bg-gray-300 transition" onclick="addRow()">Add Cash Flow</button>
+            <button type="button" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition" onclick="calculateXIRR()">Calculate XIRR</button>
+        </div>
+
+        <div class="result-box" id="result">
+            <div class="p-4 bg-gray-100 border border-gray-300 rounded text-gray-700">
+                <span class="font-semibold">Result:</span> Enter your cash flows and click calculate.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addRow(date = '', amount = '') {
+            const container = document.getElementById('cash-flows-container');
+            const row = document.createElement('div');
+            row.className = 'flex gap-4 items-center cash-flow-row';
+            row.innerHTML = `
+                <div class="flex-1">
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Date</label>
+                    <input type="date" class="cf-date w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" value="${date}">
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Amount</label>
+                    <input type="number" step="any" class="cf-amount w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" value="${amount}">
+                </div>
+                <button type="button" class="mt-5 px-3 py-2 bg-red-100 text-red-600 rounded hover:bg-red-200 transition" onclick="removeRow(this)">Remove</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeRow(button) {
+            const rows = document.querySelectorAll('.cash-flow-row');
+            if (rows.length > 1) {
+                button.closest('.cash-flow-row').remove();
+            } else {
+                alert('At least one cash flow is required.');
+            }
+        }
+
+        function calculateXIRR() {
+            const dateInputs = document.querySelectorAll('.cf-date');
+            const amountInputs = document.querySelectorAll('.cf-amount');
+            
+            let cashFlows = [];
+            for (let i = 0; i < dateInputs.length; i++) {
+                const date = new Date(dateInputs[i].value);
+                const amount = parseFloat(amountInputs[i].value);
+                if (!isNaN(date.getTime()) && !isNaN(amount)) {
+                    cashFlows.push({ date, amount });
+                }
+            }
+
+            if (cashFlows.length < 2) {
+                document.getElementById('result').innerHTML = `<div class="p-4 bg-red-100 border border-red-300 text-red-700 rounded">Please provide at least two valid cash flows.</div>`;
+                return;
+            }
+
+            cashFlows.sort((a, b) => a.date - b.date);
+
+            const hasPositive = cashFlows.some(cf => cf.amount > 0);
+            const hasNegative = cashFlows.some(cf => cf.amount < 0);
+
+            if (!hasPositive || !hasNegative) {
+                document.getElementById('result').innerHTML = `<div class="p-4 bg-red-100 border border-red-300 text-red-700 rounded">Cash flows must contain both positive (returns) and negative (investments) values.</div>`;
+                return;
+            }
+
+            const xirrVal = xirr(cashFlows);
+
+            const resultDiv = document.getElementById('result');
+            if (xirrVal !== null && !isNaN(xirrVal)) {
+                const percentage = (xirrVal * 100).toFixed(2);
+                resultDiv.innerHTML = `<div class="p-4 bg-green-50 border border-green-300 text-green-800 rounded"><span class="font-semibold text-lg">XIRR:</span> ${percentage}%</div>`;
+            } else {
+                resultDiv.innerHTML = `<div class="p-4 bg-red-100 border border-red-300 text-red-700 rounded">Calculation failed to converge. Please verify your cash flow dates and amounts.</div>`;
+            }
+        }
+
+        function xirr(cfs, guess = 0.1) {
+            const xnpv = (rate, cfs) => {
+                const t0 = cfs[0].date;
+                return cfs.reduce((acc, cf) => {
+                    const diffTime = cf.date - t0;
+                    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+                    return acc + cf.amount / Math.pow(1 + rate, diffDays / 365);
+                }, 0);
+            };
+
+            const xnpvDerivative = (rate, cfs) => {
+                const t0 = cfs[0].date;
+                return cfs.reduce((acc, cf) => {
+                    const diffTime = cf.date - t0;
+                    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+                    if (diffDays === 0) return acc;
+                    return acc - (diffDays / 365) * cf.amount / Math.pow(1 + rate, diffDays / 365 + 1);
+                }, 0);
+            };
+
+            let rate = guess;
+            const maxIter = 100;
+            const tolerance = 1e-7;
+
+            for (let i = 0; i < maxIter; i++) {
+                const npv = xnpv(rate, cfs);
+                if (Math.abs(npv) < tolerance) return rate;
+                const deriv = xnpvDerivative(rate, cfs);
+                if (deriv === 0) break;
+                const newRate = rate - npv / deriv;
+                if (Math.abs(newRate - rate) < tolerance) return newRate;
+                rate = newRate;
+            }
+            return null;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding the XIRR Calculator</h2><p>The Extended Internal Rate of Return (XIRR) is a powerful financial metric used to evaluate the annualized return on investments with irregular cash flows. Unlike standard IRR, which assumes periodic intervals (like monthly or yearly), XIRR accounts for the exact dates of each transaction.</p><h3>Why Use XIRR?</h3><ul><li><strong>Accurate Performance Tracking:</strong> Perfect for investments like mutual funds, SIPs, stocks, and real estate where you inject or withdraw money at unpredictable times.</li><li><strong>Time-Weighted Reality:</strong> Automatically factors in the duration your money stays invested.</li><li><strong>Comparison Friendly:</strong> Converts multi-year, irregular transactions into a clear annual percentage rate.</li></ul><h3>Frequently Asked Questions</h3><h4>1. What is the difference between IRR and XIRR?</h4><p>IRR assumes cash flows occur at evenly spaced, regular intervals. XIRR allows you to input specific dates for every transaction, giving a precise annualized return for irregular schedules.</p><h4>2. Why do I need both positive and negative values?</h4><p>Negative values represent cash outflows (money invested), while positive values represent cash inflows (returns or withdrawals). XIRR needs both to compute the growth rate.</p><h4>3. What should I do if the calculator fails to converge?</h4><p>Ensure your dates are chronological and that there is a logical sequence of investments followed by returns. Wildly conflicting date inputs or extreme outlier numbers can sometimes disrupt the calculation algorithm.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

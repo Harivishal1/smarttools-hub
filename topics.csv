@@ -29,11 +29,11 @@ retirement-calculator,Retirement Calculator,Finance & Loans,Estimate the corpus 
 fire-calculator,FIRE Calculator,Finance & Loans,Calculate your financial independence retire early number,done
 inflation-calculator,Inflation Calculator,Finance & Loans,See how inflation erodes purchasing power over time,done
 cagr-calculator,CAGR Calculator,Finance & Loans,Calculate compound annual growth rate of any investment,done
-xirr-calculator,XIRR Calculator,Finance & Loans,Compute annualized returns for irregular cash flows,pending
-roi-calculator,ROI Calculator,Finance & Loans,Calculate return on investment percentage and annualized ROI,pending
-rule-of-72-calculator,Rule of 72 Calculator,Finance & Loans,Estimate how long it takes to double your money,pending
-credit-card-payoff-calculator,Credit Card Payoff Calculator,Finance & Loans,Find how long to clear credit card debt and interest paid,pending
-credit-card-interest-calculator,Credit Card Interest Calculator,Finance & Loans,Calculate interest charged on credit card outstanding balance,pending
+xirr-calculator,XIRR Calculator,Finance & Loans,Compute annualized returns for irregular cash flows,done
+roi-calculator,ROI Calculator,Finance & Loans,Calculate return on investment percentage and annualized ROI,done
+rule-of-72-calculator,Rule of 72 Calculator,Finance & Loans,Estimate how long it takes to double your money,done
+credit-card-payoff-calculator,Credit Card Payoff Calculator,Finance & Loans,Find how long to clear credit card debt and interest paid,done
+credit-card-interest-calculator,Credit Card Interest Calculator,Finance & Loans,Calculate interest charged on credit card outstanding balance,done
 debt-snowball-calculator,Debt Snowball Calculator,Finance & Loans,Plan debt payoff using the snowball method,pending
 debt-avalanche-calculator,Debt Avalanche Calculator,Finance & Loans,Plan debt payoff by highest interest rate first,pending
 savings-goal-calculator,Savings Goal Calculator,Finance & Loans,Find monthly savings needed to reach a target amount,pending

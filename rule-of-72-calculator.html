@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rule of 72 Calculator | CalcBox</title>
+  <meta name="description" content="Estimate how long it takes to double your money" />
+  <link rel="canonical" href="https://vercel.apprule-of-72-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Rule of 72 Calculator | CalcBox" />
+  <meta property="og:description" content="Estimate how long it takes to double your money" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Rule of 72 Calculator</h1>
+    <p style="color: var(--muted);">Estimate how long it takes to double your money</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rule of 72 Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-900">
+    <div class="max-w-xl mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-4 text-center text-blue-600">Rule of 72 Calculator</h1>
+        <p class="text-gray-600 text-center mb-6">Estimate how many years it takes for your investment to double based on a fixed annual interest rate.</p>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="rate" class="block text-sm font-medium text-gray-700 mb-1">Annual Interest Rate (%)</label>
+                <input type="number" id="rate" value="7" step="0.1" min="0.1" class="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            
+            <div>
+                <label for="principal" class="block text-sm font-medium text-gray-700 mb-1">Initial Investment ($) (Optional)</label>
+                <input type="number" id="principal" value="10000" step="100" min="0" class="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <button onclick="calculateRuleOf72()" class="w-full bg-blue-600 text-white font-medium p-2 rounded hover:bg-blue-700 transition">Calculate</button>
+        </div>
+
+        <div class="result-box mt-6" id="result">
+        </div>
+    </div>
+
+    <script>
+        function calculateRuleOf72() {
+            const rateInput = document.getElementById('rate').value;
+            const principalInput = document.getElementById('principal').value;
+            const resultDiv = document.getElementById('result');
+
+            const rate = parseFloat(rateInput);
+            const principal = parseFloat(principalInput) || 0;
+
+            if (isNaN(rate) || rate <= 0) {
+                resultDiv.innerHTML = '<div class="p-4 bg-red-100 text-red-700 rounded">Please enter a valid interest rate greater than 0.</div>';
+                return;
+            }
+
+            const yearsApprox = 72 / rate;
+            const exactYears = Math.log(2) / Math.log(1 + (rate / 100));
+            const doubledAmount = principal > 0 ? principal * 2 : null;
+
+            let html = `
+                <div class="p-4 bg-blue-50 border border-blue-200 rounded space-y-2">
+                    <h2 class="text-lg font-semibold text-blue-900">Results</h2>
+                    <p><strong>Estimated Time to Double (Rule of 72):</strong> <span class="text-xl font-bold text-blue-600">${yearsApprox.toFixed(2)} years</span></p>
+                    <p><strong>Mathematically Exact Time:</strong> ${exactYears.toFixed(2)} years</p>
+            `;
+
+            if (doubledAmount !== null) {
+                html += `<p><strong>Initial Amount:</strong> $${principal.toLocaleString()}</p>`;
+                html += `<p><strong>Value After Doubling:</strong> $${doubledAmount.toLocaleString()}</p>`;
+            }
+
+            html += `</div>`;
+            resultDiv.innerHTML = html;
+        }
+
+        // Run calculation on load
+        window.onload = calculateRuleOf72;
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+    <h2>Understanding the Rule of 72</h2>
+    <p>The Rule of 72 is a simplified financial formula used to quickly estimate the number of years required for an investment to double in value, given a fixed annual rate of return. Instead of getting bogged down in complex logarithmic calculations, investors can use this mental shortcut to evaluate different investment opportunities instantly.</p>
+    
+    <h2>How to Use the Rule of 72 Calculator</h2>
+    <ul>
+        <li><strong>Enter your expected annual interest rate:</strong> Input the percentage return you expect to earn yearly (e.g., 6%, 8%, or 10%).</li>
+        <li><strong>Enter your initial investment (optional):</strong> Provide your starting principal if you want to see the exact monetary value once your money doubles.</li>
+        <li><strong>Review the results:</strong> Instantly see both the estimated timeline provided by the Rule of 72 and the mathematically precise duration.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>What is the formula behind the Rule of 72?</h3>
+    <p>The formula divides 72 by the annual compound interest rate (Years = 72 / Interest Rate). The number 72 is chosen because it has many small divisors (1, 2, 3, 4, 6, 8, 9, 12, etc.), making it exceptionally easy to calculate mentally for typical interest rates.</p>
+
+    <h3>How accurate is the Rule of 72?</h3>
+    <p>The Rule of 72 is surprisingly accurate for interest rates typically found in consumer finance and standard investing (ranging from 6% to 10%). For very low or very high interest rates, adjustments may be needed, adding or subtracting roughly 1 year for every 3 percentage points away from 8%.</p>
+
+    <h3>Does the Rule of 72 apply to simple interest?</h3>
+    <p>No, the Rule of 72 only applies to compound interest, where earnings are reinvested to generate their own returns. Simple interest does not compound, meaning it follows a linear growth pattern rather than an exponential one.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
