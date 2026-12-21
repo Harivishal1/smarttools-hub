@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAGR Calculator | CalcBox</title>
+  <meta name="description" content="Calculate compound annual growth rate of any investment" />
+  <link rel="canonical" href="https://vercel.appcagr-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="CAGR Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate compound annual growth rate of any investment" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>CAGR Calculator</h1>
+    <p style="color: var(--muted);">Calculate compound annual growth rate of any investment</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAGR Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0d6efd;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0b5ed7;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e7f1ff;
+            border: 1px solid #b6d4fe;
+            border-radius: 4px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            color: #084298;
+        }
+        .chart-container {
+            margin-top: 25px;
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CAGR Calculator</h1>
+        <div class="form-group">
+            <label for="initialValue">Initial Investment Value ($)</label>
+            <input type="number" id="initialValue" placeholder="e.g., 10000" min="0" step="any">
+        </div>
+        <div class="form-group">
+            <label for="finalValue">Final Investment Value ($)</label>
+            <input type="number" id="finalValue" placeholder="e.g., 20000" min="0" step="any">
+        </div>
+        <div class="form-group">
+            <label for="periods">Number of Years</label>
+            <input type="number" id="periods" placeholder="e.g., 5" min="0.1" step="any">
+        </div>
+        <button type="button" onclick="calculateCAGR()">Calculate CAGR</button>
+        
+        <div class="result-box" id="result">Enter values above to calculate CAGR.</div>
+        
+        <div class="chart-container">
+            <canvas id="growthChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        let growthChart = null;
+
+        function calculateCAGR() {
+            const initial = parseFloat(document.getElementById('initialValue').value);
+            const final = parseFloat(document.getElementById('finalValue').value);
+            const years = parseFloat(document.getElementById('periods').value);
+            const resultBox = document.getElementById('result');
+
+            if (isNaN(initial) || isNaN(final) || isNaN(years)) {
+                resultBox.innerHTML = "Please fill in all fields with valid numbers.";
+                return;
+            }
+
+            if (initial <= 0 || final <= 0 || years <= 0) {
+                resultBox.innerHTML = "All values must be greater than zero.";
+                return;
+            }
+
+            const cagr = (Math.pow((final / initial), (1 / years)) - 1) * 100;
+            const totalGrowth = ((final - initial) / initial) * 100;
+
+            resultBox.innerHTML = `Compound Annual Growth Rate (CAGR): ${cagr.toFixed(2)}%<br><span style="font-size: 14px; font-weight: normal;">Total Return: ${totalGrowth.toFixed(2)}%</span>`;
+
+            updateChart(initial, final, years);
+        }
+
+        function updateChart(initial, final, years) {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            // Generate approximate yearly points for visualization
+            let labels = [];
+            let data = [];
+            const cagr = Math.pow((final / initial), (1 / years)) - 1;
+
+            const steps = Math.min(Math.ceil(years), 20);
+            for (let i = 0; i <= steps; i++) {
+                let currentYear = (years / steps) * i;
+                labels.setItem ? labels.push('Yr ' + currentYear.toFixed(1)) : labels.push('Yr ' + currentYear.toFixed(1));
+                let currentValue = initial * Math.pow(1 + cagr, currentYear);
+                data.push(currentValue);
+            }
+
+            if (growthChart) {
+                growthChart.destroy();
+            }
+
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Investment Growth ($)',
+                        data: data,
+                        borderColor: '#0d6efd',
+                        backgroundColor: 'rgba(13, 110, 253, 0.1',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Compound Annual Growth Rate (CAGR)</h2><p>The Compound Annual Growth Rate (CAGR) is one of the most accurate ways to calculate and determine the returns for anything that can rise or fall in value over time. Unlike standard average returns, CAGR smooths out the volatility of an investment, giving investors a clear picture of its annual growth trajectory assuming steady compounding.</p><h2>How to Use the CAGR Calculator</h2><ul><li><strong>Initial Investment Value:</strong> Enter the starting amount or principal value of your investment.</li><li><strong>Final Investment Value:</strong> Enter the current value or ending value of your investment.</li><li><strong>Number of Years:</strong> Input the exact duration of the investment period in years.</li><li>Click the calculate button to instantly view your annualized growth percentage along with a visual growth chart.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>What is a good CAGR?</strong> A "good" CAGR depends entirely on the asset class and current economic conditions. Historically, the broader stock market has averaged a CAGR of around 7% to 10% adjusted for inflation.</li><li><strong>Why is CAGR better than average return?</strong> Standard arithmetic averages can be misleading because they do not account for the compounding effect or the volatility (sequence of returns risk) over multi-year periods. CAGR provides the true geometric mean return.</li><li><strong>Can CAGR be negative?</strong> Yes, if your final investment value is lower than your initial investment value, the CAGR will result in a negative percentage, indicating an annualized loss.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retirement Calculator | CalcBox</title>
+  <meta name="description" content="Estimate the corpus you need to retire comfortably" />
+  <link rel="canonical" href="https://vercel.appretirement-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Retirement Calculator | CalcBox" />
+  <meta property="og:description" content="Estimate the corpus you need to retire comfortably" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Retirement Calculator</h1>
+    <p style="color: var(--muted);">Estimate the corpus you need to retire comfortably</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="">
+<head>
+  <meta charset="utf-8">
+  <title>Retirement Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222222;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #f9f9f9;
+      padding: 20px;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #0066cc;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #004999;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e6f2ff;
+      border: 1px solid #b3d1ff;
+      border-radius: 4px;
+    }
+    .chart-container {
+      margin-top: 20px;
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Retirement Calculator</h2>
+    <div class="form-group">
+      <label for="currentAge">Current Age</label>
+      <input type="number" id="currentAge" value="30" min="1" max="100">
+    </div>
+    <div class="form-group">
+      <label for="retirementAge">Target Retirement Age</label>
+      <input type="number" id="retirementAge" value="65" min="1" max="100">
+    </div>
+    <div class="form-group">
+      <label for="currentSavings">Current Retirement Savings ($)</label>
+      <input type="number" id="currentSavings" value="50000" min="0" step="1000">
+    </div>
+    <div class="form-group">
+      <label for="monthlyContribution">Monthly Contribution ($)</label>
+      <input type="number" id="monthlyContribution" value="500" min="0" step="50">
+    </div>
+    <div class="form-group">
+      <label for="annualReturn">Expected Annual Return (%)</label>
+      <input type="number" id="annualReturn" value="7" min="0" max="30" step="0.1">
+    </div>
+    <div class="form-group">
+      <label for="inflationRate">Estimated Inflation Rate (%)</label>
+      <input type="number" id="inflationRate" value="3" min="0" max="15" step="0.1">
+    </div>
+    <button id="calculateBtn">Calculate Retirement Corpus</button>
+    
+    <div class="result-box" id="result">
+      <p>Enter your details and click calculate to see your projected retirement corpus.</p>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="retirementChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    let retirementChartInstance = null;
+
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+      const currentAge = parseInt(document.getElementById('currentAge').value);
+      const retirementAge = parseInt(document.getElementById('retirementAge').value);
+      const currentSavings = parseFloat(document.getElementById('currentSavings').value);
+      const monthlyContribution = parseFloat(document.getElementById('monthlyContribution').value);
+      const annualReturn = parseFloat(document.getElementById('annualReturn').value) / 100;
+      const inflationRate = parseFloat(document.getElementById('inflationRate').value) / 100;
+
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(currentAge) || isNaN(retirementAge) || currentAge >= retirementAge) {
+        resultDiv.innerHTML = '<p style="color: red;">Please ensure target retirement age is greater than your current age.</p>';
+        return;
+      }
+
+      const yearsToRetirement = retirementAge - currentAge;
+      const monthsToRetirement = yearsToRetirement * 12;
+      const monthlyRate = annualReturn / 12;
+
+      // Future value of current savings
+      const fvCurrentSavings = currentSavings * Math.pow(1 + annualReturn, yearsToRetirement);
+
+      // Future value of monthly contributions
+      let fvContributions = 0;
+      if (monthlyRate > 0) {
+        fvContributions = monthlyContribution * ((Math.pow(1 + monthlyRate, monthsToRetirement) - 1) / monthlyRate);
+      } else {
+        fvContributions = monthlyContribution * monthsToRetirement;
+      }
+
+      const totalCorpus = fvCurrentSavings + fvContributions;
+      
+      // Adjust for inflation (purchasing power)
+      const purchasingPowerCorpus = totalCorpus / Math.pow(1 + inflationRate, yearsToRetirement);
+
+      resultDiv.innerHTML = `
+        <h3>Projection Results</h3>
+        <p><strong>Years to Retirement:</strong> ${yearsToRetirement}</p>
+        <p><strong>Projected Total Corpus:</strong> $${totalCorpus.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+        <p><strong>Adjusted for Inflation (Today's Value):</strong> $${purchasingPowerCorpus.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+      `;
+
+      // Chart Generation
+      updateChart(currentAge, retirementAge, currentSavings, monthlyContribution, annualReturn);
+    });
+
+    function updateChart(startAge, endAge, baseSavings, monthly, rate) {
+      const ages = [];
+      const balances = [];
+      let currentBalance = baseSavings;
+      const monthlyRate = rate / 12;
+
+      for (let age = startAge; age <= endAge; age++) {
+        ages.push(age);
+        balances.push(Math.round(currentBalance));
+        // Compound for one year
+        for (let m = 0; m < 12; m++) {
+          currentBalance = (currentBalance + monthly) * (1 + monthlyRate);
+        }
+      }
+
+      const ctx = document.getElementById('retirementChart').getContext('2d');
+      if (retirementChartInstance) {
+        retirementChartInstance.destroy();
+      }
+
+      retirementChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ages,
+          datasets: [{
+            label: 'Projected Savings ($)',
+            data: balances,
+            borderColor: '#0066cc',
+            backgroundColor: 'rgba(0, 102, 204, 0.1)',
+            fill: true,
+            tension: 0.1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Planning for Your Future with a Retirement Calculator</h2><p>Securing a comfortable retirement requires careful planning, consistent saving, and realistic projections of your future financial needs. A retirement calculator is an essential tool that helps you estimate the size of the corpus you will need by the time you stop working, factoring in variables like your current age, savings, monthly contributions, and expected investment returns.</p><h2>How to Use the Retirement Calculator</h2><ul><li><strong>Current Age:</strong> Enter your exact age today to determine your investment timeline.</li><li><strong>Target Retirement Age:</strong> Input the age at which you plan to retire and start drawing from your savings.</li><li><strong>Current Savings:</strong> Provide the total amount you have already accumulated in retirement accounts or investments.</li><li><strong>Monthly Contribution:</strong> Estimate how much money you can comfortably set aside each month toward your retirement goals.</li><li><strong>Expected Returns and Inflation:</strong> Adjust these rates based on historical market performance and economic forecasts to see how inflation impacts your purchasing power.</li></ul><h2>Frequently Asked Questions</h2><ul><li><h3>How much money do I need to retire?</h3><p>The exact amount depends heavily on your lifestyle expectations, health costs, and projected lifespan. A common rule of thumb is aiming to replace 70% to 80% of your pre-retirement annual income.</p></li><li><h3>Why does inflation matter in retirement planning?</h3><p>Inflation erodes the purchasing power of your money over time. A dollar today will not buy the same amount of goods or services thirty years from now, which is why calculating inflation-adjusted returns is vital.</p></li><li><h3>Can I rely solely on Social Security or a pension?</h3><p>While government benefits and pensions provide a solid baseline, they often fall short of covering all retirement expenses, especially unexpected healthcare costs. Personal savings and investments bridge this gap.</p></li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

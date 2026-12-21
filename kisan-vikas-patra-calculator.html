@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisan Vikas Patra Calculator | CalcBox</title>
+  <meta name="description" content="Find maturity value and doubling period for KVP investments" />
+  <link rel="canonical" href="https://vercel.appkisan-vikas-patra-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Kisan Vikas Patra Calculator | CalcBox" />
+  <meta property="og:description" content="Find maturity value and doubling period for KVP investments" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Kisan Vikas Patra Calculator</h1>
+    <p style="color: var(--muted);">Find maturity value and doubling period for KVP investments</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Vikas Patra Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dddddd;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333333;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: #333333;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #219653;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-left: 5px solid #27ae60;
+            border-radius: 4px;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .chart-container {
+            position: relative;
+            margin-top: 20px;
+            height: 250px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kisan Vikas Patra (KVP) Calculator</h1>
+        <div class="form-group">
+            <label for="investment">Investment Amount (₹):</label>
+            <input type="number" id="investment" value="50000" min="1000" step="500">
+        </div>
+        <div class="form-group">
+            <label for="interestRate">Annual Interest Rate (%):</label>
+            <input type="number" id="interestRate" value="7.5" step="0.1" readonly>
+            <small style="color: #666;">Rate is as per current government scheme standards.</small>
+        </div>
+        <div class="form-group">
+            <label for="duration">Time Period (Months):</label>
+            <input type="number" id="duration" value="115" readonly>
+            <small style="color: #666;">Standard KVP maturity period is 115 months (9 years and 7 months).</small>
+        </div>
+        <button onclick="calculateKVP()">Calculate Maturity</button>
+
+        <div class="result-box" id="result">
+            <div class="result-item"><strong>Principal Amount:</strong> <span id="resPrincipal">₹0</span></div>
+            <div class="result-item"><strong>Total Interest Earned:</strong> <span id="resInterest">₹0</span></div>
+            <div class="result-item"><strong>Maturity Value:</strong> <span id="resMaturity">₹0</span></div>
+            <div class="result-item"><strong>Doubling Period:</strong> <span id="resDouble">115 Months</span></div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="kvpChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        let kvpChartInstance = null;
+
+        function calculateKVP() {
+            const principal = parseFloat(document.getElementById('investment').value);
+            const annualRate = 7.5 / 100;
+            const months = 115;
+            const years = months / 12;
+
+            if (isNaN(principal) || principal <= 0) {
+                alert('Please enter a valid investment amount.');
+                return;
+            }
+
+
+            const maturityValue = principal * Math.pow((1 + annualRate), years);
+            const totalInterest = maturityValue - principal;
+
+            document.getElementById('resPrincipal').innerText = '₹ ' + principal.toLocaleString('en-IN', {maximumFractionDigits: 2});
+            document.getElementById('resInterest').innerText = '₹ ' + totalInterest.toLocaleString('en-IN', {maximumFractionDigits: 2});
+            document.getElementById('resMaturity').innerText = '₹ ' + maturityValue.toLocaleString('en-IN', {maximumFractionDigits: 2});
+            document.getElementById('resDouble').innerText = months + ' Months (approx 9 years 7 months)';
+
+            updateChart(principal, maturityValue);
+        }
+
+        function updateChart(principal, maturity) {
+            const ctx = document.getElementById('kvpChart').getContext('2d');
+            
+            if (kvpChartInstance) {
+                kvpChartInstance.destroy();
+            }
+
+            kvpChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Principal', 'Maturity Value'],
+                    datasets: [{
+                        label: 'Amount in ₹',
+                        data: [principal, maturity],
+                        backgroundColor: ['#3498db', '#27ae60'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        window.onload = calculateKVP;
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Kisan Vikas Patra (KVP) Calculator</h2><p>The Kisan Vikas Patra (KVP) calculator is a specialized financial tool designed to help investors easily determine the maturity value and total interest earned on their KVP investments. Originally launched to benefit long-term farmers, KVP is a popular small-savings certificate scheme backed by the Government of India, ensuring guaranteed returns and absolute capital safety.</p><h2>Key Features and Benefits of KVP</h2><ul><li><strong>Guaranteed Returns:</strong> Since it is backed by the government, KVP offers zero market risk and predictable financial growth.</li><li><strong>Doubling Period:</strong> Investments in KVP grow securely, doubling in value over a specified tenure determined by the prevailing interest rates.</li><li><strong>Accessibility:</strong> Available across post offices and authorized banks with minimal documentation requirements.</li><li><strong>Flexibility:</strong> Invest with no upper limit starting from a low minimum threshold, making it accessible for diverse investors.</li></ul><h2>Frequently Asked Questions</h2><h3>1. What is the current maturity period for KVP?</h3><p>Under the latest scheme guidelines, the investment doubles in 115 months, which equates to 9 years and 7 months, at the prevailing interest rate.</p><h3>2. Can I prematurely encash my Kisan Vikas Patra certificate?</h3><p>Yes, KVP certificates can be encashed prematurely after a lock-in period of 2 years and 6 months under specific conditions such as the death of the holder, order of a court of law, or forfeiture by a gazetted officer.</p><h3>3. Is the interest earned on KVP tax-free?</h3><p>No, the interest earned on Kisan Vikas Patra is fully taxable according to the investor's applicable income tax slab, though no Tax Deducted at Source (TDS) is deducted at the time of maturity.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a>
+<a href="lumpsum-calculator.html">Lumpsum Investment Calculator</a>
+<a href="swp-calculator.html">SWP Calculator</a>
+<a href="ppf-calculator.html">PPF Calculator</a>
+<a href="epf-calculator.html">EPF Calculator</a>
+<a href="nps-calculator.html">NPS Calculator</a>
+<a href="fd-calculator.html">Fixed Deposit Calculator</a>
+<a href="rd-calculator.html">Recurring Deposit Calculator</a>
+<a href="sukanya-samriddhi-calculator.html">Sukanya Samriddhi Yojana Calculator</a>
+<a href="post-office-mis-calculator.html">Post Office MIS Calculator</a>
+<a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
