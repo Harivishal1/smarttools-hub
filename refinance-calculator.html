@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refinance Calculator | CalcBox</title>
+  <meta name="description" content="Check if refinancing your loan saves money" />
+  <link rel="canonical" href="https://vercel.apprefinance-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Refinance Calculator | CalcBox" />
+  <meta property="og:description" content="Check if refinancing your loan saves money" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Refinance Calculator</h1>
+    <p style="color: var(--muted);">Check if refinancing your loan saves money</p>
+
+    <div class="tool-box">
+      <script src="https://cdn.tailwindcss.com"></script>
+<div class="max-w-4xl mx-auto p-4 sm:p-6 bg-white text-slate-800">
+  <div class="mb-8 border-b border-slate-200 pb-4">
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Refinance Calculator</h1>
+    <p class="text-sm sm:text-base text-slate-600 mt-1">Compare your current loan against a new refinance offer to calculate monthly savings, lifetime interest difference, and break-even timeline.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <!-- Current Loan Card -->
+    <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-4 shadow-sm">
+      <div class="flex items-center space-x-2 border-b border-slate-200 pb-2">
+        <span class="text-base font-semibold text-slate-800">Current Loan</span>
+      </div>
+      <div>
+        <label for="currBalance" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Remaining Balance ($)</label>
+        <input type="number" id="currBalance" value="320000" min="0" step="1000" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+      </div>
+      <div>
+        <label for="currRate" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Interest Rate (%)</label>
+        <input type="number" id="currRate" value="6.50" min="0" max="30" step="0.01" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+      </div>
+      <div>
+        <label for="currTerm" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Remaining Term (Years)</label>
+        <input type="number" id="currTerm" value="26" min="1" max="40" step="1" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+      </div>
+    </div>
+
+    <!-- New Loan Card -->
+    <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-4 shadow-sm">
+      <div class="flex items-center space-x-2 border-b border-slate-200 pb-2">
+        <span class="text-base font-semibold text-blue-700">New Loan (Refinance)</span>
+      </div>
+      <div>
+        <label for="newRate" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">New Interest Rate (%)</label>
+        <input type="number" id="newRate" value="5.25" min="0" max="30" step="0.01" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+      </div>
+      <div>
+        <label for="newTerm" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">New Loan Term (Years)</label>
+        <select id="newTerm" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+          <option value="30">30 Years</option>
+          <option value="25">25 Years</option>
+          <option value="20">20 Years</option>
+          <option value="15" selected>15 Years</option>
+          <option value="10">10 Years</option>
+        </select>
+      </div>
+      <div>
+        <label for="closingCosts" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Closing Costs ($)</label>
+        <input type="number" id="closingCosts" value="4500" min="0" step="100" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
+      </div>
+      <div class="pt-1">
+        <label class="flex items-center space-x-2 cursor-pointer">
+          <input type="checkbox" id="rollCosts" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+          <span class="text-sm text-slate-700">Roll closing costs into new balance</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mb-6">
+    <button id="calcBtn" class="w-full sm:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow transition duration-150 ease-in-out cursor-pointer">
+      Calculate Refinance Comparison
+    </button>
+  </div>
+
+  <!-- Results Section -->
+  <div class="result-box" id="result"></div>
+</div>
+
+<script>
+function formatCurrency(val) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0
+  }).format(val);
+}
+
+function calculatePMT(principal, annualRate, years) {
+  if (principal <= 0) return 0;
+  const monthlyRate = (annualRate / 100) / 12;
+  const totalMonths = years * 12;
+  if (monthlyRate === 0) return principal / totalMonths;
+  return (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+}
+
+function calculateRefinance() {
+  const currBalance = parseFloat(document.getElementById('currBalance').value) || 0;
+  const currRate = parseFloat(document.getElementById('currRate').value) || 0;
+  const currYears = parseFloat(document.getElementById('currTerm').value) || 1;
+
+  const newRate = parseFloat(document.getElementById('newRate').value) || 0;
+  const newYears = parseFloat(document.getElementById('newTerm').value) || 1;
+  const closingCosts = parseFloat(document.getElementById('closingCosts').value) || 0;
+  const rollCosts = document.getElementById('rollCosts').checked;
+
+  const currPMT = calculatePMT(currBalance, currRate, currYears);
+  const currTotalRemaining = currPMT * (currYears * 12);
+  const currRemainingInterest = currTotalRemaining - currBalance;
+
+  const newPrincipal = rollCosts ? (currBalance + closingCosts) : currBalance;
+  const newPMT = calculatePMT(newPrincipal, newRate, newYears);
+  const newTotalPayments = newPMT * (newYears * 12);
+  const newTotalInterest = newTotalPayments - newPrincipal;
+  const newTotalCost = rollCosts ? newTotalPayments : (newTotalPayments + closingCosts);
+
+  const monthlySavings = currPMT - newPMT;
+  const netLifetimeSavings = currTotalRemaining - newTotalCost;
+  
+  let breakEvenText = '';
+  if (monthlySavings > 0 && closingCosts > 0) {
+    const breakEvenMonths = Math.ceil(closingCosts / monthlySavings);
+    const beYears = Math.floor(breakEvenMonths / 12);
+    const beMonths = breakEvenMonths % 12;
+    let beFormatted = '';
+    if (beYears > 0) {
+      beFormatted = `${beYears} yr${beYears > 1 ? 's' : ''}${beMonths > 0 ? ` ${beMonths} mo` : ''}`;
+    } else {
+      beFormatted = `${breakEvenMonths} month${breakEvenMonths > 1 ? 's' : ''}`;
+    }
+    breakEvenText = `<span class="font-semibold text-slate-800">${beFormatted}</span> (${breakEvenMonths} payments)`;
+  } else if (monthlySavings <= 0) {
+    breakEvenText = '<span class="text-amber-600 font-medium">N/A (Monthly payment increases)</span>';
+  } else {
+    breakEvenText = '<span class="text-emerald-600 font-medium">Immediate (Zero closing costs)</span>';
+  }
+
+  const savingsBadgeClass = netLifetimeSavings >= 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200';
+  const monthlyBadgeClass = monthlySavings >= 0 ? 'text-emerald-700' : 'text-rose-700';
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerHTML = `
+    <div class="border rounded-xl p-5 sm:p-6 shadow-sm ${savingsBadgeClass} mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-1">Estimated Lifetime Difference</p>
+          <h2 class="text-3xl font-extrabold">
+            ${netLifetimeSavings >= 0 ? '+' + formatCurrency(netLifetimeSavings) : '-' + formatCurrency(Math.abs(netLifetimeSavings))}
+          </h2>
+          <p class="text-sm mt-1">
+            ${netLifetimeSavings >= 0 ? 'Total estimated savings over the life of the loan.' : 'Refinancing may cost more over the loan term.'}
+          </p>
+        </div>
+        <div class="text-left sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Break-Even Point</p>
+          <div class="text-lg">${breakEvenText}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Monthly Payment</p>
+        <div class="text-lg font-bold ${monthlyBadgeClass}">
+          ${monthlySavings >= 0 ? 'Saves ' + formatCurrency(monthlySavings) + '/mo' : 'Costs ' + formatCurrency(Math.abs(monthlySavings)) + ' more/mo'}
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Current: ${formatCurrency(currPMT)} → New: ${formatCurrency(newPMT)}</p>
+      </div>
+      <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Total Interest Remaining</p>
+        <div class="text-lg font-bold text-slate-800">
+          ${formatCurrency(newTotalInterest)}
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Current: ${formatCurrency(currRemainingInterest)}</p>
+      </div>
+      <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg">
+        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Total Loan Cost</p>
+        <div class="text-lg font-bold text-slate-800">
+          ${formatCurrency(newTotalCost)}
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Current: ${formatCurrency(currTotalRemaining)}</p>
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById('calcBtn').addEventListener('click', calculateRefinance);
+['currBalance', 'currRate', 'currTerm', 'newRate', 'newTerm', 'closingCosts', 'rollCosts'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calculateRefinance);
+});
+window.addEventListener('DOMContentLoaded', calculateRefinance);
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>How to Decide If Refinancing Makes Financial Sense</h2><p>Refinancing replaces your existing mortgage or loan with a new loan under updated terms, rates, and timelines. Borrowers usually pursue refinancing to lower their monthly payments, lock in a lower interest rate, or shorten the loan term to eliminate debt faster. To evaluate whether refinancing is worthwhile, consider these crucial factors:</p><ul><li><strong>Monthly Cash Flow:</strong> Determine how much lower your monthly payment will be under the new rate and term.</li><li><strong>Closing Costs and Fees:</strong> Loan origination, underwriting, appraisal, and title insurance fees often total between 2% and 5% of the total loan principal.</li><li><strong>Break-Even Horizon:</strong> The break-even point is the time it takes for accumulated monthly savings to exceed your upfront closing costs. If you plan to sell or move before this point, refinancing will likely cost you money rather than save it.</li><li><strong>Loan Duration:</strong> Resetting a 30-year loan back to year one might lower monthly payments, but it can significantly increase the total lifetime interest paid.</li></ul><h2>Frequently Asked Questions</h2><h3>When is refinancing worth the expense?</h3><p>A refinance generally pays off if you can secure an interest rate reduction of at least 0.75% to 1.00%, and you intend to stay in the property longer than the break-even period.</p><h3>Can I roll closing costs into the new loan balance?</h3><p>Yes, many lenders allow you to roll closing costs directly into the loan amount. However, this raises your financed principal, meaning you will pay interest on those closing fees across the term of the mortgage.</p><h3>Why does my monthly payment increase when shortening my loan term?</h3><p>Switching from a 30-year to a 15-year mortgage compresses the repayment period, requiring larger principal contributions every month even if you qualify for a much lower interest rate. Despite the higher monthly requirement, lifetime interest costs drop significantly.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a>
+<a href="debt-snowball-calculator.html">Debt Snowball Calculator</a>
+<a href="debt-avalanche-calculator.html">Debt Avalanche Calculator</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+<a href="net-worth-calculator.html">Net Worth Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

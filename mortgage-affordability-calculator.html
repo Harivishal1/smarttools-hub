@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Affordability Calculator | CalcBox</title>
+  <meta name="description" content="Find how much house you can afford based on income and debts" />
+  <link rel="canonical" href="https://vercel.appmortgage-affordability-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Mortgage Affordability Calculator | CalcBox" />
+  <meta property="og:description" content="Find how much house you can afford based on income and debts" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Mortgage Affordability Calculator</h1>
+    <p style="color: var(--muted);">Find how much house you can afford based on income and debts</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Affordability Calculator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 24px;
+      margin-top: 0;
+      color: #0f172a;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #334155;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 16px;
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+    button {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .result-box {
+      margin-top: 25px;
+      padding: 20px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .chart-container {
+      position: relative;
+      margin-top: 20px;
+      height: 250px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Mortgage Affordability Calculator</h1>
+    
+    <div class="form-group">
+      <label for="annual-income">Gross Annual Income ($)</label>
+      <input type="number" id="annual-income" value="90000" min="0" step="1000">
+    </div>
+
+    <div class="form-group">
+      <label for="monthly-debts">Monthly Debt Payments ($)</label>
+      <input type="number" id="monthly-debts" value="400" min="0" step="50">
+    </div>
+
+    <div class="form-group">
+      <label for="down-payment">Down Payment ($)</label>
+      <input type="number" id="down-payment" value="40000" min="0" step="1000">
+    </div>
+
+    <div class="form-group">
+      <label for="interest-rate">Interest Rate (%)</label>
+      <input type="number" id="interest-rate" value="6.5" min="0" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="loan-term">Loan Term (Years)</label>
+      <select id="loan-term">
+        <option value="15">15 Years</option>
+        <option value="30" selected>30 Years</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="property-tax">Annual Property Tax ($)</label>
+      <input type="number" id="property-tax" value="3000" min="0" step="100">
+    </div>
+
+    <div class="form-group">
+      <label for="home-insurance">Annual Home Insurance ($)</label>
+      <input type="number" id="home-insurance" value="1200" min="0" step="100">
+    </div>
+
+    <button type="button" onclick="calculateAffordability()">Calculate Affordability</button>
+
+    <div class="result-box" id="result">
+      Enter your financial details above and click calculate to see what home price you can afford.
+    </div>
+  </div>
+
+  <script>
+    let affordabilityChart = null;
+
+    function calculateAffordability() {
+      const annualIncome = parseFloat(document.getElementById('annual-income').value) || 0;
+      const monthlyDebts = parseFloat(document.getElementById('monthly-debts').value) || 0;
+      const downPayment = parseFloat(document.getElementById('down-payment').value) || 0;
+      const annualInterestRate = parseFloat(document.getElementById('interest-rate').value) || 0;
+      const loanTermYears = parseInt(document.getElementById('loan-term').value) || 30;
+      const annualPropertyTax = parseFloat(document.getElementById('property-tax').value) || 0;
+      const annualInsurance = parseFloat(document.getElementById('home-insurance').value) || 0;
+
+      // Using the standard 28/36 rule
+      const monthlyIncome = annualIncome / 12;
+      const maxAllowedHousingPayment = monthlyIncome * 0.28;
+      const maxTotalDebtPayment = monthlyIncome * 0.36;
+      const maxHousingBasedOnDebt = maxTotalDebtPayment - monthlyDebts;
+      
+      const maxMonthlyPayment = Math.min(maxAllowedHousingPayment, maxHousingBasedOnDebt);
+
+      if (maxMonthlyPayment <= 0) {
+        document.getElementById('result').innerHTML = '<strong>Error:</strong> Your current monthly debts meet or exceed your total allowable debt threshold.';
+        return;
+      }
+
+      // Reverse mortgage calculation to find loan amount
+      const monthlyInterestRate = (annualInterestRate / 100) / 12;
+      const numberOfPayments = loanTermYears * 12;
+      
+      let maxLoanAmount = 0;
+      if (monthlyInterestRate > 0) {
+        const monthlyTaxAndIns = (annualPropertyTax + annualInsurance) / 12;
+        const availableForPAndI = maxMonthlyPayment - monthlyTaxAndIns;
+        
+        if (availableForPAndI <= 0) {
+          document.getElementById('result').innerHTML = '<strong>Error:</strong> Taxes and insurance consume your entire housing allowance.';
+          return;
+        }
+
+        maxLoanAmount = availableForPAndI * ((Math.pow(1 + monthlyInterestRate, numberOfPayments) - 1) / (monthlyInterestRate * Math.pow(1 + monthlyInterestRate, numberOfPayments)));
+      } else {
+        maxLoanAmount = (maxMonthlyPayment - ((annualPropertyTax + annualInsurance) / 12)) * numberOfPayments;
+      }
+
+      const maxHomePrice = maxLoanAmount + downPayment;
+
+      document.getElementById('result').innerHTML = `
+        <h3>Your Results</h3>
+        <p><strong>Maximum Home Price:</strong> $${maxHomePrice.toLocaleString('en-US', {maximumFractionDigits: 0})}</p>
+        <p><strong>Estimated Maximum Monthly Payment:</strong> $${maxMonthlyPayment.toLocaleString('en-US', {maximumFractionDigits: 0})}</p>
+        <p><strong>Estimated Loan Amount:</strong> $${maxLoanAmount.toLocaleString('en-US', {maximumFractionDigits: 0})}</p>
+        <div class="chart-container">
+          <canvas id="affordabilityChart"></canvas>
+        </div>
+      `;
+
+      const ctx = document.getElementById('affordabilityChart').getContext('2d');
+      if (affordabilityChart) {
+        affordabilityChart.destroy();
+      }
+
+      const monthlyPAndI = maxLoanAmount > 0 ? (maxMonthlyPayment - ((annualPropertyTax + annualInsurance) / 12)) : 0;
+      const monthlyTax = annualPropertyTax / 12;
+      const monthlyIns = annualInsurance / 12;
+
+      affordabilityChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Principal & Interest', 'Property Tax', 'Home Insurance'],
+          datasets: [{
+            data: [monthlyPAndI, monthlyTax, monthlyIns],
+            backgroundColor: ['#2563eb', '#38bdf8', '#94a3b8']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Mortgage Affordability: How Much House Can You Buy?</h2>
+<p>Purchasing a home is one of the biggest financial milestones you will ever achieve. Before you start browsing listings, it is crucial to determine your true budget using a reliable mortgage affordability calculator. Lenders look closely at your income, existing monthly obligations, down payment, and current interest rates to establish how much debt you can comfortably manage.</p>
+<h3>The 28/36 Rule Explained</h3>
+<p>Most traditional mortgage lenders use the 28/36 rule to evaluate your loan application:</p>
+<ul>
+  <li><strong>The 28% Rule:</strong> Your total monthly housing expenses (principal, interest, property taxes, and insurance) should not exceed 28% of your gross monthly income.</li>
+  <li><strong>The 36% Rule:</strong> Your total debt payments—including housing plus student loans, car notes, and credit cards—should not exceed 36% of your gross monthly income.</li>
+</ul>
+<h3>Frequently Asked Questions</h3>
+<ul>
+  <li><strong>Does a larger down payment increase affordability?</strong> Yes. A larger down payment reduces the overall loan amount you need to borrow, which lowers your monthly mortgage payment and allows you to look at higher-priced homes while staying within safe debt-to-income limits.</li>
+  <li><strong>How do interest rates affect my budget?</strong> Higher interest rates increase the monthly cost of borrowing money. As rates go up, the maximum loan amount you qualify for decreases because a larger portion of your monthly payment goes toward interest rather than principal.</li>
+  <li><strong>Should I include HOA fees in my calculations?</strong> Absolutely. If you plan to buy a condo or a home in a planned community with a Homeowners Association (HOA), those monthly dues count toward your overall housing debt ratio and reduce your maximum loan threshold.</li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a>
+<a href="debt-snowball-calculator.html">Debt Snowball Calculator</a>
+<a href="debt-avalanche-calculator.html">Debt Avalanche Calculator</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+<a href="net-worth-calculator.html">Net Worth Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

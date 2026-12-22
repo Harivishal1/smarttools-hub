@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Calculator | CalcBox</title>
+  <meta name="description" content="Calculate monthly mortgage payment with taxes and insurance" />
+  <link rel="canonical" href="https://vercel.appmortgage-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Mortgage Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate monthly mortgage payment with taxes and insurance" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Mortgage Calculator</h1>
+    <p style="color: var(--muted);">Calculate monthly mortgage payment with taxes and insurance</p>
+
+    <div class="tool-box">
+      <div style="max-width: 800px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #333; padding: 20px; background-color: #f9fafb; border-radius: 12px; border: 1px solid #e5e7eb;">
+  <h2 style="margin-top: 0; color: #1e293b; font-size: 24px; text-align: center;">Mortgage Payment Calculator</h2>
+  <p style="text-align: center; color: #64748b; font-size: 14px; margin-bottom: 24px;">Estimate your monthly mortgage payments including principal, interest, taxes, insurance, and HOA fees.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+    <div>
+      <label for="homePrice" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #374151;">Home Price ($)</label>
+      <input type="number" id="homePrice" value="400000" min="0" step="1000" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+    </div>
+    
+    <div>
+      <label for="downPayment" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #374151;">Down Payment ($)</label>
+      <input type="number" id="downPayment" value="80000" min="0" step="1000" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+    </div>
+
+    <div>
+      <label for="loanTerm" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #374151;">Loan Term</label>
+      <select id="loanTerm" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; background: white;">
+        <option value="30" selected>30 Years Fixed</option>
+        <option value="20">20 Years Fixed</option>
+        <option value="15">15 Years Fixed</option>
+        <option value="10">10 Years Fixed</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="interestRate" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #374151;">Interest Rate (%)</label>
+      <input type="number" id="interestRate" value="6.5" min="0" step="0.01" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+    </div>
+
+    <div>
+      <label for="propertyTax" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #374151;">Annual Property Tax ($)</label>
+      <input type="number" id="propertyTax" value="4200" min="0" step="100" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+    </div>
+
+    <div>
+      <label for="homeInsurance" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #374151;">Annual Home Insurance ($)</label>
+      <input type="number" id="homeInsurance" value="1200" min="0" step="50" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+    </div>
+
+    <div>
+      <label for="hoaFee" style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px; color: #374151;">Monthly HOA Fee ($)</label>
+      <input type="number" id="hoaFee" value="0" min="0" step="10" style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+    </div>
+  </div>
+
+  <button id="calcBtn" type="button" style="width: 100%; background-color: #2563eb; color: #ffffff; padding: 12px; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.2s;">Calculate Payment</button>
+
+  <div class="result-box" id="result" style="margin-top: 24px; padding: 20px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; display: none;">
+    <div style="text-align: center; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px;">
+      <span style="font-size: 14px; color: #64748b; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">Estimated Monthly Payment</span>
+      <div id="totalPaymentDisplay" style="font-size: 36px; font-weight: 700; color: #1e293b; margin-top: 4px;">$0.00</div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
+      <div style="max-width: 260px; margin: 0 auto;">
+        <canvas id="paymentChart" width="250" height="250"></canvas>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0;">
+          <span style="color: #475569;"><strong style="color: #3b82f6;">●</strong> Principal & Interest:</span>
+          <strong id="piDisplay" style="color: #1e293b;">$0.00</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0;">
+          <span style="color: #475569;"><strong style="color: #10b981;">●</strong> Property Taxes:</span>
+          <strong id="taxDisplay" style="color: #1e293b;">$0.00</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0;">
+          <span style="color: #475569;"><strong style="color: #f59e0b;">●</strong> Homeowners Insurance:</span>
+          <strong id="insDisplay" style="color: #1e293b;">$0.00</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0;">
+          <span style="color: #475569;"><strong style="color: #8b5cf6;">●</strong> HOA Fees:</span>
+          <strong id="hoaDisplay" style="color: #1e293b;">$0.00</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid #cbd5e1; margin-top: 4px; font-weight: 600;">
+          <span style="color: #475569;">Total Loan Amount:</span>
+          <span id="loanAmountDisplay" style="color: #1e293b;">$0.00</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+          <span style="color: #475569;">Total Lifetime Interest:</span>
+          <span id="totalInterestDisplay" style="color: #1e293b;">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  let chartInstance = null;
+
+  function formatCurrency(amount) {
+    return '$' + Number(amount).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function calculateMortgage() {
+    const homePrice = parseFloat(document.getElementById('homePrice').value) || 0;
+    const downPayment = parseFloat(document.getElementById('downPayment').value) || 0;
+    const loanTermYears = parseInt(document.getElementById('loanTerm').value) || 30;
+    const annualInterestRate = parseFloat(document.getElementById('interestRate').value) || 0;
+    const annualPropertyTax = parseFloat(document.getElementById('propertyTax').value) || 0;
+    const annualInsurance = parseFloat(document.getElementById('homeInsurance').value) || 0;
+    const monthlyHOA = parseFloat(document.getElementById('hoaFee').value) || 0;
+
+    const principal = Math.max(0, homePrice - downPayment);
+    const totalMonths = loanTermYears * 12;
+    const monthlyRate = annualInterestRate / 100 / 12;
+
+    let monthlyPI = 0;
+    if (principal > 0) {
+      if (monthlyRate > 0) {
+        monthlyPI = principal * (monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+      } else {
+        monthlyPI = principal / totalMonths;
+      }
+    }
+
+    const monthlyTax = annualPropertyTax / 12;
+    const monthlyIns = annualInsurance / 12;
+    const totalMonthly = monthlyPI + monthlyTax + monthlyIns + monthlyHOA;
+    const totalInterest = Math.max(0, (monthlyPI * totalMonths) - principal);
+
+    document.getElementById('totalPaymentDisplay').innerText = formatCurrency(totalMonthly);
+    document.getElementById('piDisplay').innerText = formatCurrency(monthlyPI);
+    document.getElementById('taxDisplay').innerText = formatCurrency(monthlyTax);
+    document.getElementById('insDisplay').innerText = formatCurrency(monthlyIns);
+    document.getElementById('hoaDisplay').innerText = formatCurrency(monthlyHOA);
+    document.getElementById('loanAmountDisplay').innerText = formatCurrency(principal);
+    document.getElementById('totalInterestDisplay').innerText = formatCurrency(totalInterest);
+
+    const resultBox = document.getElementById('result');
+    resultBox.style.display = 'block';
+
+    const ctx = document.getElementById('paymentChart').getContext('2d');
+    if (chartInstance) {
+      chartInstance.destroy();
+    }
+
+    chartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['P&I', 'Taxes', 'Insurance', 'HOA'],
+        datasets: [{
+          data: [
+            monthlyPI.toFixed(2),
+            monthlyTax.toFixed(2),
+            monthlyIns.toFixed(2),
+            monthlyHOA.toFixed(2)
+          ],
+          backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  }
+
+  document.getElementById('calcBtn').addEventListener('click', calculateMortgage);
+  window.addEventListener('load', calculateMortgage);
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Your Monthly Mortgage Payment (PITI)</h2>
+<p>When buying a home, your monthly financial commitment is rarely just the principal and interest on the loan. Most residential mortgages are packaged around <strong>PITI</strong>: Principal, Interest, Taxes, and Insurance.</p>
+<ul>
+  <li><strong>Principal:</strong> The portion of your payment directly reducing the loan balance.</li>
+  <li><strong>Interest:</strong> The cost charged by the lender to borrow the money, based on your interest rate.</li>
+  <li><strong>Property Taxes:</strong> Assessed by your local county or municipal government to fund community services like schools and infrastructure, typically held in an escrow account.</li>
+  <li><strong>Homeowners Insurance:</strong> Coverage protecting your structure and belongings against damage, fire, or hazards, which lenders require.</li>
+  <li><strong>HOA Fees:</strong> Homeowners Association dues for condominium or planned community maintenance (if applicable).</li>
+</ul>
+
+<h2>How to Lower Your Mortgage Payment</h2>
+<p>To reduce monthly obligations, explore several practical levers:</p>
+<ul>
+  <li><strong>Increase Down Payment:</strong> A larger upfront payment lowers the loan balance and can eliminate Private Mortgage Insurance (PMI) if you reach 20% equity.</li>
+  <li><strong>Shop Interest Rates:</strong> A reduction of even 0.5% in interest rate can save tens of thousands of dollars over a 30-year span.</li>
+  <li><strong>Choose a Longer Loan Term:</strong> Spreading payments across 30 years rather than 15 years substantially reduces monthly cash flow requirements, though it results in more total interest paid over time.</li>
+</ul>
+
+<h2>Frequently Asked Questions (FAQ)</h2>
+<h3>What is the difference between a 15-year and a 30-year fixed loan?</h3>
+<p>A 30-year mortgage offers lower monthly payments because payments are stretched over 360 months, but you pay more total interest. A 15-year mortgage requires higher monthly payments but builds equity twice as fast and substantially cuts total interest expenses.</p>
+
+<h3>Do I need to pay Private Mortgage Insurance (PMI)?</h3>
+<p>Lenders generally require PMI on conventional loans when the down payment is less than 20% of the home purchase price. PMI protects the lender if you default and is typically added to your monthly escrow payment until you reach 20% equity.</p>
+
+<h3>How do property taxes and insurance get paid?</h3>
+<p>Most mortgage servicers set up an escrow account. Each month, one-twelfth of your estimated annual property taxes and insurance premiums are collected alongside your principal and interest. The servicer then pays those bills on your behalf when they come due.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a>
+<a href="debt-snowball-calculator.html">Debt Snowball Calculator</a>
+<a href="debt-avalanche-calculator.html">Debt Avalanche Calculator</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+<a href="net-worth-calculator.html">Net Worth Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

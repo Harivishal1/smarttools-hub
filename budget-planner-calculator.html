@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Budget Planner | CalcBox</title>
+  <meta name="description" content="Plan income and expenses with the 50/30/20 budgeting rule" />
+  <link rel="canonical" href="https://vercel.appbudget-planner-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Monthly Budget Planner | CalcBox" />
+  <meta property="og:description" content="Plan income and expenses with the 50/30/20 budgeting rule" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Monthly Budget Planner</h1>
+    <p style="color: var(--muted);">Plan income and expenses with the 50/30/20 budgeting rule</p>
+
+    <div class="tool-box">
+      <div style="max-width: 750px; margin: 0 auto; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #2d3748; line-height: 1.5;">
+  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+    <h3 style="margin-top: 0; color: #1e293b;">1. Monthly Income</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+      <div>
+        <label for="currency" style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px;">Currency</label>
+        <select id="currency" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #ffffff;">
+          <option value="$">$ (USD / CAD / AUD)</option>
+          <option value="€">€ (EUR)</option>
+          <option value="£">£ (GBP)</option>
+          <option value="₹">₹ (INR)</option>
+          <option value="¥">¥ (JPY / CNY)</option>
+        </select>
+      </div>
+      <div>
+        <label for="netIncome" style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px;">Primary Net Income (Take-Home)</label>
+        <input type="number" id="netIncome" placeholder="e.g. 4000" min="0" step="any" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+      <div>
+        <label for="otherIncome" style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px;">Other / Side Income</label>
+        <input type="number" id="otherIncome" placeholder="e.g. 500" min="0" step="any" value="0" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+    </div>
+  </div>
+
+  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+    <h3 style="margin-top: 0; color: #1e293b;">2. Estimated or Actual Monthly Outflows</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+      <div>
+        <label for="actualNeeds" style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px;">Needs (Rent, Groceries, Utilities, Min Debt)</label>
+        <input type="number" id="actualNeeds" placeholder="e.g. 2100" min="0" step="any" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+      <div>
+        <label for="actualWants" style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px;">Wants (Dining, Shopping, Entertainment)</label>
+        <input type="number" id="actualWants" placeholder="e.g. 1200" min="0" step="any" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+      <div>
+        <label for="actualSavings" style="display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px;">Savings & Investments (Emergency, 401k)</label>
+        <input type="number" id="actualSavings" placeholder="e.g. 700" min="0" step="any" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-bottom: 25px;">
+    <button id="calculateBtn" style="background-color: #2563eb; color: #ffffff; padding: 12px 28px; font-size: 16px; font-weight: 600; border: none; border-radius: 6px; cursor: pointer;">Calculate Budget Plan</button>
+  </div>
+
+  <div class="result-box" id="result" style="display: none; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 25px;">
+    <h3 style="margin-top: 0; color: #0f172a;">Budget Summary & Analysis</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px;">
+      <div style="background: #eff6ff; padding: 15px; border-radius: 6px;">
+        <div style="font-size: 12px; color: #1e40af; font-weight: 600;">TOTAL INCOME</div>
+        <div id="totalIncomeVal" style="font-size: 20px; font-weight: 700; color: #1e3a8a; margin-top: 5px;">$0</div>
+      </div>
+      <div style="background: #ecfdf5; padding: 15px; border-radius: 6px;">
+        <div style="font-size: 12px; color: #065f46; font-weight: 600;">TOTAL PLANNED SPENDING</div>
+        <div id="totalSpendingVal" style="font-size: 20px; font-weight: 700; color: #064e3b; margin-top: 5px;">$0</div>
+      </div>
+      <div style="background: #fefce8; padding: 15px; border-radius: 6px;">
+        <div style="font-size: 12px; color: #854d0e; font-weight: 600;">UNALLOCATED / SURPLUS</div>
+        <div id="netBalanceVal" style="font-size: 20px; font-weight: 700; color: #713f12; margin-top: 5px;">$0</div>
+      </div>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px; text-align: left;">
+      <thead>
+        <tr style="border-bottom: 2px solid #e2e8f0; font-size: 14px; color: #64748b;">
+          <th style="padding: 8px 4px;">Category</th>
+          <th style="padding: 8px 4px;">Rule Target (%)</th>
+          <th style="padding: 8px 4px;">Target Amount</th>
+          <th style="padding: 8px 4px;">Your Outflow</th>
+          <th style="padding: 8px 4px;">Variance</th>
+        </tr>
+      </thead>
+      <tbody id="budgetTableBody" style="font-size: 14px;">
+      </tbody>
+    </table>
+
+    <div style="max-width: 400px; margin: 0 auto 20px auto;">
+      <canvas id="budgetChart"></canvas>
+    </div>
+
+    <div id="feedbackNotes" style="padding: 15px; background: #f8fafc; border-left: 4px solid #3b82f6; border-radius: 4px; font-size: 14px; color: #334155;"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function() {
+  let chartInstance = null;
+
+  function formatMoney(amount, symbol) {
+    return symbol + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  document.getElementById('calculateBtn').addEventListener('click', function() {
+    const currency = document.getElementById('currency').value;
+    const primary = parseFloat(document.getElementById('netIncome').value) || 0;
+    const other = parseFloat(document.getElementById('otherIncome').value) || 0;
+    const actualNeeds = parseFloat(document.getElementById('actualNeeds').value) || 0;
+    const actualWants = parseFloat(document.getElementById('actualWants').value) || 0;
+    const actualSavings = parseFloat(document.getElementById('actualSavings').value) || 0;
+
+    const totalIncome = primary + other;
+    if (totalIncome <= 0) {
+      alert('Please enter a positive monthly income amount.');
+      return;
+    }
+
+    const targetNeeds = totalIncome * 0.50;
+    const targetWants = totalIncome * 0.30;
+    const targetSavings = totalIncome * 0.20;
+
+    const totalSpent = actualNeeds + actualWants + actualSavings;
+    const netSurplus = totalIncome - totalSpent;
+
+    document.getElementById('totalIncomeVal').textContent = formatMoney(totalIncome, currency);
+    document.getElementById('totalSpendingVal').textContent = formatMoney(totalSpent, currency);
+    
+    const balanceEl = document.getElementById('netBalanceVal');
+    balanceEl.textContent = formatMoney(netSurplus, currency);
+    balanceEl.style.color = netSurplus < 0 ? '#b91c1c' : (netSurplus === 0 ? '#047857' : '#713f12');
+
+    const tableData = [
+      {
+        name: 'Needs',
+        targetPct: '50%',
+        targetAmt: targetNeeds,
+        actualAmt: actualNeeds,
+        diff: targetNeeds - actualNeeds,
+        color: '#3b82f6'
+      },
+      {
+        name: 'Wants',
+        targetPct: '30%',
+        targetAmt: targetWants,
+        actualAmt: actualWants,
+        diff: targetWants - actualWants,
+        color: '#ec4899'
+      },
+      {
+        name: 'Savings & Debt',
+        targetPct: '20%',
+        targetAmt: targetSavings,
+        actualAmt: actualSavings,
+        diff: actualSavings - targetSavings,
+        color: '#10b981'
+      }
+    ];
+
+    const tbody = document.getElementById('budgetTableBody');
+    tbody.innerHTML = '';
+
+    tableData.forEach((row, idx) => {
+      const tr = document.createElement('tr');
+      tr.style.borderBottom = '1px solid #f1f5f9';
+
+      let varianceText = '';
+      let varianceColor = '#334155';
+
+      if (row.name === 'Savings & Debt') {
+        if (row.diff >= 0) {
+          varianceText = '+' + formatMoney(row.diff, currency) + ' (Ahead)';
+          varianceColor = '#15803d';
+        } else {
+          varianceText = '-' + formatMoney(Math.abs(row.diff), currency) + ' (Below goal)';
+          varianceColor = '#b91c1c';
+        }
+      } else {
+        if (row.diff >= 0) {
+          varianceText = formatMoney(row.diff, currency) + ' under limit';
+          varianceColor = '#15803d';
+        } else {
+          varianceText = formatMoney(Math.abs(row.diff), currency) + ' over limit';
+          varianceColor = '#b91c1c';
+        }
+      }
+
+      tr.innerHTML = `
+        <td style="padding: 10px 4px; font-weight: 600;">${row.name}</td>
+        <td style="padding: 10px 4px;">${row.targetPct}</td>
+        <td style="padding: 10px 4px;">${formatMoney(row.targetAmt, currency)}</td>
+        <td style="padding: 10px 4px;">${formatMoney(row.actualAmt, currency)}</td>
+        <td style="padding: 10px 4px; font-weight: 600; color: ${varianceColor};">${varianceText}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    let advice = [];
+    if (actualNeeds > targetNeeds) {
+      advice.push('• Your essential needs exceed 50% of your take-home pay. Review fixed costs like rent, utility plans, or subscription insurance to avoid feeling cash-strapped.');
+    }
+    if (actualWants > targetWants) {
+      advice.push('• Discretionary spending on wants is higher than the 30% guideline. Trimming flexible items (dining out, shopping) can quickly restore balance.');
+    }
+    if (actualSavings < targetSavings) {
+      advice.push('• You are currently allocating less than 20% to savings or debt reduction. Consider automating deposits to high-yield accounts on payday.');
+    }
+    if (netSurplus > 0) {
+      advice.push('• You have ' + formatMoney(netSurplus, currency) + ' remaining! Consider directing this extra cash to top off your emergency fund or accelerate debt reduction.');
+    } else if (netSurplus < 0) {
+      advice.push('• Warning: Your current outflows exceed your total monthly income by ' + formatMoney(Math.abs(netSurplus), currency) + '. Reduce wants or re-evaluate non-essential bills immediately.');
+    }
+    if (advice.length === 0) {
+      advice.push('• Excellent job! Your finances align smoothly with the 50/30/20 benchmark.');
+    }
+
+    document.getElementById('feedbackNotes').innerHTML = advice.join('<br>');
+
+    document.getElementById('result').style.display = 'block';
+
+    if (chartInstance) {
+      chartInstance.destroy();
+    }
+
+    const ctx = document.getElementById('budgetChart').getContext('2d');
+    chartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Needs (Actual)', 'Wants (Actual)', 'Savings (Actual)'],
+        datasets: [{
+          data: [actualNeeds, actualWants, actualSavings],
+          backgroundColor: ['#3b82f6', '#ec4899', '#10b981'],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          title: {
+            display: true,
+            text: 'Your Actual Expense Breakdown'
+          }
+        }
+      }
+    });
+  });
+})();
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering the 50/30/20 Budgeting Rule</h2>
+<p>The 50/30/20 budgeting framework, popularized by Senator Elizabeth Warren in her book <em>All Your Worth: The Ultimate Lifetime Money Plan</em>, provides an intuitive, sustainable way to allocate your after-tax income. Rather than tracking individual line items down to the cent, this method separates personal expenditures into three intuitive buckets:</p>
+<ul>
+  <li><strong>50% for Needs:</strong> Essential living expenses required to survive and work, including mortgage or rent, groceries, core utilities, healthcare, minimum debt obligations, and basic transport.</li>
+  <li><strong>30% for Wants:</strong> Discretionary lifestyle spending that enhances your quality of life, such as restaurant dinners, streaming entertainment, travel, leisure shopping, and hobbies.</li>
+  <li><strong>20% for Savings & Debt Payoff:</strong> Future security allocations, encompassing high-yield emergency reserves, retirement account investments (401k/IRA), and accelerated payments on high-interest consumer debt.</li>
+</ul>
+
+<h2>How to Use This Monthly Budget Planner</h2>
+<p>To establish your balanced financial roadmap, start by inputting your primary net take-home pay and any side earnings. Next, enter your current monthly estimates for your needs, wants, and savings. The calculator automatically contrasts your active financial allocation against recommended 50/30/20 limits, highlighting overages, surpluses, and opportunities for realignment.</p>
+
+<h2>Frequently Asked Questions (FAQs)</h2>
+<h3>What should I do if my essential needs take up more than 50% of my income?</h3>
+<p>In high cost-of-living metropolitan areas, baseline housing and utility expenses frequently push "Needs" above 50%. If this happens, temporarily reduce your "Wants" percentage rather than ignoring savings entirely. Aim for an adapted 60/20/20 or 60/25/15 ratio while exploring strategies to increase income or lower fixed costs over time.</p>
+
+<h3>Do credit card and student loan bills count as Needs or Savings?</h3>
+<p>Minimum monthly loan payments are classified as <strong>Needs</strong> because missing them harms your credit profile and triggers penalties. However, any extra payments made above the minimum to accelerate debt repayment count under the <strong>20% Savings/Debt</strong> bucket.</p>
+
+<h3>Should I calculate 50/30/20 on gross or net pay?</h3>
+<p>The rule applies to <strong>net income</strong> (your actual take-home pay after federal, state, and payroll taxes). If you have pre-tax deductions for a retirement plan or employer health insurance, add them back to your take-home amount before running calculations, or treat your net take-home figure as the clean baseline.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a>
+<a href="debt-snowball-calculator.html">Debt Snowball Calculator</a>
+<a href="debt-avalanche-calculator.html">Debt Avalanche Calculator</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+<a href="net-worth-calculator.html">Net Worth Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
