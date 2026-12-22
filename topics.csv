@@ -34,11 +34,11 @@ roi-calculator,ROI Calculator,Finance & Loans,Calculate return on investment per
 rule-of-72-calculator,Rule of 72 Calculator,Finance & Loans,Estimate how long it takes to double your money,done
 credit-card-payoff-calculator,Credit Card Payoff Calculator,Finance & Loans,Find how long to clear credit card debt and interest paid,done
 credit-card-interest-calculator,Credit Card Interest Calculator,Finance & Loans,Calculate interest charged on credit card outstanding balance,done
-debt-snowball-calculator,Debt Snowball Calculator,Finance & Loans,Plan debt payoff using the snowball method,pending
-debt-avalanche-calculator,Debt Avalanche Calculator,Finance & Loans,Plan debt payoff by highest interest rate first,pending
-savings-goal-calculator,Savings Goal Calculator,Finance & Loans,Find monthly savings needed to reach a target amount,pending
-emergency-fund-calculator,Emergency Fund Calculator,Finance & Loans,Calculate how much emergency fund you should maintain,pending
-net-worth-calculator,Net Worth Calculator,Finance & Loans,Add assets and liabilities to compute your net worth,pending
+debt-snowball-calculator,Debt Snowball Calculator,Finance & Loans,Plan debt payoff using the snowball method,done
+debt-avalanche-calculator,Debt Avalanche Calculator,Finance & Loans,Plan debt payoff by highest interest rate first,done
+savings-goal-calculator,Savings Goal Calculator,Finance & Loans,Find monthly savings needed to reach a target amount,done
+emergency-fund-calculator,Emergency Fund Calculator,Finance & Loans,Calculate how much emergency fund you should maintain,done
+net-worth-calculator,Net Worth Calculator,Finance & Loans,Add assets and liabilities to compute your net worth,done
 budget-planner-calculator,Monthly Budget Planner,Finance & Loans,Plan income and expenses with the 50/30/20 budgeting rule,pending
 rent-vs-buy-calculator,Rent vs Buy Calculator,Finance & Loans,Compare the long-term cost of renting versus buying a home,pending
 mortgage-calculator,Mortgage Calculator,Finance & Loans,Calculate monthly mortgage payment with taxes and insurance,pending

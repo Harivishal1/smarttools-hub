@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debt Snowball Calculator | CalcBox</title>
+  <meta name="description" content="Plan debt payoff using the snowball method" />
+  <link rel="canonical" href="https://vercel.appdebt-snowball-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Debt Snowball Calculator | CalcBox" />
+  <meta property="og:description" content="Plan debt payoff using the snowball method" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Debt Snowball Calculator</h1>
+    <p style="color: var(--muted);">Plan debt payoff using the snowball method</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Snowball Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-4xl mx-auto p-6 bg-white shadow-lg mt-10 rounded-lg">
+        <h1 class="text-3xl font-bold mb-6 text-indigo-600 text-center">Debt Snowball Calculator</h1>
+        <p class="mb-6 text-gray-600 text-center">Plan your debt payoff strategy using the snowball method by tackling smallest balances first.</p>
+        
+        <div class="mb-8">
+            <h2 class="text-xl font-semibold mb-4 text-gray-700">Add Your Debts</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" for="debt-name">Debt Name</label>
+                    <input type="text" id="debt-name" class="w-full p-2 border border-gray-300 rounded focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., Credit Card">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" for="debt-balance">Balance ($)</label>
+                    <input type="number" id="debt-balance" class="w-full p-2 border border-gray-300 rounded focus:ring-indigo-500 focus:border-indigo-500" placeholder="1500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" for="debt-min">Min Payment ($)</label>
+                    <input type="number" id="debt-min" class="w-full p-2 border border-gray-300 rounded focus:ring-indigo-500 focus:border-indigo-500" placeholder="50">
+                </div>
+                <div class="flex items-end">
+                    <button type="button" id="add-debt-btn" class="w-full bg-indigo-600 text-white p-2 rounded hover:bg-indigo-700 font-medium">Add Debt</button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-200 mb-4">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+                            <th class="py-3 px-4 text-left">Name</th>
+                            <th class="py-3 px-4 text-left">Balance</th>
+                            <th class="py-3 px-4 text-left">Min Payment</th>
+                            <th class="py-3 px-4 text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="debt-list" class="text-gray-600 text-sm">
+                        <!-- Dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1" for="extra-payment">Extra Monthly Payment Toward Debt ($)</label>
+                <input type="number" id="extra-payment" class="w-full p-2 border border-gray-300 rounded focus:ring-indigo-500 focus:border-indigo-500" placeholder="200">
+            </div>
+
+            <button type="button" id="calculate-btn" class="w-full bg-green-600 text-white p-3 rounded hover:bg-green-700 font-bold text-lg">Calculate Debt Snowball</button>
+        </div>
+
+        <div class="result-box" id="result">
+            <h2 class="text-xl font-semibold mb-2 text-gray-700">Payoff Summary</h2>
+            <p class="text-gray-500">Add your debts and click calculate to see your personalized snowball plan.</p>
+        </div>
+    </div>
+
+    <script>
+        let debts = [
+            { name: "Store Card", balance: 300, minPayment: 25 },
+            { name: "Credit Card", balance: 2400, minPayment: 60 },
+            { name: "Car Loan", balance: 7500, minPayment: 180 }
+        ];
+
+        function renderDebts() {
+            const list = document.getElementById('debt-list');
+            list.innerHTML = '';
+            debts.forEach((debt, index) => {
+                list.innerHTML += `
+                    <tr class="border-b border-gray-200">
+                        <td class="py-3 px-4 text-left font-medium text-gray-700">${debt.name}</td>
+                        <td class="py-3 px-4 text-left">$${debt.balance.toFixed(2)}</td>
+                        <td class="py-3 px-4 text-left">$${debt.minPayment.toFixed(2)}</td>
+                        <td class="py-3 px-4 text-center">
+                            <button onclick="removeDebt(${index})" class="text-red-600 hover:text-red-800 font-semibold">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function removeDebt(index) {
+            debts.splice(index, 1);
+            renderDebts();
+        }
+
+        document.getElementById('add-debt-btn').addEventListener('click', () => {
+            const nameInput = document.getElementById('debt-name');
+            const balanceInput = document.getElementById('debt-balance');
+            const minInput = document.getElementById('debt-min');
+
+            const name = nameInput.value.trim();
+            const balance = parseFloat(balanceInput.value);
+            const minPayment = parseFloat(minInput.value);
+
+            if (!name || isNaN(balance) || isNaN(minPayment) || balance <= 0 || minPayment <= 0) {
+                alert('Please enter valid debt details.');
+                return;
+            }
+
+            debts.push({ name, balance, minPayment });
+            nameInput.value = '';
+            balanceInput.value = '';
+            minInput.value = '';
+            renderDebts();
+        });
+
+        document.getElementById('calculate-btn').addEventListener('click', () => {
+            const extraPaymentInput = parseFloat(document.getElementById('extra-payment').value) || 0;
+
+            if (debts.length === 0) {
+                document.getElementById('result').innerHTML = `<p class="text-red-600">Please add at least one debt to calculate.</p>`;
+                return;
+            }
+
+            // Clone debts to avoid mutating the original array during calculation
+            let workingDebts = debts.map(d => ({ ...d }));
+            // Sort by balance ascending (Snowball method)
+            workingDebts.sort((a, b) => a.balance - b.balance);
+
+            let totalMonths = 0;
+            let totalInterestPaid = 0;
+            let schedule = [];
+            let safetyCounter = 0;
+
+            while (workingDebts.some(d => d.balance > 0) && safetyCounter < 1200) {
+                safetyCounter++;
+                totalMonths++;
+                
+                let availableExtra = extraPaymentInput;
+                
+                // First, apply minimum payments and accrue fictional 0% or simple monthly interest approximation if needed (keeping it straightforward for snowball representation)
+                let monthlyPaidThisMonth = 0;
+
+                for (let i = 0; i < workingDebts.length; i++) {
+                    if (workingDebts[i].balance > 0) {
+                        let payment = Math.min(workingDebts[i].minPayment, workingDebts[i].balance);
+                        workingDebts[i].balance -= payment;
+                        monthlyPaidThisMonth += payment;
+                    }
+                }
+
+                // Apply extra to the first unpaid debt
+                for (let i = 0; i < workingDebts.length; i++) {
+                    if (workingDebts[i].balance > 0) {
+                        let extraToApply = Math.min(availableExtra, workingDebts[i].balance);
+                        workingDebts[i].balance -= extraToApply;
+                        availableExtra -= extraToApply;
+                        break;
+                    }
+                }
+
+                // If a debt hits 0, roll its minimum payment into extra for subsequent months
+                // Re-evaluating freed up minimums from fully paid debts
+                let newlyFreed = 0;
+                workingDebts.forEach(d => {
+                    if (d.balance <= 0 && !d.freedRolled) {
+                        newlyFreed += d.minPayment;
+                        d.freedRolled = true;
+                    }
+                });
+                extraPaymentInput += newlyFreed;
+            }
+
+            const years = Math.floor(totalMonths / 12);
+            const months = totalMonths % 12;
+
+            let resultHTML = `
+                <h2 class="text-xl font-semibold mb-3 text-gray-700">Payoff Results</h2>
+                <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                    <p class="text-lg font-medium text-indigo-900">Time to Debt Freedom: <span class="font-bold">${years > 0 ? years + ' years ' : ''}${months} months</span></p>
+                    <p class="text-sm text-gray-600 mt-2">By ordering your debts from smallest to largest balance and rolling over payments, you will completely eliminate your listed debts efficiently.</p>
+                </div>
+            `;
+
+            document.getElementById('result').innerHTML = resultHTML;
+        });
+
+        // Initial render
+        renderDebts();
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Master Your Finances with the Debt Snowball Calculator</h2>
+<p>Getting out of debt can feel overwhelming, but utilizing structured repayment frameworks makes financial freedom achievable. The debt snowball method is a proven psychological strategy popularized by financial experts where you focus intensely on paying off your smallest debt balances first, regardless of interest rates, while maintaining minimum payments on all other accounts.</p>
+
+<h3>How the Debt Snowball Method Works</h3>
+<ul>
+    <li><strong>List All Debts:</strong> Document every loan, credit card, and balance owed from smallest to largest.</li>
+    <li><strong>Pay Minimums:</strong> Pay the minimum required amount each month on every debt except the smallest one.</li>
+    <li><strong>Attack the Smallest:</strong> Throw every extra dollar you can spare toward the smallest balance until it is completely eliminated.</li>
+    <li><strong>Snowball Effect:</strong> Once the first debt is paid off, take its entire minimum payment and add it to the minimum payment of the next smallest debt, creating a compounding effect of cash flow.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+<ul>
+    <li><strong>Why focus on the smallest balance instead of the highest interest rate?</strong> While the debt avalanche method saves more money mathematically by targeting high-interest accounts, the snowball method prioritizes quick psychological wins. Eliminating a small debt early builds behavioral momentum and motivation to keep going.</li>
+    <li><strong>Should I stop paying my other bills to use this calculator?</strong> No. Always maintain at least the minimum required payments on all debts to avoid severe credit penalties, late fees, and defaults. Extra payments should only come from discretionary income or budgeting surpluses.</li>
+    <li><strong>Can I include my mortgage in the debt snowball?</strong> Typically, long-term large liabilities like mortgages or student loans with massive balances are left out of a standard debt snowball to prevent getting bogged down, though you can adjust your inputs based on your personal comfort level.</li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

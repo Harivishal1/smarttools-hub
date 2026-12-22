@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Goal Calculator | CalcBox</title>
+  <meta name="description" content="Find monthly savings needed to reach a target amount" />
+  <link rel="canonical" href="https://vercel.appsavings-goal-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Savings Goal Calculator | CalcBox" />
+  <meta property="og:description" content="Find monthly savings needed to reach a target amount" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Savings Goal Calculator</h1>
+    <p style="color: var(--muted);">Find monthly savings needed to reach a target amount</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="">
+<head>
+  <meta charset="UTF-8">
+  <title>Savings Goal Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-white text-dark py-5">
+  <div class="container" style="max-width: 600px;">
+    <h1 class="mb-4 text-center">Savings Goal Calculator</h1>
+    
+    <div class="mb-3">
+      <label for="targetAmount" class="form-label">Target Amount ($)</label>
+      <input type="number" id="targetAmount" class="form-control" placeholder="e.g., 10000" value="10000">
+    </div>
+
+    <div class="mb-3">
+      <label for="currentSavings" class="form-label">Current Savings ($)</label>
+      <input type="number" id="currentSavings" class="form-control" placeholder="e.g., 1000" value="1000">
+    </div>
+
+    <div class="mb-3">
+      <label for="timeframe" class="form-label">Timeframe (Months)</label>
+      <input type="number" id="timeframe" class="form-label form-control" placeholder="e.g., 24" value="24">
+    </div>
+
+    <div class="mb-3">
+      <label for="interestRate" class="form-label">Annual Interest Rate (%) (Optional)</label>
+      <input type="number" id="interestRate" class="form-control" placeholder="e.g., 2" value="0" step="0.1">
+    </div>
+
+    <button type="button" id="calcBtn" class="btn btn-primary w-100 mb-4">Calculate Monthly Savings</button>
+
+    <div class="result-box p-4 border rounded bg-light" id="result">
+      <h3 class="h5">Your Results</h3>
+      <p class="mb-0">Enter your target details above and click calculate.</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('calcBtn').addEventListener('click', function() {
+      const target = parseFloat(document.getElementById('targetAmount').value) || 0;
+      const current = parseFloat(document.getElementById('currentSavings').value) || 0;
+      const months = parseInt(document.getElementById('timeframe').value) || 0;
+      const annualRate = parseFloat(document.getElementById('interestRate').value) || 0;
+
+      const resultBox = document.getElementById('result');
+
+      if (months <= 0) {
+        resultBox.innerHTML = '<h3 class="h5 text-danger">Error</h3><p class="mb-0">Timeframe must be greater than 0 months.</p>';
+        return;
+      }
+
+      if (target <= current) {
+        resultBox.innerHTML = '<h3 class="h5 text-success">Goal Met!</h3><p class="mb-0">Your current savings already meet or exceed your target amount.</p>';
+        return;
+      }
+
+      const amountNeeded = target - current;
+      let monthlySavings = 0;
+
+      if (annualRate === 0) {
+        monthlySavings = amountNeeded / months;
+      } else {
+        const r = (annualRate / 100) / 12;
+        // Formula for regular annuity deposits to reach a future value with compound interest:
+        // FV = P * (((1 + r)^n - 1) / r)
+        // Where FV is target minus future value of current savings
+        const futureValueOfCurrent = current * Math.pow(1 + r, months);
+        const remainingTarget = target - futureValueOfCurrent;
+        
+        if (remainingTarget <= 0) {
+          resultBox.innerHTML = '<h3 class="h5 text-success">Goal Met!</h3><p class="mb-0">With interest, your current savings will grow to reach your target without additional deposits.</p>';
+          return;
+        }
+
+        monthlySavings = remainingTarget * r / (Math.pow(1 + r, months) - 1);
+      }
+
+      resultBox.innerHTML = `
+        <h3 class="h5">Your Results</h3>
+        <p class="mb-1"><strong>Amount Needed:</strong> $${amountNeeded.toFixed(2)}</p>
+        <p class="mb-0"><strong>Required Monthly Savings:</strong> <span class="text-success fs-4">$${monthlySavings.toFixed(2)}</span></p>
+      `;
+    });
+  </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering Your Financial Future with a Savings Goal Calculator</h2><p>Building a robust financial safety net or saving up for a major life purchase requires consistency and precise planning. Whether you are aiming for a down payment on a home, funding an exotic vacation, or establishing an emergency fund, breaking down a massive financial target into manageable monthly contributions is the most reliable path to success. Our Savings Goal Calculator takes the guesswork out of the equation by instantly computing exactly how much money you need to put aside each month.</p><h3>How to Use the Savings Goal Calculator</h3><ul><li><strong>Target Amount:</strong> Enter the total sum of money you wish to accumulate.</li><li><strong>Current Savings:</strong> Input any existing funds you have already set aside for this specific goal.</li><li><strong>Timeframe (Months):</strong> Define how many months you have to reach your target.</li><li><strong>Annual Interest Rate:</strong> (Optional) Factor in potential yields if your savings are kept in a high-yield savings account or investment vehicle.</li></ul><h3>Frequently Asked Questions</h3><ul><li><strong>Should I include an interest rate if my money is in a standard savings account?</strong> Traditional savings accounts offer negligible interest, so you can often leave this at zero. However, for long-term goals using high-yield savings accounts or CDs, adding an estimated annual percentage yield (APY) will lower your required monthly savings.</li><li><strong>What happens if my current savings exceed my target?</strong> The calculator will automatically notify you that your goal has already been achieved, saving you from unnecessary stress.</li><li><strong>How can I stick to my monthly savings goal?</strong> Automation is key. Set up an automatic transfer from your checking account to your designated savings account on every payday to ensure you pay yourself first.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

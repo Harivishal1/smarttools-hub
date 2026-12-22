@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debt Avalanche Calculator | CalcBox</title>
+  <meta name="description" content="Plan debt payoff by highest interest rate first" />
+  <link rel="canonical" href="https://vercel.appdebt-avalanche-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Debt Avalanche Calculator | CalcBox" />
+  <meta property="og:description" content="Plan debt payoff by highest interest rate first" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Debt Avalanche Calculator</h1>
+    <p style="color: var(--muted);">Plan debt payoff by highest interest rate first</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Avalanche Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #222222;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #1a365d;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333333;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .secondary-btn {
+            background-color: #475569;
+            margin-top: 5px;
+        }
+        .secondary-btn:hover {
+            background-color: #334155;
+        }
+        .debt-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .debt-row input {
+            flex: 1;
+        }
+        .remove-btn {
+            background-color: #dc2626;
+            width: auto;
+            padding: 10px 15px;
+            margin-top: 0;
+        }
+        .remove-btn:hover {
+            background-color: #b91c1c;
+        }
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .summary-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .stat-card {
+            background: #ffffff;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            flex: 1;
+            margin: 0 5px;
+        }
+        .stat-card h3 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #64748b;
+        }
+        .stat-card p {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #ffffff;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Debt Avalanche Calculator</h1>
+        
+        <div class="form-group">
+            <label for="monthly-budget">Total Monthly Debt Payment Budget ($)</label>
+            <input type="number" id="monthly-budget" value="1000" min="1">
+        </div>
+
+        <div class="form-group">
+            <label>Your Debts</label>
+            <div id="debts-container">
+                <div class="debt-row">
+                    <input type="text" placeholder="Debt Name" value="Credit Card 1" class="debt-name">
+                    <input type="number" placeholder="Balance ($)" value="5000" class="debt-balance" min="0">
+                    <input type="number" placeholder="Interest Rate (%)" value="22.5" class="debt-rate" step="0.1" min="0">
+                    <input type="number" placeholder="Min Payment ($)" value="150" class="debt-min" min="0">
+                    <button type="button" class="remove-btn" onclick="removeDebt(this)">X</button>
+                </div>
+                <div class="debt-row">
+                    <input type="text" placeholder="Debt Name" value="Personal Loan" class="debt-name">
+                    <input type="number" placeholder="Balance ($)" value="8000" class="debt-balance" min="0">
+                    <input type="number" placeholder="Interest Rate (%)" value="11.0" class="debt-rate" step="0.1" min="0">
+                    <input type="number" placeholder="Min Payment ($)" value="200" class="debt-min" min="0">
+                    <button type="button" class="remove-btn" onclick="removeDebt(this)">X</button>
+                </div>
+            </div>
+            <button type="button" class="secondary-btn" onclick="addDebtRow()">Add Another Debt</button>
+        </div>
+
+        <button type="button" onclick="calculateAvalanche()">Calculate Payoff Plan</button>
+
+        <div class="result-box" id="result">
+            <p style="text-align: center; color: #64748b;">Enter your debts and monthly budget above, then click Calculate.</p>
+        </div>
+    </div>
+
+    <script>
+        let payoffChart = null;
+
+        function addDebtRow() {
+            const container = document.getElementById('debts-container');
+            const row = document.createElement('div');
+            row.className = 'debt-row';
+            row.innerHTML = `
+                <input type="text" placeholder="Debt Name" value="New Debt" class="debt-name">
+                <input type="number" placeholder="Balance ($)" value="1000" class="debt-balance" min="0">
+                <input type="number" placeholder="Interest Rate (%)" value="15.0" class="debt-rate" step="0.1" min="0">
+                <input type="number" placeholder="Min Payment ($)" value="50" class="debt-min" min="0">
+                <button type="button" class="remove-btn" onclick="removeDebt(this)">X</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeDebt(button) {
+            const container = document.getElementById('debts-container');
+            if (container.children.length > 1) {
+                button.parentElement.remove();
+            } else {
+                alert('You must keep at least one debt.');
+            }
+        }
+
+        function calculateAvalanche() {
+            const budgetInput = parseFloat(document.getElementById('monthly-budget').value);
+            const debtRows = document.querySelectorAll('.debt-row');
+            
+            let debts = [];
+            let totalMinPayments = 0;
+
+            debtRows.forEach(row => {
+                const name = row.querySelector('.debt-name').value || 'Unnamed Debt';
+                const balance = parseFloat(row.querySelector('.debt-balance').value) || 0;
+                const rate = parseFloat(row.querySelector('.debt-rate').value) || 0;
+                const minPayment = parseFloat(row.querySelector('.debt-min').value) || 0;
+
+                if (balance > 0) {
+                    debts.push({
+                        name,
+                        balance,
+                        rate,
+                        minPayment
+                    });
+                    totalMinPayments += minPayment;
+                } 
+            });
+
+            const resultDiv = document.getElementById('result');
+
+            if (debts.length === 0) {
+                resultDiv.innerHTML = '<p style="color: #dc2626;">Please enter at least one valid debt with a balance greater than 0.</p>';
+                return;
+            }
+
+            if (budgetInput < totalMinPayments) {
+                resultDiv.innerHTML = `<p style="color: #dc2626;">Error: Your monthly budget ($${budgetInput}) is less than the sum of minimum payments ($${totalMinPayments.toFixed(2)}).</p>`;
+                return;
+            }
+
+            // Sort debts by interest rate descending (Highest first - Avalanche method)
+            debts.sort((a, b) => b.rate - a.rate);
+
+            let currentDebts = debts.map(d => ({ ...d }));
+            let month = 0;
+            let totalInterestPaid = 0;
+            let payoffSchedule = [];
+            let monthlyBalancesLog = [];
+
+            // Track months until all paid off (max limit 600 months / 50 years)
+            while (currentDebts.some(d => d.balance > 0) && month < 600) {
+                month++;
+                let availableExtra = budgetInput;
+                let currentMonthBalances = {};
+
+                // First pass: pay minimums
+                currentDebts.forEach(d => {
+                    if (d.balance > 0) {
+                        let interest = (d.balance * (d.rate / 100)) / 12;
+                        totalInterestPaid += interest;
+                        d.balance += interest;
+
+                        let payment = Math.min(d.minPayment, d.balance);
+                        d.balance -= payment;
+                        availableExtra -= payment;
+                        
+                        if (d.balance < 0.01) d.balance = 0;
+                    }
+                });
+
+                // Second pass: apply avalanche extra to highest rate with balance
+                for (let i = 0; i < currentDebts.length; i++) {
+                    if (availableExtra <= 0) break;
+                    if (currentDebts[i].balance > 0) {
+                        let extraPayment = Math.min(availableExtra, currentDebts[i].balance);
+                        currentDebts[i].balance -= extraPayment;
+                        availableExtra -= extraPayment;
+                        if (currentDebts[i].balance < 0.01) currentDebts[i].balance = 0;
+                    }
+                }
+
+                currentDebts.forEach(d => {
+                    currentMonthBalances[d.name] = d.balance;
+                });
+                monthlyBalancesLog.push({ month, balances: currentMonthBalances });
+
+                // Check newly paid off debts this month
+                currentDebts.forEach(d => {
+                    if (d.balance === 0 && !payoffSchedule.some(p => p.name === d.name && p.month <= month)) {
+                        // Check if already logged
+                        if (!payoffSchedule.find(p => p.name === d.name)) {
+                            payoffSchedule.push({ name: d.name, month: month });
+                        }
+                    }
+                });
+            }
+
+            let initialTotalBalance = debts.reduce((sum, d) => sum + d.balance, 0);
+
+            // Render results
+            let html = `
+                <div class="summary-stats">
+                    <div class="stat-card">
+                        <h3>Time to Debt Free</h3>
+                        <p>${month} Months (${(month / 12).toFixed(1)} Years)</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Interest Paid</h3>
+                        <p>$${totalInterestPaid.toFixed(2)}</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Paid</h3>
+                        <p>$${(initialTotalBalance + totalInterestPaid).toFixed(2)}</p>
+                    </div>
+                </div>
+
+                <h3>Payoff Order & Timeline</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Debt Name</th>
+                            <th>Initial Balance</th>
+                            <th>Interest Rate</th>
+                            <th>Months to Payoff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            debts.forEach(d => {
+                let scheduleItem = payoffSchedule.find(p => p.name === d.name);
+                let payoffMonth = scheduleItem ? scheduleItem.month : 'N/A';
+                html += `
+                    <tr>
+                        <td>${d.name}</td>
+                        <td>$${d.balance.toFixed(2)}</td>
+                        <td>${d.rate}%</td>
+                        <td>${payoffMonth}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+                <div class="chart-container">
+                    <canvas id="avalancheChart"></canvas>
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+
+            // Draw chart
+            renderChart(monthlyBalancesLog, debts);
+        }
+
+        function renderChart(log, debts) {
+            const ctx = document.getElementById('avalancheChart').getContext('2d');
+            
+            // Sample data points if too many months to keep chart responsive
+            let step = Math.ceil(log.length / 30);
+            let sampledLog = log.filter((item, index) => index % step === 0 || index === log.length - 1);
+
+            let labels = sampledLog.map(item => `Mo ${item.month}`);
+            
+            let datasets = debts.map((d, index) => {
+                // Assign distinct colors safely using HSL
+                let hue = (index * 137) % 360;
+                return {
+                    label: d.name,
+                    data: sampledLog.map(item => item.balances[d.name] || 0),
+                    borderColor: `hsl(${hue}, 70%, 45%)`,
+                    backgroundColor: `hsl(${hue}, 70%, 45%)`,
+                    borderWidth: 2,
+                    fill: false
+                };
+            });
+
+            if (payoffChart) {
+                payoffChart.destroy();
+            }
+
+            payoffChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Remaining Balance ($)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Timeline'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Master Your Finances with the Debt Avalanche Method</h2>
+<p>Eliminating debt can feel overwhelming, but utilizing a strategic approach dramatically accelerates your journey to financial freedom. The Debt Avalanche method is mathematically proven to save you the most money possible by prioritizing accounts with the highest interest rates first.</p>
+
+<h3>How the Debt Avalanche Calculator Works</h3>
+<p>Our calculator builds a custom payoff schedule tailored to your financial situation:</p>
+<ul>
+    <li><strong>Input Your Debts:</strong> Enter each loan or credit card along with its current balance, APR (interest rate), and minimum monthly payment.</li>
+    <li><strong>Set Your Budget:</strong> Determine the total amount you can comfortably allocate toward all your debts combined every single month.</li>
+    <li><strong>Target High Interest First:</strong> While making minimum payments on all accounts, every extra dollar is dynamically funneled into the debt carrying the highest interest rate. Once that account hits zero, its funds cascade into the next highest rate.</li>
+</ul>
+
+<h3>Why Choose Avalanche Over Other Payoff Strategies?</h3>
+<p>While the Debt Snowball method focuses on the smallest balances for psychological wins, the Avalanche method is pure math. By aggressively attacking high-interest credit cards and personal loans, you drastically minimize total interest charges over time, allowing you to get out of debt faster and keep more of your hard-earned cash.</p>
+
+<h3>Frequently Asked Questions</h3>
+<ul>
+    <li><strong>What if my monthly budget is equal to my minimum payments?</strong><br>If your budget only covers minimums, you will not have extra funds to accelerate your payoff. We recommend slightly increasing your monthly allocation to see the powerful impact of compounding savings.</li>
+    <li><strong>Should I include mortgages or student loans?</strong><br>You can include any debt, but low-interest fixed debt (like mortgages or federal student loans under 4%) are often kept while investing elsewhere. High-interest unsecured debt (above 7-8%) is prime for the avalanche strategy.</li>
+    <li><strong>How often should I recalculate my payoff plan?</strong><br>It is best to run this calculator whenever your income changes, when you pay off a debt completely, or if interest rates fluctuate on variable-rate accounts.</li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

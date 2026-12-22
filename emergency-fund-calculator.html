@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Fund Calculator | CalcBox</title>
+  <meta name="description" content="Calculate how much emergency fund you should maintain" />
+  <link rel="canonical" href="https://vercel.appemergency-fund-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Emergency Fund Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate how much emergency fund you should maintain" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Emergency Fund Calculator</h1>
+    <p style="color: var(--muted);">Calculate how much emergency fund you should maintain</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Fund Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="bg-white shadow-xl rounded-2xl p-6 sm:p-8 w-full max-w-lg border border-slate-100">
+        <h1 class="text-2xl font-bold text-slate-900 mb-2 text-center">Emergency Fund Calculator</h1>
+        <p class="text-sm text-slate-600 mb-6 text-center">Determine the ideal financial safety net based on your monthly expenses and lifestyle stability.</p>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="monthlyExpenses" class="block text-sm font-medium text-slate-700 mb-1">Essential Monthly Expenses ($)</label>
+                <input type="number" id="monthlyExpenses" value="4000" min="0" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <p class="text-xs text-slate-500 mt-1">Include housing, utilities, food, debt minimums, and insurance.</p>
+            </div>
+
+            <div>
+                <label for="months" class="block text-sm font-medium text-slate-700 mb-1">Target Coverage Duration</label>
+                <select id="months" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="3">3 Months (Minimum safety)</option>
+                    <option value="6" selected>6 Months (Recommended standard)</option>
+                    <option value="9">9 Months (Conservative)</option>
+                    <option value="12">12 Months (High risk / Freelancer)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="currentSavings" class="block text-sm font-medium text-slate-700 mb-1">Current Emergency Savings ($)</label>
+                <input type="number" id="currentSavings" value="5000" min="0" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <button onclick="calculateEmergencyFund()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition-colors shadow-md">
+                Calculate Fund Goal
+            </button>
+        </div>
+
+        <div class="result-box mt-6" id="result">
+            <!-- Dynamic Results will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        function calculateEmergencyFund() {
+            const expenses = parseFloat(document.getElementById('monthlyExpenses').value) || 0;
+            const months = parseInt(document.getElementById('months').value) || 6;
+            const current = parseFloat(document.getElementById('currentSavings').value) || 0;
+
+            const targetFund = expenses * months;
+            const remaining = targetFund - current;
+            const percentage = targetFund > 0 ? Math.min(Math.max((current / targetFund) * 100, 0), 100) : 0;
+
+            const resultDiv = document.getElementById('result');
+            
+            let statusMessage = '';
+            if (remaining <= 0) {
+                statusMessage = '<p class="text-green-700 font-medium mt-2">Congratulations! You have fully funded your emergency reserve.</p>';
+            } else {
+                statusMessage = `<p class="text-amber-700 font-medium mt-2">You need <span class="font-bold">$${remaining.toLocaleString()}</span> more to reach your target.</p>`;
+            }
+
+            resultDiv.innerHTML = `
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200">
+                    <h2 class="text-lg font-semibold text-slate-800 mb-2">Results Summary</h2>
+                    <div class="flex justify-between py-1 border-b border-slate-200 text-sm">
+                        <span class="text-slate-600">Recommended Fund:</span>
+                        <span class="font-semibold text-slate-900">$${targetFund.toLocaleString()}</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-200 text-sm">
+                        <span class="text-slate-600">Progress:</span>
+                        <span class="font-semibold text-slate-900">${percentage.toFixed(1)}%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 my-3">
+                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${percentage}%"></div>
+                    </div>
+                    ${statusMessage}
+                </div>
+            `;
+        }
+
+        // Run calculation on load
+        window.onload = calculateEmergencyFund;
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+    <h2>Why You Need an Emergency Fund</h2>
+    <p>An emergency fund is a dedicated financial buffer set aside for unexpected life events, such as medical emergencies, sudden job loss, urgent car repairs, or major home maintenance. Without this safety net, unexpected expenses can force you into high-interest debt or derail your long-term financial goals.</p>
+    
+    <h2>How Much Should You Save?</h2>
+    <p>Financial experts generally recommend saving between 3 to 6 months' worth of essential living expenses. However, the exact amount depends on your personal circumstances:</p>
+    <ul>
+        <li><strong>3 Months:</strong> Suitable for dual-income households with stable employment and low fixed costs.</li>
+        <li><strong>6 Months:</strong> The gold standard for single-income earners or standard corporate employees.</li>
+        <li><strong>9 to 12 Months:</strong> Recommended for freelancers, entrepreneurs, or individuals in volatile industries with fluctuating monthly incomes.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Where should I keep my emergency fund?</h3>
+    <p>Your emergency fund should be kept in a liquid, safe, and easily accessible account, such as a high-yield savings account (HYSA). It should not be invested in stocks or volatile assets, as you need guaranteed access without the risk of market downturn losses.</p>
+    
+    <h3>What counts as an "essential expense"?</h3>
+    <p>Essential expenses are costs you cannot avoid to maintain basic survival and stability. This includes housing (rent/mortgage), utilities, basic groceries, health insurance, minimum debt payments, and transportation necessary for employment.</p>
+    
+    <h3>Should I pay off debt before building an emergency fund?</h3>
+    <p>It is generally recommended to secure a starter emergency fund (e.g., $1,000 or one month of expenses) before tackling high-interest debt aggressively. Once high-interest debt is eliminated, focus on building your full 3-to-6-month reserve.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="senior-citizen-savings-calculator.html">Senior Citizen Savings Scheme Calculator</a>
+<a href="nsc-calculator.html">NSC Calculator</a>
+<a href="kisan-vikas-patra-calculator.html">Kisan Vikas Patra Calculator</a>
+<a href="retirement-calculator.html">Retirement Calculator</a>
+<a href="fire-calculator.html">FIRE Calculator</a>
+<a href="inflation-calculator.html">Inflation Calculator</a>
+<a href="cagr-calculator.html">CAGR Calculator</a>
+<a href="xirr-calculator.html">XIRR Calculator</a>
+<a href="roi-calculator.html">ROI Calculator</a>
+<a href="rule-of-72-calculator.html">Rule of 72 Calculator</a>
+<a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
