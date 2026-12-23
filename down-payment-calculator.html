@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Down Payment Calculator | CalcBox</title>
+  <meta name="description" content="Calculate down payment needed for a home or car" />
+  <link rel="canonical" href="https://vercel.appdown-payment-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Down Payment Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate down payment needed for a home or car" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Down Payment Calculator</h1>
+    <p style="color: var(--muted);">Calculate down payment needed for a home or car</p>
+
+    <div class="tool-box">
+      <div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif; background-color: #ffffff; color: #333333; padding: 20px; border: 1px solid #cccccc; border-radius: 8px;">
+    <h2 style="color: #0056b3; text-align: center;">Down Payment Calculator</h2>
+    <p style="text-align: center; color: #666666;">Determine how much you need to save for your home or car purchase.</p>
+    
+    <div style="margin-bottom: 15px;">
+        <label for="purchaseType" style="display: block; font-weight: bold; margin-bottom: 5px;">Purchase Type:</label>
+        <select id="purchaseType" style="width: 100%; padding: 8px; border: 1px solid #cccccc; border-radius: 4px;" onchange="updateDefaults()">
+            <option value="home">Home Purchase</option>
+            <option value="car">Car Purchase</option>
+        </select>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="totalPrice" style="display: block; font-weight: bold; margin-bottom: 5px;">Total Purchase Price ($):</label>
+        <input type="number" id="totalPrice" value="300000" min="0" style="width: 100%; padding: 8px; border: 1px solid #cccccc; border-radius: 4px; box-sizing: border-box;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="downPaymentPercent" style="display: block; font-weight: bold; margin-bottom: 5px;">Down Payment Percentage (%):</label>
+        <input type="number" id="downPaymentPercent" value="20" min="0" max="100" step="0.1" style="width: 100%; padding: 8px; border: 1px solid #cccccc; border-radius: 4px; box-sizing: border-box;">
+    </div>
+
+    <button onclick="calculateDownPayment()" style="width: 100%; background-color: #0056b3; color: white; border: none; padding: 10px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer;">Calculate Down Payment</button>
+
+    <div class="result-box" id="result" style="margin-top: 20px; padding: 15px; background-color: #eef2f7; border: 1px solid #cbd5e1; border-radius: 4px; display: none;">
+        <h3 style="margin-top: 0; color: #0056b3;">Calculation Results</h3>
+        <p id="resDownPayment" style="margin: 5px 0;"></p>
+        <p id="resLoanAmount" style="margin: 5px 0;"></p>
+    </div>
+</div>
+
+<script>
+function updateDefaults() {
+    const type = document.getElementById('purchaseType').value;
+    const priceInput = document.getElementById('totalPrice');
+    const percentInput = document.getElementById('downPaymentPercent');
+    
+    if (type === 'home') {
+        priceInput.value = 300000;
+        percentInput.value = 20;
+    } else {
+        priceInput.value = 30000;
+        percentInput.value = 10;
+    }
+}
+
+function calculateDownPayment() {
+    const price = parseFloat(document.getElementById('totalPrice').value);
+    const percent = parseFloat(document.getElementById('downPaymentPercent').value);
+    const resultBox = document.getElementById('result');
+    
+    if (isNaN(price) || isNaN(percent) || price < 0 || percent < 0 || percent > 100) {
+        alert('Please enter valid positive numbers. Percentage must be between 0 and 100.');
+        return;
+    }
+    
+    const downPayment = (price * percent) / 100;
+    const loanAmount = price - downPayment;
+    
+    document.getElementById('resDownPayment').innerHTML = '<strong>Down Payment Amount:</strong> $' + downPayment.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    document.getElementById('resLoanAmount').innerHTML = '<strong>Remaining Loan Amount:</strong> $' + loanAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    
+    resultBox.style.display = 'block';
+}
+
+window.onload = function() {
+    calculateDownPayment();
+};
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering Your Down Payment: A Comprehensive Guide</h2><p>Planning for a major purchase like a home or a vehicle is an exciting milestone, and understanding your financial commitment starts with calculating the right down payment. A down payment is the initial upfront portion of the total cost that you pay out of pocket, while the remaining balance is typically financed through a loan.</p><h3>Why the Down Payment Matters</h3><ul><li><strong>Reduces Loan Amount:</strong> A larger upfront payment lowers the total principal you need to borrow, directly reducing your monthly loan installments.</li><li><strong>Improves Approval Odds:</strong> Lenders view higher down payments as lower risk, which can help you qualify for better interest rates and terms.</li><li><strong>Avoids Extra Fees:</strong> For home buyers, putting down less than 20% often requires purchasing Private Mortgage Insurance (PMI), adding to your monthly expenses.</li></ul><h3>Frequently Asked Questions</h3><ul><li><strong>What is the standard down payment for a house?</strong> While 20% is traditionally recommended to avoid PMI, many conventional and government-backed loans allow down payments as low as 3% to 3.5%.</li><li><strong>Is a higher down payment always better?</strong> Usually yes, because it lowers monthly payments and total interest paid over time. However, ensure you still retain an emergency fund after making the purchase.</li><li><strong>Can my down payment be a gift?</strong> Yes, many mortgage lenders and auto financing institutions accept financial gifts from family members, provided you supply a formal gift letter.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+<a href="credit-card-interest-calculator.html">Credit Card Interest Calculator</a>
+<a href="debt-snowball-calculator.html">Debt Snowball Calculator</a>
+<a href="debt-avalanche-calculator.html">Debt Avalanche Calculator</a>
+<a href="savings-goal-calculator.html">Savings Goal Calculator</a>
+<a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+<a href="net-worth-calculator.html">Net Worth Calculator</a>
+<a href="budget-planner-calculator.html">Monthly Budget Planner</a>
+<a href="rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+<a href="mortgage-calculator.html">Mortgage Calculator</a>
+<a href="mortgage-affordability-calculator.html">Mortgage Affordability Calculator</a>
+<a href="refinance-calculator.html">Refinance Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

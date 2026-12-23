@@ -44,11 +44,11 @@ rent-vs-buy-calculator,Rent vs Buy Calculator,Finance & Loans,Compare the long-t
 mortgage-calculator,Mortgage Calculator,Finance & Loans,Calculate monthly mortgage payment with taxes and insurance,done
 mortgage-affordability-calculator,Mortgage Affordability Calculator,Finance & Loans,Find how much house you can afford based on income and debts,done
 refinance-calculator,Refinance Calculator,Finance & Loans,Check if refinancing your loan saves money,done
-down-payment-calculator,Down Payment Calculator,Finance & Loans,Calculate down payment needed for a home or car,pending
-property-tax-calculator,Property Tax Calculator,Finance & Loans,Estimate annual property tax from assessed value and rate,pending
-stamp-duty-calculator,Stamp Duty Calculator,Finance & Loans,Estimate stamp duty and registration charges on property purchase,pending
-rental-yield-calculator,Rental Yield Calculator,Finance & Loans,Calculate gross and net rental yield of an investment property,pending
-break-even-calculator,Break-Even Calculator,Finance & Loans,Find the sales volume needed to cover all costs,pending
+down-payment-calculator,Down Payment Calculator,Finance & Loans,Calculate down payment needed for a home or car,done
+property-tax-calculator,Property Tax Calculator,Finance & Loans,Estimate annual property tax from assessed value and rate,done
+stamp-duty-calculator,Stamp Duty Calculator,Finance & Loans,Estimate stamp duty and registration charges on property purchase,done
+rental-yield-calculator,Rental Yield Calculator,Finance & Loans,Calculate gross and net rental yield of an investment property,done
+break-even-calculator,Break-Even Calculator,Finance & Loans,Find the sales volume needed to cover all costs,done
 profit-margin-calculator,Profit Margin Calculator,Finance & Loans,Calculate gross / operating and net profit margins,pending
 markup-calculator,Markup Calculator,Finance & Loans,Calculate selling price from cost and markup percentage,pending
 discount-calculator,Discount Calculator,Finance & Loans,Calculate sale price and savings after percentage discount,pending
