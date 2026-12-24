@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Old vs New Tax Regime Calculator | CalcBox</title>
+  <meta name="description" content="Compare tax liability under both Indian tax regimes" />
+  <link rel="canonical" href="https://vercel.appold-vs-new-tax-regime-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Old vs New Tax Regime Calculator | CalcBox" />
+  <meta property="og:description" content="Compare tax liability under both Indian tax regimes" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Old vs New Tax Regime Calculator</h1>
+    <p style="color: var(--muted);">Compare tax liability under both Indian tax regimes</p>
+
+    <div class="tool-box">
+      <div style="max-width: 900px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #334155; line-height: 1.5;">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <div style="text-align: center; margin-bottom: 24px;">
+    <h2 style="font-size: 26px; font-weight: 700; color: #1e293b; margin-bottom: 8px;">Old vs New Tax Regime Calculator</h2>
+    <p style="font-size: 14px; color: #64748b; margin: 0;">Accurately compare tax liability for FY 2024-25 (AY 2025-26) under both Indian tax regimes</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 24px;">
+    <!-- Income & Profile Details -->
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+      <h3 style="font-size: 16px; font-weight: 600; color: #0f172a; margin-top: 0; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px;">1. Income & Profile</h3>
+      
+      <div style="margin-bottom: 14px;">
+        <label for="grossIncome" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">Annual Gross Salary / Total Income (₹):</label>
+        <input type="number" id="grossIncome" value="1200000" min="0" step="10000" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label for="employmentType" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">Employment Category:</label>
+        <select id="employmentType" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; background: #ffffff;">
+          <option value="salaried" selected>Salaried Employee / Pensioner</option>
+          <option value="other">Business / Freelancer / Non-Salaried</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label for="ageCategory" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">Age Bracket (Old Regime Slabs):</label>
+        <select id="ageCategory" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; background: #ffffff;">
+          <option value="below60" selected>Below 60 Years</option>
+          <option value="senior">60 to 79 Years (Senior Citizen)</option>
+          <option value="superSenior">80 Years and Above (Super Senior)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Deductions & Exemptions (Old Regime) -->
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+      <h3 style="font-size: 16px; font-weight: 600; color: #0f172a; margin-top: 0; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px;">2. Deductions (Eligible under Old Regime)</h3>
+      
+      <div style="margin-bottom: 12px;">
+        <label for="sec80C" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">Sec 80C (EPF, PPF, ELSS, LIC, etc. - Max ₹1.5L):</label>
+        <input type="number" id="sec80C" value="150000" min="0" max="150000" step="5000" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label for="sec80D" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">Sec 80D (Health Insurance Premium):</label>
+        <input type="number" id="sec80D" value="25000" min="0" step="2500" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label for="hraLta" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">HRA Exemption / Home Loan Interest (Sec 24b):</label>
+        <input type="number" id="hraLta" value="50000" min="0" step="5000" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label for="sec80CCD" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">NPS Self Contribution (Sec 80CCD 1B - Max ₹50k):</label>
+        <input type="number" id="sec80CCD" value="50000" min="0" max="50000" step="5000" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+      </div>
+
+      <div style="margin-bottom: 0;">
+        <label for="otherExemptions" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #475569;">Other Exemptions (Sec 80G, LTA, etc.):</label>
+        <input type="number" id="otherExemptions" value="0" min="0" step="5000" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-bottom: 24px;">
+    <button type="button" id="calcBtn" style="background-color: #2563eb; color: #ffffff; border: none; border-radius: 6px; padding: 12px 32px; font-size: 15px; font-weight: 600; cursor: pointer;">Calculate Tax Comparison</button>
+  </div>
+
+  <div class="result-box" id="result" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; background-color: #ffffff;"></div>
+
+  <div style="margin-top: 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+    <h3 style="font-size: 16px; font-weight: 600; color: #1e293b; margin-top: 0; margin-bottom: 16px; text-align: center;">Tax Liability Breakdown Comparison</h3>
+    <div style="position: relative; height: 320px; width: 100%;">
+      <canvas id="taxChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    let taxChartInstance = null;
+
+    function formatINR(number) {
+      return '₹' + Math.round(number).toLocaleString('en-IN');
+    }
+
+    function computeOldTax(gross, isSalaried, ageGroup, deductions) {
+      const stdDed = isSalaried ? 50000 : 0;
+      const totalDeductions = stdDed + deductions.c80 + deductions.d80 + deductions.hra + deductions.nps + deductions.other;
+      const taxableIncome = Math.max(0, gross - totalDeductions);
+
+      let slab1 = 250000;
+      if (ageGroup === 'senior') slab1 = 300000;
+      if (ageGroup === 'superSenior') slab1 = 500000;
+
+      let basicTax = 0;
+      let rem = taxableIncome;
+
+      if (rem > slab1) {
+        let s1 = Math.min(rem - slab1, 500000 - slab1);
+        if (slab1 < 500000 && s1 > 0) {
+          basicTax += s1 * 0.05;
+        }
+      }
+      if (rem > 500000) {
+        let s2 = Math.min(rem - 500000, 500000);
+        basicTax += s2 * 0.20;
+      }
+      if (rem > 1000000) {
+        let s3 = rem - 1000000;
+        basicTax += s3 * 0.30;
+      }
+
+      // Rebate u/s 87A for Old Regime: up to 5 Lakh taxable income
+      if (taxableIncome <= 500000) {
+        basicTax = 0;
+      }
+
+      // Surcharge Old Regime
+      let surcharge = 0;
+      if (taxableIncome > 5000000 && taxableIncome <= 10000000) {
+        surcharge = basicTax * 0.10;
+      } else if (taxableIncome > 10000000 && taxableIncome <= 20000000) {
+        surcharge = basicTax * 0.15;
+      } else if (taxableIncome > 20000000 && taxableIncome <= 50000000) {
+        surcharge = basicTax * 0.25;
+      } else if (taxableIncome > 50000000) {
+        surcharge = basicTax * 0.37;
+      }
+
+      const cess = (basicTax + surcharge) * 0.04;
+      const totalTax = basicTax + surcharge + cess;
+
+      return {
+        stdDed,
+        totalDeductions,
+        taxableIncome,
+        basicTax,
+        surcharge,
+        cess,
+        totalTax
+      };
+    }
+
+    function computeNewTax(gross, isSalaried) {
+      // Budget 2024 revised standard deduction is 75,000 for salaried
+      const stdDed = isSalaried ? 75000 : 0;
+      const taxableIncome = Math.max(0, gross - stdDed);
+
+      let basicTax = 0;
+      let rem = taxableIncome;
+
+      // New slabs FY 2024-25
+      // 0 - 3,00,000: Nil
+      // 3,00,001 - 7,00,000: 5%
+      // 7,00,001 - 10,00,000: 10%
+      // 10,00,001 - 12,00,000: 15%
+      // 12,00,001 - 15,00,000: 20%
+      // Above 15,00,000: 30%
+      if (rem > 300000) {
+        basicTax += Math.min(rem - 300000, 400000) * 0.05;
+      }
+      if (rem > 700000) {
+        basicTax += Math.min(rem - 700000, 300000) * 0.10;
+      }
+      if (rem > 1000000) {
+        basicTax += Math.min(rem - 1000000, 200000) * 0.15;
+      }
+      if (rem > 1200000) {
+        basicTax += Math.min(rem - 1200000, 300000) * 0.20;
+      }
+      if (rem > 1500000) {
+        basicTax += (rem - 1500000) * 0.30;
+      }
+
+      // Rebate u/s 87A: Taxable income up to 7 Lakh pays 0 tax
+      if (taxableIncome <= 700000) {
+        basicTax = 0;
+      }
+
+      // Surcharge New Regime (Capped at 25%)
+      let surcharge = 0;
+      if (taxableIncome > 5000000 && taxableIncome <= 10000000) {
+        surcharge = basicTax * 0.10;
+      } else if (taxableIncome > 10000000 && taxableIncome <= 20000000) {
+        surcharge = basicTax * 0.15;
+      } else if (taxableIncome > 20000000) {
+        surcharge = basicTax * 0.25;
+      }
+
+      const cess = (basicTax + surcharge) * 0.04;
+      const totalTax = basicTax + surcharge + cess;
+
+      return {
+        stdDed,
+        totalDeductions: stdDed,
+        taxableIncome,
+        basicTax,
+        surcharge,
+        cess,
+        totalTax
+      };
+    }
+
+    function calculate() {
+      const gross = Math.max(0, parseFloat(document.getElementById('grossIncome').value) || 0);
+      const isSalaried = document.getElementById('employmentType').value === 'salaried';
+      const ageGroup = document.getElementById('ageCategory').value;
+
+      const deductions = {
+        c80: Math.min(150000, Math.max(0, parseFloat(document.getElementById('sec80C').value) || 0)),
+        d80: Math.max(0, parseFloat(document.getElementById('sec80D').value) || 0),
+        hra: Math.max(0, parseFloat(document.getElementById('hraLta').value) || 0),
+        nps: Math.min(50000, Math.max(0, parseFloat(document.getElementById('sec80CCD').value) || 0)),
+        other: Math.max(0, parseFloat(document.getElementById('otherExemptions').value) || 0)
+      };
+
+      const oldCalc = computeOldTax(gross, isSalaried, ageGroup, deductions);
+      const newCalc = computeNewTax(gross, isSalaried);
+
+      const diff = Math.abs(oldCalc.totalTax - newCalc.totalTax);
+      let recommendation = '';
+      let bannerBg = '#f0fdf4';
+      let bannerBorder = '#bbf7d0';
+      let bannerText = '#15803d';
+
+      if (newCalc.totalTax < oldCalc.totalTax) {
+        recommendation = 'New Tax Regime is better for you! You save ' + formatINR(diff) + ' per year.';
+      } else if (oldCalc.totalTax < newCalc.totalTax) {
+        recommendation = 'Old Tax Regime is better for you! You save ' + formatINR(diff) + ' per year.';
+        bannerBg = '#eff6ff';
+        bannerBorder = '#bfdbfe';
+        bannerText = '#1d4ed8';
+      } else {
+        recommendation = 'Both regimes result in the identical tax liability (' + formatINR(newCalc.totalTax) + ').';
+        bannerBg = '#f8fafc';
+        bannerBorder = '#e2e8f0';
+        bannerText = '#475569';
+      }
+
+      const resultHtml = `
+        <div style="background: ${bannerBg}; border: 1px solid ${bannerBorder}; color: ${bannerText}; padding: 14px 18px; border-radius: 6px; font-weight: 600; font-size: 15px; margin-bottom: 20px; text-align: center;">
+          ${recommendation}
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <thead>
+              <tr style="background: #f1f5f9; color: #1e293b; text-align: left;">
+                <th style="padding: 10px 14px; border: 1px solid #e2e8f0;">Particulars</th>
+                <th style="padding: 10px 14px; border: 1px solid #e2e8f0;">Old Regime</th>
+                <th style="padding: 10px 14px; border: 1px solid #e2e8f0;">New Regime (Budget 2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 500;">Gross Total Income</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(gross)}</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(gross)}</td>
+              </tr>
+              <tr style="background: #fafafa;">
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 500;">Standard Deduction</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(oldCalc.stdDed)}</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(newCalc.stdDed)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 500;">Deductions (80C, 80D, HRA, etc.)</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(oldCalc.totalDeductions - oldCalc.stdDed)}</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">₹0</td>
+              </tr>
+              <tr style="background: #fafafa;">
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 600;">Net Taxable Income</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 600;">${formatINR(oldCalc.taxableIncome)}</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 600;">${formatINR(newCalc.taxableIncome)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 500;">Base Income Tax</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(oldCalc.basicTax)}</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(newCalc.basicTax)}</td>
+              </tr>
+              <tr style="background: #fafafa;">
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 500;">Surcharge</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(oldCalc.surcharge)}</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(newCalc.surcharge)}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0; font-weight: 500;">Health & Education Cess (4%)</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(oldCalc.cess)}</td>
+                <td style="padding: 10px 14px; border: 1px solid #e2e8f0;">${formatINR(newCalc.cess)}</td>
+              </tr>
+              <tr style="background: #f8fafc; font-weight: 700; color: #0f172a;">
+                <td style="padding: 12px 14px; border: 1px solid #cbd5e1;">Total Tax Payable</td>
+                <td style="padding: 12px 14px; border: 1px solid #cbd5e1; color: ${oldCalc.totalTax <= newCalc.totalTax ? '#15803d' : '#b91c1c'};
+                    font-size: 16px;">${formatINR(oldCalc.totalTax)}</td>
+                <td style="padding: 12px 14px; border: 1px solid #cbd5e1; color: ${newCalc.totalTax <= oldCalc.totalTax ? '#15803d' : '#b91c1c'};
+                    font-size: 16px;">${formatINR(newCalc.totalTax)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('result').innerHTML = resultHtml;
+      updateChart(oldCalc, newCalc);
+    }
+
+    function updateChart(oldCalc, newCalc) {
+      const ctx = document.getElementById('taxChart').getContext('2d');
+      if (taxChartInstance) {
+        taxChartInstance.destroy();
+      }
+      taxChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Old Regime', 'New Regime'],
+          datasets: [
+            {
+              label: 'Basic Tax (₹)',
+              data: [oldCalc.basicTax, newCalc.basicTax],
+              backgroundColor: '#3b82f6'
+            },
+            {
+              label: 'Surcharge (₹)',
+              data: [oldCalc.surcharge, newCalc.surcharge],
+              backgroundColor: '#f59e0b'
+            },
+            {
+              label: 'Cess (4%) (₹)',
+              data: [oldCalc.cess, newCalc.cess],
+              backgroundColor: '#ef4444'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return '₹' + value.toLocaleString('en-IN');
+                }
+              }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return context.dataset.label + ': ₹' + Math.round(context.raw).toLocaleString('en-IN');
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', calculate);
+    window.addEventListener('DOMContentLoaded', calculate);
+  </script>
+</div>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding the Old vs. New Tax Regime (FY 2024-25 / AY 2025-26)</h2>
+<p>Choosing between India's Old and New Tax Regimes depends heavily on the deductions and tax exemptions you can claim. The Union Budget 2024 revised the New Tax Regime structure, increasing the standard deduction for salaried individuals to ₹75,000 and widening the tax brackets, making the default New Regime significantly more attractive for taxpayers with fewer investments.</p>
+
+<h2>Key Differences Between the Two Regimes</h2>
+<ul>
+  <li><strong>Tax Slabs & Rates:</strong> The New Regime offers lower progressive tax slabs (0% up to ₹3L, 5% up to ₹7L, 10% up to ₹10L, 15% up to ₹12L, 20% up to ₹15L, and 30% above ₹15L), whereas the Old Regime jumps rapidly to 20% beyond ₹5L and 30% beyond ₹10L.</li>
+  <li><strong>Rebate Under Section 87A:</strong> Under the New Regime, zero tax is payable on taxable income up to ₹7,00,000 (effectively up to ₹7.75 Lakh for salaried individuals including standard deduction). In the Old Regime, the rebate is restricted to taxable income up to ₹5,00,000.</li>
+  <li><strong>Deductions & Exemptions:</strong> The Old Regime permits deductions including Section 80C (up to ₹1.5L), Section 80D (health insurance), House Rent Allowance (HRA), and Section 24(b) (home loan interest up to ₹2L). The New Regime disallows most of these deductions in exchange for lower baseline rates.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>1. Can salaried employees switch between regimes every year?</h3>
+<p>Yes. Salaried individuals without business or professional income can switch between the Old and New Tax Regimes every financial year at the time of filing their Income Tax Return (ITR).</p>
+
+<h3>2. At what deduction level does the Old Regime become more beneficial?</h3>
+<p>For most taxpayers earning between ₹10 Lakh and ₹15 Lakh, the Old Regime usually becomes beneficial only if your total eligible deductions (80C, 80D, HRA, Home Loan Interest) exceed ₹3.75 Lakh to ₹4 Lakh per year.</p>
+
+<h3>3. Is the New Tax Regime mandatory?</h3>
+<p>No. While the New Tax Regime is now the default tax regime under Indian income tax law, taxpayers can formally opt out and select the Old Tax Regime when filing their return.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="mortgage-affordability-calculator.html">Mortgage Affordability Calculator</a>
+<a href="refinance-calculator.html">Refinance Calculator</a>
+<a href="down-payment-calculator.html">Down Payment Calculator</a>
+<a href="property-tax-calculator.html">Property Tax Calculator</a>
+<a href="stamp-duty-calculator.html">Stamp Duty Calculator</a>
+<a href="rental-yield-calculator.html">Rental Yield Calculator</a>
+<a href="break-even-calculator.html">Break-Even Calculator</a>
+<a href="profit-margin-calculator.html">Profit Margin Calculator</a>
+<a href="markup-calculator.html">Markup Calculator</a>
+<a href="discount-calculator.html">Discount Calculator</a>
+<a href="gst-calculator.html">GST Calculator</a>
+<a href="reverse-gst-calculator.html">Reverse GST Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Tax Calculator | CalcBox</title>
+  <meta name="description" content="Calculate US sales tax and total price by state rate" />
+  <link rel="canonical" href="https://vercel.appsales-tax-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Sales Tax Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate US sales tax and total price by state rate" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Sales Tax Calculator</h1>
+    <p style="color: var(--muted);">Calculate US sales tax and total price by state rate</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Tax Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+    <div class="max-w-2xl mx-auto p-6 bg-white shadow-lg rounded-xl mt-10 border border-gray-200">
+        <h1 class="text-2xl font-bold text-gray-900 mb-6 text-center">US Sales Tax Calculator</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="amount" class="block text-sm font-semibold text-gray-700 mb-1">Item Price ($)</label>
+                <input type="number" id="amount" step="0.01" placeholder="e.g. 99.99" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <div>
+                <label for="state" class="block text-sm font-semibold text-gray-700 mb-1">Select State</label>
+                <select id="state" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="0.00">Select State / No Tax</option>
+                    <option value="0.04">Alabama (4.0%)</option>
+                    <option value="0.00">Alaska (0.0%)</option>
+                    <option value="0.056">Arizona (5.6%)</option>
+                    <option value="0.065">Arkansas (6.5%)</option>
+                    <option value="0.0725">California (7.25%)</option>
+                    <option value="0.029">Colorado (2.9%)</option>
+                    <option value="0.0635">Connecticut (6.35%)</option>
+                    <option value="0.00">Delaware (0.0%)</option>
+                    <option value="0.06">Florida (6.0%)</option>
+                    <option value="0.04">Georgia (4.0%)</option>
+                    <option value="0.04">Hawaii (4.0%)</option>
+                    <option value="0.06">Idaho (6.0%)</option>
+                    <option value="0.0625">Illinois (6.25%)</option>
+                    <option value="0.07">Indiana (7.0%)</option>
+                    <option value="0.06">Iowa (6.0%)</option>
+                    <option value="0.065">Kansas (6.5%)</option>
+                    <option value="0.06">Kentucky (6.0%)</option>
+                    <option value="0.0445">Louisiana (4.45%)</option>
+                    <option value="0.055">Maine (5.5%)</option>
+                    <option value="0.06">Maryland (6.0%)</option>
+                    <option value="0.0625">Massachusetts (6.25%)</option>
+                    <option value="0.06">Michigan (6.0%)</option>
+                    <option value="0.06875">Minnesota (6.875%)</option>
+                    <option value="0.07">Mississippi (7.0%)</option>
+                    <option value="0.04225">Missouri (4.225%)</option>
+                    <option value="0.00">Montana (0.0%)</option>
+                    <option value="0.055">Nebraska (5.5%)</option>
+                    <option value="0.0685">Nevada (6.85%)</option>
+                    <option value="0.00">New Hampshire (0.0%)</option>
+                    <option value="0.06625">New Jersey (6.625%)</option>
+                    <option value="0.05125">New Mexico (5.125%)</option>
+                    <option value="0.04">New York (4.0%)</option>
+                    <option value="0.0475">North Carolina (4.75%)</option>
+                    <option value="0.05">North Dakota (5.0%)</option>
+                    <option value="0.0575">Ohio (5.75%)</option>
+                    <option value="0.045">Oklahoma (4.5%)</option>
+                    <option value="0.00">Oregon (0.0%)</option>
+                    <option value="0.06">Pennsylvania (6.0%)</option>
+                    <option value="0.07">Rhode Island (7.0%)</option>
+                    <option value="0.06">South Carolina (6.0%)</option>
+                    <option value="0.045">South Dakota (4.5%)</option>
+                    <option value="0.07">Tennessee (7.0%)</option>
+                    <option value="0.0625">Texas (6.25%)</option>
+                    <option value="0.0485">Utah (4.85%)</option>
+                    <option value="0.06">Vermont (6.0%)</option>
+                    <option value="0.053">Virginia (5.3%)</option>
+                    <option value="0.065">Washington (6.5%)</option>
+                    <option value="0.06">West Virginia (6.0%)</option>
+                    <option value="0.05">Wisconsin (5.0%)</option>
+                    <option value="0.04">Wyoming (4.0%)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="customRate" class="block text-sm font-semibold text-gray-700 mb-1">Or Enter Custom Tax Rate (%)</label>
+                <input type="number" id="customRate" step="0.01" placeholder="e.g. 8.25" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <button onclick="calculateTax()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold p-3 rounded-lg transition duration-200">Calculate Total</button>
+
+            <div class="result-box mt-6" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function calculateTax() {
+            const amountInput = document.getElementById('amount').value;
+            const stateSelect = document.getElementById('state').value;
+            const customRateInput = document.getElementById('customRate').value;
+            const resultDiv = document.getElementById('result');
+
+            const price = parseFloat(amountInput);
+
+            if (isNaN(price) || price < 0) {
+                resultDiv.innerHTML = '<div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">Please enter a valid item price.</div>';
+                return;
+            }
+
+            let taxRate = 0;
+            if (customRateInput !== '') {
+                taxRate = parseFloat(customRateInput) / 100;
+            } else {
+                taxRate = parseFloat(stateSelect);
+            }
+
+            if (isNaN(taxRate) || taxRate < 0) {
+                resultDiv.innerHTML = '<div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">Please enter a valid tax rate.</div>';
+                return;
+            }
+
+            const salesTax = price * taxRate;
+            const totalPrice = price + salesTax;
+
+            resultDiv.innerHTML = `
+                <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg space-y-2">
+                    <div class="flex justify-between text-gray-700">
+                        <span>Base Price:</span>
+                        <span class="font-semibold">$${price.toFixed(2)}</span>
+                    </div>
+                    <div class="flex justify-between text-gray-700">
+                        <span>Sales Tax (${(taxRate * 100).toFixed(2)}%):</span>
+                        <span class="font-semibold">$${salesTax.toFixed(2)}</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-bold text-gray-900 border-t border-gray-200 pt-2">
+                        <span>Total Price:</span>
+                        <span>$${totalPrice.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding US Sales Tax</h2><p>Navigating sales tax across different United States jurisdictions can be challenging because rates vary significantly by state, county, and municipality. Unlike VAT in many global regions, US sales tax is levied at the point of purchase by the retailer and is not included in the displayed shelf price. Our Sales Tax Calculator helps consumers and businesses quickly determine the exact tax amount and total out-of-pocket cost based on state-level base rates or custom municipal percentages.</p><h2>How to Use the Sales Tax Calculator</h2><ul><li><strong>Enter Item Price:</strong> Input the pre-tax cost of the product or service you intend to purchase.</li><li><strong>Select Your State:</strong> Choose the applicable US state from the dropdown menu to automatically apply its baseline state sales tax rate.</li><li><strong>Apply Custom Rates:</strong> If your specific city or county levies additional local taxes, you can manually input a combined custom rate percentage.</li><li><strong>Review the Breakdown:</strong> Instantly view the calculated tax amount alongside the final total price.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>Are all US states subject to sales tax?</strong> No, states like Alaska, Delaware, Montana, New Hampshire, and Oregon do not impose a statewide sales tax, though some local municipalities may implement specific lodging or resort taxes.</li><li><strong>What is the difference between state and local sales tax?</strong> State sales tax is mandated by the state government, while local sales taxes are added by counties, cities, or special tax districts, creating the total combined rate paid at checkout.</li><li><strong>Is sales tax applied to online purchases?</strong> Yes, following the Supreme Court South Dakota v. Wayfair ruling, most states require online retailers to collect sales tax based on the buyer's shipping address.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="mortgage-affordability-calculator.html">Mortgage Affordability Calculator</a>
+<a href="refinance-calculator.html">Refinance Calculator</a>
+<a href="down-payment-calculator.html">Down Payment Calculator</a>
+<a href="property-tax-calculator.html">Property Tax Calculator</a>
+<a href="stamp-duty-calculator.html">Stamp Duty Calculator</a>
+<a href="rental-yield-calculator.html">Rental Yield Calculator</a>
+<a href="break-even-calculator.html">Break-Even Calculator</a>
+<a href="profit-margin-calculator.html">Profit Margin Calculator</a>
+<a href="markup-calculator.html">Markup Calculator</a>
+<a href="discount-calculator.html">Discount Calculator</a>
+<a href="gst-calculator.html">GST Calculator</a>
+<a href="reverse-gst-calculator.html">Reverse GST Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -54,11 +54,11 @@ markup-calculator,Markup Calculator,Finance & Loans,Calculate selling price from
 discount-calculator,Discount Calculator,Finance & Loans,Calculate sale price and savings after percentage discount,done
 gst-calculator,GST Calculator,Indian & Global Tax/Salary,Add or remove GST from any amount at 5 / 12 / 18 / 28 percent slabs,done
 reverse-gst-calculator,Reverse GST Calculator,Indian & Global Tax/Salary,Extract base price and GST amount from a GST inclusive price,done
-vat-calculator,VAT Calculator,Indian & Global Tax/Salary,Add or subtract VAT for any country rate,pending
-sales-tax-calculator,Sales Tax Calculator,Indian & Global Tax/Salary,Calculate US sales tax and total price by state rate,pending
-income-tax-calculator-india,Income Tax Calculator India,Indian & Global Tax/Salary,Compute income tax under old and new regime for the current year,pending
-old-vs-new-tax-regime-calculator,Old vs New Tax Regime Calculator,Indian & Global Tax/Salary,Compare tax liability under both Indian tax regimes,pending
-hra-exemption-calculator,HRA Exemption Calculator,Indian & Global Tax/Salary,Calculate tax exempt House Rent Allowance portion,pending
+vat-calculator,VAT Calculator,Indian & Global Tax/Salary,Add or subtract VAT for any country rate,done
+sales-tax-calculator,Sales Tax Calculator,Indian & Global Tax/Salary,Calculate US sales tax and total price by state rate,done
+income-tax-calculator-india,Income Tax Calculator India,Indian & Global Tax/Salary,Compute income tax under old and new regime for the current year,done
+old-vs-new-tax-regime-calculator,Old vs New Tax Regime Calculator,Indian & Global Tax/Salary,Compare tax liability under both Indian tax regimes,done
+hra-exemption-calculator,HRA Exemption Calculator,Indian & Global Tax/Salary,Calculate tax exempt House Rent Allowance portion,done
 tds-calculator,TDS Calculator,Indian & Global Tax/Salary,Calculate TDS on salary / rent / professional fees and more,pending
 advance-tax-calculator,Advance Tax Calculator,Indian & Global Tax/Salary,Compute advance tax installments and due dates,pending
 capital-gains-tax-calculator,Capital Gains Tax Calculator,Indian & Global Tax/Salary,Calculate short term and long term capital gains tax,pending
