@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markup Calculator | CalcBox</title>
+  <meta name="description" content="Calculate selling price from cost and markup percentage" />
+  <link rel="canonical" href="https://vercel.appmarkup-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Markup Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate selling price from cost and markup percentage" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Markup Calculator</h1>
+    <p style="color: var(--muted);">Calculate selling price from cost and markup percentage</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markup Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+    <div class="max-w-md w-full mx-auto p-6 bg-white rounded-xl shadow-lg my-10 border border-slate-200">
+        <h1 class="text-2xl font-bold mb-6 text-center text-slate-700">Markup Calculator</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="cost" class="block text-sm font-medium text-slate-600 mb-1">Cost Price ($)</label>
+                <input type="number" id="cost" placeholder="0.00" step="0.01" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label for="markup" class="block text-sm font-medium text-slate-600 mb-1">Markup Percentage (%)</label>
+                <input type="number" id="markup" placeholder="0.00" step="0.01" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <button onclick="calculateMarkup()" class="w-full bg-blue-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200">Calculate</button>
+
+            <div class="result-box mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200 hidden" id="result">
+                <h2 class="text-lg font-semibold text-slate-700 mb-2">Results</h2>
+                <div class="space-y-1 text-sm">
+                    <p>Selling Price: <span id="sellingPrice" class="font-bold text-slate-900">$0.00</span></p>
+                    <p>Gross Profit: <span id="grossProfit" class="font-bold text-slate-900">$0.00</span></p>
+                    <p>Margin Percentage: <span id="marginPercent" class="font-bold text-slate-900">0.00%</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateMarkup() {
+            const costInput = document.getElementById('cost').value;
+            const markupInput = document.getElementById('markup').value;
+            const resultBox = document.getElementById('result');
+            
+            const cost = parseFloat(costInput);
+            const markup = parseFloat(markupInput);
+
+            if (isNaN(cost) || isNaN(markup)) {
+                alert('Please enter valid numbers for both fields.');
+                return;
+            }
+
+            const profit = cost * (markup / 100);
+            const sellingPrice = cost + profit;
+            const margin = (sellingPrice > 0) ? (profit / sellingPrice) * 100 : 0;
+
+            document.getElementById('sellingPrice').textContent = '$' + sellingPrice.toFixed(2);
+            document.getElementById('grossProfit').textContent = '$' + profit.toFixed(2);
+            document.getElementById('marginPercent').textContent = margin.toFixed(2) + '%';
+
+            resultBox.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering Pricing with a Markup Calculator</h2><p>Understanding the difference between markup and profit margin is essential for any business owner, retailer, or freelancer. A markup calculator helps you effortlessly determine the ideal selling price of a product based on its original cost and your desired markup percentage. By automating this calculation, you ensure consistent profitability across your inventory while saving valuable time.</p><h3>How to Use the Markup Calculator</h3><ul><li><strong>Cost Price:</strong> Enter the total amount it costs you to produce or acquire the item.</li><li><strong>Markup Percentage:</strong> Input the percentage you wish to add on top of the cost price to cover overhead and generate profit.</li><li><strong>Review Results:</strong> Instantly view your final selling price, gross profit in dollars, and the resulting profit margin percentage.</li></ul><h3>Frequently Asked Questions</h3><h4>What is the difference between markup and profit margin?</h4><p>Markup is the percentage added to the cost price to determine the selling price, calculated using the cost as the base. Profit margin, on the other hand, is the percentage of the final selling price that constitutes profit.</p><h4>Can I use a negative markup percentage?</h4><p>Typically, markups are positive values used to price items above cost. A negative markup would result in selling an item below cost, which is generally only done during clearance or liquidation sales.</p><h4>Why is knowing my profit margin important?</h4><p>While markup helps set the price, profit margin reveals the actual profitability of your sales relative to total revenue, helping you maintain a healthy bottom line.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+<a href="net-worth-calculator.html">Net Worth Calculator</a>
+<a href="budget-planner-calculator.html">Monthly Budget Planner</a>
+<a href="rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+<a href="mortgage-calculator.html">Mortgage Calculator</a>
+<a href="mortgage-affordability-calculator.html">Mortgage Affordability Calculator</a>
+<a href="refinance-calculator.html">Refinance Calculator</a>
+<a href="down-payment-calculator.html">Down Payment Calculator</a>
+<a href="property-tax-calculator.html">Property Tax Calculator</a>
+<a href="stamp-duty-calculator.html">Stamp Duty Calculator</a>
+<a href="rental-yield-calculator.html">Rental Yield Calculator</a>
+<a href="break-even-calculator.html">Break-Even Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Calculator | CalcBox</title>
+  <meta name="description" content="Add or remove GST from any amount at 5 / 12 / 18 / 28 percent slabs" />
+  <link rel="canonical" href="https://vercel.appgst-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="GST Calculator | CalcBox" />
+  <meta property="og:description" content="Add or remove GST from any amount at 5 / 12 / 18 / 28 percent slabs" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>GST Calculator</h1>
+    <p style="color: var(--muted);">Add or remove GST from any amount at 5 / 12 / 18 / 28 percent slabs</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 sm:p-8">
+    <main class="max-w-xl mx-auto bg-white border border-slate-200 rounded-xl shadow-sm p-6 sm:p-8">
+        <h1 class="text-2xl font-bold text-slate-900 mb-6 text-center">GST Calculator</h1>
+        
+        <div class="space-y-5">
+            <div>
+                <label for="amount" class="block text-sm font-medium text-slate-700 mb-1">Amount (₹)</label>
+                <input type="number" id="amount" placeholder="Enter amount" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <div>
+                <label for="slab" class="block text-sm font-medium text-slate-700 mb-1">GST Rate (%)</label>
+                <select id="slab" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18" selected>18%</option>
+                    <option value="28">28%</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="action" class="block text-sm font-medium text-slate-700 mb-1">Calculation Type</label>
+                <select id="action" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+                    <option value="add">Add GST</option>
+                    <option value="remove">Remove GST</option>
+                </select>
+            </div>
+
+            <button onclick="calculateGST()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition-colors cursor-pointer">Calculate</button>
+
+            <div class="result-box mt-6" id="result"></div>
+        </div>
+    </main>
+
+    <script>
+        function calculateGST() {
+            const amountInput = document.getElementById('amount').value;
+            const slab = parseFloat(document.getElementById('slab').value);
+            const action = document.getElementById('action').value;
+            const resultDiv = document.getElementById('result');
+
+            const amount = parseFloat(amountInput);
+
+            if (isNaN(amount) || amount <= 0) {
+                resultDiv.innerHTML = '<div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">Please enter a valid positive amount.</div>';
+                return;
+            }
+
+            let originalAmount, gstAmount, totalAmount;
+
+            if (action === 'add') {
+                originalAmount = amount;
+                gstAmount = (amount * slab) / 100;
+                totalAmount = originalAmount + gstAmount;
+            } else {
+                totalAmount = amount;
+                originalAmount = amount / (1 + slab / 100);
+                gstAmount = totalAmount - originalAmount;
+            }
+
+            resultDiv.innerHTML = `
+                <div class="p-5 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Net Amount:</span>
+                        <span class="font-semibold text-slate-900">₹${originalAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">GST Amount (${slab}%):</span>
+                        <span class="font-semibold text-slate-900">₹${gstAmount.toFixed(2)}</span>
+                    </div>
+                    <div class="border-t border-slate-200 pt-2 flex justify-between text-base">
+                        <span class="font-medium text-slate-800">Total Gross Amount:</span>
+                        <span class="font-bold text-blue-600">₹${totalAmount.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+    <h2>Understanding the GST Calculator</h2>
+    <p>The Goods and Services Tax (GST) is a comprehensive indirect tax levied on the supply of goods and services across India. Navigating the various tax slabs can sometimes be confusing for businesses and consumers alike. Our free online GST Calculator is designed to simplify your financial calculations instantly, whether you need to add GST to a base price or extract the component from a gross total.</p>
+
+    <h2>Key Features and Slabs</h2>
+    <ul>
+        <li><strong>Standard Slabs:</strong> Easily calculate taxes across all active Indian GST slabs including 5%, 12%, 18%, and 28%.</li>
+        <li><strong>Bi-directional Calculation:</strong> Choose between 'Add GST' for invoicing or 'Remove GST' for reverse calculation and expense auditing.</li>
+        <li><strong>Instant Results:</strong> View the precise net amount, exact tax breakdown, and total gross amount instantly without reloading the page.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>1. What is the formula to add GST?</h3>
+    <p>To add GST, multiply the original net amount by the GST percentage and divide by 100. Then, add this tax amount to the original amount to get the gross total.</p>
+    
+    <h3>2. How do I extract GST from a gross amount?</h3>
+    <p>To remove GST from a tax-inclusive total, use the formula: Net Amount = Gross Amount / (1 + GST Rate / 100). The GST amount is the difference between the gross and net amounts.</p>
+    
+    <h3>3. Which GST slab is most common?</h3>
+    <p>The 18% slab is the most widely applied standard rate covering a vast majority of manufactured goods and professional services in India.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="emergency-fund-calculator.html">Emergency Fund Calculator</a>
+<a href="net-worth-calculator.html">Net Worth Calculator</a>
+<a href="budget-planner-calculator.html">Monthly Budget Planner</a>
+<a href="rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+<a href="mortgage-calculator.html">Mortgage Calculator</a>
+<a href="mortgage-affordability-calculator.html">Mortgage Affordability Calculator</a>
+<a href="refinance-calculator.html">Refinance Calculator</a>
+<a href="down-payment-calculator.html">Down Payment Calculator</a>
+<a href="property-tax-calculator.html">Property Tax Calculator</a>
+<a href="stamp-duty-calculator.html">Stamp Duty Calculator</a>
+<a href="rental-yield-calculator.html">Rental Yield Calculator</a>
+<a href="break-even-calculator.html">Break-Even Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

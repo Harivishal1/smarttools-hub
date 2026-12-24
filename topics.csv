@@ -49,11 +49,11 @@ property-tax-calculator,Property Tax Calculator,Finance & Loans,Estimate annual 
 stamp-duty-calculator,Stamp Duty Calculator,Finance & Loans,Estimate stamp duty and registration charges on property purchase,done
 rental-yield-calculator,Rental Yield Calculator,Finance & Loans,Calculate gross and net rental yield of an investment property,done
 break-even-calculator,Break-Even Calculator,Finance & Loans,Find the sales volume needed to cover all costs,done
-profit-margin-calculator,Profit Margin Calculator,Finance & Loans,Calculate gross / operating and net profit margins,pending
-markup-calculator,Markup Calculator,Finance & Loans,Calculate selling price from cost and markup percentage,pending
-discount-calculator,Discount Calculator,Finance & Loans,Calculate sale price and savings after percentage discount,pending
-gst-calculator,GST Calculator,Indian & Global Tax/Salary,Add or remove GST from any amount at 5 / 12 / 18 / 28 percent slabs,pending
-reverse-gst-calculator,Reverse GST Calculator,Indian & Global Tax/Salary,Extract base price and GST amount from a GST inclusive price,pending
+profit-margin-calculator,Profit Margin Calculator,Finance & Loans,Calculate gross / operating and net profit margins,done
+markup-calculator,Markup Calculator,Finance & Loans,Calculate selling price from cost and markup percentage,done
+discount-calculator,Discount Calculator,Finance & Loans,Calculate sale price and savings after percentage discount,done
+gst-calculator,GST Calculator,Indian & Global Tax/Salary,Add or remove GST from any amount at 5 / 12 / 18 / 28 percent slabs,done
+reverse-gst-calculator,Reverse GST Calculator,Indian & Global Tax/Salary,Extract base price and GST amount from a GST inclusive price,done
 vat-calculator,VAT Calculator,Indian & Global Tax/Salary,Add or subtract VAT for any country rate,pending
 sales-tax-calculator,Sales Tax Calculator,Indian & Global Tax/Salary,Calculate US sales tax and total price by state rate,pending
 income-tax-calculator-india,Income Tax Calculator India,Indian & Global Tax/Salary,Compute income tax under old and new regime for the current year,pending
