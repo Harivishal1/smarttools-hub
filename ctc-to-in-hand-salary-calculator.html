@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTC to In-Hand Salary Calculator | CalcBox</title>
+  <meta name="description" content="Convert annual CTC to monthly take-home salary" />
+  <link rel="canonical" href="https://vercel.appctc-to-in-hand-salary-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="CTC to In-Hand Salary Calculator | CalcBox" />
+  <meta property="og:description" content="Convert annual CTC to monthly take-home salary" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>CTC to In-Hand Salary Calculator</h1>
+    <p style="color: var(--muted);">Convert annual CTC to monthly take-home salary</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTC to In-Hand Salary Calculator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: #fdfdfd;
+      border: 1px solid #cccccc;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    h1 {
+      font-size: 24px;
+      text-align: center;
+      color: #111111;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #aaaaaa;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004085;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #0056b3;
+      background-color: #f0f8ff;
+      border-radius: 4px;
+    }
+    .chart-container {
+      position: relative;
+      margin-top: 20px;
+      height: 250px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>CTC to In-Hand Salary Calculator</h1>
+    
+    <div class="form-group">
+      <label for="ctc">Annual CTC (₹):</label>
+      <input type="number" id="ctc" placeholder="e.g., 1200000" value="1200000">
+    </div>
+
+    <div class="form-group">
+      <label for="regime">Tax Regime:</label>
+      <select id="regime">
+        <option value="new">New Tax Regime (FY 2024-25)</option>
+        <option value="old">Old Tax Regime</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="deductions">80C & Other Deductions (Old Regime Only) (₹):</label>
+      <input type="number" id="deductions" placeholder="e.g., 150000" value="150000">
+    </div>
+
+    <button onclick="calculateSalary()">Calculate Take-Home</button>
+
+    <div class="result-box" id="result">
+      Enter details above and click calculate to see your monthly take-home salary.
+    </div>
+
+    <div class="chart-container">
+      <canvas id="salaryChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    let salaryChart = null;
+
+    function calculateSalary() {
+      const ctc = parseFloat(document.getElementById('ctc').value) || 0;
+      const regime = document.getElementById('regime').value;
+      const deductions = parseFloat(document.getElementById('deductions').value) || 0;
+
+      if (ctc <= 0) {
+        document.getElementById('result').innerHTML = 'Please enter a valid CTC amount.';
+        return;
+      }
+
+      // Basic Assumptions for India (approximate estimation)
+      const basic = ctc * 0.40;
+      const hra = basic * 0.50;
+      const pf = Math.min(basic * 0.12, 21600); // capped standard or actual
+      const professionalTax = 2500;
+
+      let taxableIncome = ctc - pf - professionalTax;
+      let standardDeduction = 75000; // New regime standard deduction FY 24-25
+
+      if (regime === 'old') {
+        standardDeduction = 50000;
+        taxableIncome -= Math.min(deductions, 150000);
+      }
+      
+      taxableIncome -= standardDeduction;
+      taxableIncome = Math.max(0, taxableIncome);
+
+      // Tax calculation (New/Old simplified slabs)
+      let tax = 0;
+      if (regime === 'new') {
+        if (taxableIncome > 300000 && taxableIncome <= 700000) {
+          // Rebate under 87A can make it 0 if taxable income <= 7L
+          tax = 0;
+        } else if (taxableIncome > 700000) {
+          if (taxableIncome <= 1000000) tax = (taxableIncome - 700000) * 0.10 + 25000;
+          else if (taxableIncome <= 1200000) tax = (taxableIncome - 1000000) * 0.15 + 55000;
+          else if (taxableIncome <= 1500000) tax = (taxableIncome - 1200000) * 0.20 + 85000;
+          else tax = (taxableIncome - 1500000) * 0.30 + 145000;
+        }
+      } else {
+        if (taxableIncome > 250000 && taxableIncome <= 500000) {
+          tax = (taxableIncome - 250000) * 0.05;
+        } else if (taxableIncome > 500000 && taxableIncome <= 1000000) {
+          tax = (taxableIncome - 500000) * 0.20 + 12500;
+        } else if (taxableIncome > 1000000) {
+          tax = (taxableIncome - 1000000) * 0.30 + 112500;
+        }
+      }
+
+      // Cess 4%
+      tax += tax * 0.04;
+
+      const annualDeductions = pf + professionalTax + tax;
+      const annualInHand = ctc - annualDeductions;
+      const monthlyInHand = annualInHand / 12;
+      const monthlyTax = tax / 12;
+      const monthlyPf = pf / 12;
+
+      document.getElementById('result').innerHTML = `
+        <strong>Estimated Monthly Breakdown:</strong><br>
+        - Monthly In-Hand (Take-Home): <strong>₹${monthlyInHand.toFixed(0)}</strong><br>
+        - Monthly Basic Pay: ₹${(basic/12).toFixed(0)}<br>
+        - Monthly Provident Fund (PF): ₹${monthlyPf.toFixed(0)}<br>
+        - Monthly Income Tax (TDS): ₹${monthlyTax.toFixed(0)}
+      `;
+
+      updateChart(monthlyInHand, monthlyPf, monthlyTax);
+    }
+
+    function updateChart(inHand, pf, tax) {
+      const ctx = document.getElementById('salaryChart').getContext('2d');
+      if (salaryChart) {
+        salaryChart.destroy();
+      }
+      salaryChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ['In-Hand Salary', 'Provident Fund (PF)', 'Income Tax'],
+          datasets: [{
+            data: [inHand, pf, tax],
+            backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    }
+
+    // Initial render
+    calculateSalary();
+  </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Your CTC vs In-Hand Salary</h2>
+<p>Cost to Company (CTC) is the total amount an employer spends on an employee annually, but it is not what hits your bank account every month. Your actual take-home (in-hand) salary is derived after deducting components like Provident Fund (PF), professional tax, and applicable income tax (TDS) based on your selected tax regime.</p>
+<h2>Key Factors Affecting Your Take-Home Salary</h2>
+<ul>
+  <li><strong>Basic Salary:</strong> Usually forms 40-50% of your CTC and acts as the foundation for PF and HRA calculations.</li>
+  <li><strong>Tax Regime:</strong> Choosing between the Old and New tax regimes significantly alters your taxable income deductions and slab rates.</li>
+  <li><strong>Statutory Deductions:</strong> Mandatory contributions like Employee Provident Fund (EPF) and professional tax reduce your gross pay to net pay.</li>
+  <li><strong>Standard Deduction:</strong> A flat deduction subtracted directly from your taxable salary, recently updated in the latest budgets.</li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>1. What is the difference between CTC and Take-Home salary?</h3>
+<p>CTC includes direct benefits, retirement contributions like PF, and sometimes gratuity or insurance, whereas take-home salary is the net cash transferred to your bank account after all deductions.</p>
+<h3>2. Is the New Tax Regime better than the Old Tax Regime?</h3>
+<p>It depends on your investments. If you have substantial deductions under Section 80C, HRA, and home loan interest, the Old Regime might save you more tax. Otherwise, the New Regime offers lower tax slabs.</p>
+<h3>3. How is Provident Fund (PF) calculated?</h3>
+<p>Typically, PF is calculated as 12% of your basic salary plus dearness allowance, contributed equally by both the employee and the employer.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="gst-calculator.html">GST Calculator</a>
+<a href="reverse-gst-calculator.html">Reverse GST Calculator</a>
+<a href="vat-calculator.html">VAT Calculator</a>
+<a href="sales-tax-calculator.html">Sales Tax Calculator</a>
+<a href="income-tax-calculator-india.html">Income Tax Calculator India</a>
+<a href="old-vs-new-tax-regime-calculator.html">Old vs New Tax Regime Calculator</a>
+<a href="hra-exemption-calculator.html">HRA Exemption Calculator</a>
+<a href="tds-calculator.html">TDS Calculator</a>
+<a href="advance-tax-calculator.html">Advance Tax Calculator</a>
+<a href="capital-gains-tax-calculator.html">Capital Gains Tax Calculator</a>
+<a href="section-80c-calculator.html">Section 80C Deduction Calculator</a>
+<a href="gratuity-calculator.html">Gratuity Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

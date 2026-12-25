@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary Breakup Calculator | CalcBox</title>
+  <meta name="description" content="Split CTC into basic / HRA / allowances and deductions" />
+  <link rel="canonical" href="https://vercel.appsalary-breakup-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Salary Breakup Calculator | CalcBox" />
+  <meta property="og:description" content="Split CTC into basic / HRA / allowances and deductions" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Salary Breakup Calculator</h1>
+    <p style="color: var(--muted);">Split CTC into basic / HRA / allowances and deductions</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Breakup Calculator</title>
+</head>
+<body>
+    <main style="max-width: 600px; margin: 20px auto; padding: 20px; font-family: Arial, sans-serif;">
+        <h1>Salary Breakup Calculator</h1>
+        <p>Split your Cost to Company (CTC) into basic salary, HRA, special allowances, and statutory deductions.</p>
+        
+        <div style="margin-bottom: 15px;">
+            <label for="ctc" style="display: block; margin-bottom: 5px; font-weight: bold;">Annual CTC (₹ or $):</label>
+            <input type="number" id="ctc" value="1200000" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="basicPercent" style="display: block; margin-bottom: 5px; font-weight: bold;">Basic Salary (% of CTC):</label>
+            <input type="number" id="basicPercent" value="40" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="hraPercent" style="display: block; margin-bottom: 5px; font-weight: bold;">HRA (% of Basic):</label>
+            <input type="number" id="hraPercent" value="50" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="pfAnnual" style="display: block; margin-bottom: 5px; font-weight: bold;">Annual Employee PF Contribution:</label>
+            <input type="number" id="pfAnnual" value="21600" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        </div>
+
+        <button onclick="calculateSalary()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">Calculate Breakup</button>
+
+        <div class="result-box" id="result" style="margin-top: 20px; padding: 15px; border: 1px solid #ccc;">
+            <em>Click calculate to see your salary structure.</em>
+        </div>
+    </main>
+
+    <script>
+        function calculateSalary() {
+            const ctc = parseFloat(document.getElementById('ctc').value) || 0;
+            const basicPct = parseFloat(document.getElementById('basicPercent').value) || 0;
+            const hraPct = parseFloat(document.getElementById('hraPercent').value) || 0;
+            const pf = parseFloat(document.getElementById('pfAnnual').value) || 0;
+
+            if (ctc <= 0) {
+                document.getElementById('result').innerHTML = '<span style="color: red;">Please enter a valid CTC.</span>';
+                return;
+            }
+
+            const basicAnnual = ctc * (basicPct / 100);
+            const hraAnnual = basicAnnual * (hraPct / 100);
+            const otherAllowances = ctc - (basicAnnual + hraAnnual + pf);
+            const netTakeHomeEstimate = ctc - pf; // Simplified take home before tax
+
+            const format = (val) => val.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+
+            document.getElementById('result').innerHTML = `
+                <h3>Annual Salary Structure</h3>
+                <ul>
+                    <li><strong>Gross CTC:</strong> ₹${format(ctc)}</li>
+                    <li><strong>Basic Salary:</strong> ₹${format(basicAnnual)}</li>
+                    <li><strong>House Rent Allowance (HRA):</strong> ₹${format(hraAnnual)}</li>
+                    <li><strong>Provident Fund (PF):</strong> ₹${format(pf)}</li>
+                    <li><strong>Special/Other Allowances:</strong> ₹${format(otherAllowances > 0 ? otherAllowances : 0)}</li>
+                </ul>
+                <p><strong>Estimated Take-Home (Pre-Tax):</strong> ₹${format(netTakeHomeEstimate)} / year</p>
+            `;
+        }
+
+        // Initial calculation on load
+        window.onload = calculateSalary;
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Your Salary Breakup and CTC</h2><p>Cost to Company (CTC) represents the total amount an employer spends on an employee annually. However, what lands in your bank account is usually much lower due to various components like Basic Salary, House Rent Allowance (HRA), Provident Fund (PF), and income taxes. Using a salary breakup calculator helps you decode your offer letter and plan your finances effectively.</p><h3>Key Components of Salary Structure</h3><ul><li><strong>Basic Salary:</strong> The core of your salary, usually forming 40% to 50% of your CTC. It is fully taxable and used to compute other benefits like PF and gratuity.</li><li><strong>House Rent Allowance (HRA):</strong> Given to meet accommodation expenses. Part of it is tax-exempt under specific conditions if you live in a rented house.</li><li><strong>Special Allowances:</strong> The balancing figure left over after allocating Basic and HRA. It is entirely taxable.</li><li><strong>Provident Fund (PF):</strong> A mandatory retirement savings scheme where both employee and employer contribute a percentage of the basic salary.</li></ul><h3>Frequently Asked Questions</h3><ul><li><strong>What is the ideal percentage for Basic Salary?</strong> Generally, companies set Basic Salary between 40% to 50% of the CTC to optimize tax benefits and gratuity calculations.</li><li><strong>Is HRA completely tax-free?</strong> No, HRA is only partially exempt based on your actual rent paid, basic salary, and city of residence (metro vs. non-metro).</li><li><strong>How is take-home salary calculated from CTC?</strong> Take-home salary is calculated by subtracting deductions like Provident Fund (PF), Professional Tax, and Income Tax (TDS) from your gross CTC.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="gst-calculator.html">GST Calculator</a>
+<a href="reverse-gst-calculator.html">Reverse GST Calculator</a>
+<a href="vat-calculator.html">VAT Calculator</a>
+<a href="sales-tax-calculator.html">Sales Tax Calculator</a>
+<a href="income-tax-calculator-india.html">Income Tax Calculator India</a>
+<a href="old-vs-new-tax-regime-calculator.html">Old vs New Tax Regime Calculator</a>
+<a href="hra-exemption-calculator.html">HRA Exemption Calculator</a>
+<a href="tds-calculator.html">TDS Calculator</a>
+<a href="advance-tax-calculator.html">Advance Tax Calculator</a>
+<a href="capital-gains-tax-calculator.html">Capital Gains Tax Calculator</a>
+<a href="section-80c-calculator.html">Section 80C Deduction Calculator</a>
+<a href="gratuity-calculator.html">Gratuity Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
