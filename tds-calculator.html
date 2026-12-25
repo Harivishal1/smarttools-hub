@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDS Calculator | CalcBox</title>
+  <meta name="description" content="Calculate TDS on salary / rent / professional fees and more" />
+  <link rel="canonical" href="https://vercel.apptds-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="TDS Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate TDS on salary / rent / professional fees and more" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>TDS Calculator</h1>
+    <p style="color: var(--muted);">Calculate TDS on salary / rent / professional fees and more</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDS Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid #dee2e6;
+        }
+        h1 {
+            text-align: center;
+            color: #0d6efd;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #495057;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background-color: #fff;
+            color: #212529;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0b5ed7;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            border-left: 5px solid #0d6efd;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .chart-container {
+            position: relative;
+            margin-top: 20px;
+            height: 250px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TDS Calculator</h1>
+        
+        <div class="form-group">
+            <label for="paymentType">Select TDS Category:</label>
+            <select id="paymentType" onchange="updateRate()">
+                <option value="salary">Salary (As per Income Tax Slabs)</option>
+                <option value="professional">Professional Fees (Sec 194J - 10%)</option>
+                <option value="rent">Rent (Sec 194I - 10%)</option>
+                <option value="commission">Commission / Brokerage (Sec 194H - 5%)</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="amountGroup">
+            <label for="amount" id="amountLabel">Annual Salary / Payment Amount (₹):</label>
+            <input type="number" id="amount" placeholder="Enter amount">
+        </div>
+
+        <div class="form-group" id="taxRegimeGroup">
+            <label for="taxRegime">Tax Regime (For Salary):</label>
+            <select id="taxRegime">
+                <option value="new">New Tax Regime</option>
+                <option value="old">Old Tax Regime</option>
+            </select>
+        </div>
+
+        <button onclick="calculateTDS()">Calculate TDS</button>
+
+        <div class="result-box" id="result">
+            <div class="result-item"><strong>Gross Amount:</strong> ₹0.00</div>
+            <div class="result-item"><strong>Estimated TDS:</strong> ₹0.00</div>
+            <div class="result-item"><strong>Net Amount Receivable:</strong> ₹0.00</div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="tdsChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        let tdsChart = null;
+
+        function updateRate() {
+            const type = document.getElementById('paymentType').value;
+            const amountLabel = document.getElementById('amountLabel');
+            const taxRegimeGroup = document.getElementById('taxRegimeGroup');
+
+            if (type === 'salary') {
+                amountLabel.innerText = 'Annual Salary Amount (₹):';
+                taxRegimeGroup.style.display = 'block';
+            } else {
+                taxRegimeGroup.style.display = 'none';
+                if (type === 'professional') {
+                    amountLabel.innerText = 'Professional Fee Amount (₹):';
+                } else if (type === 'rent') {
+                    amountLabel.innerText = 'Rent Amount (₹):';
+                } else if (type === 'commission') {
+                    amountLabel.innerText = 'Commission Amount (₹):';
+                }
+            }
+        }
+
+        function calculateSalaryTDS(income, regime) {
+            let tax = 0;
+            if (regime === 'new') {
+                // Simplified New Tax Regime Slabs FY 2024-25
+                if (income > 300000 && income <= 700000) {
+                    // Rebate under 87A can make it zero, but standard slab calculation:
+                    if (income > 700000) {
+                        tax = (income - 700000) * 0.10 + 20000;
+                    } else {
+                        tax = 0;
+                    }
+                } else if (income > 700000 && income <= 1000000) {
+                    tax = (income - 700000) * 0.10 + 20000;
+                } else if (income > 1000000 && income <= 1200000) {
+                    tax = (income - 1000000) * 0.15 + 50000;
+                } else if (income > 1200000 && income <= 1500000) {
+                    tax = (income - 1200000) * 0.20 + 80000;
+                } else if (income > 1500000) {
+                    tax = (income - 1500000) * 0.30 + 140000;
+                }
+            } else {
+                // Simplified Old Tax Regime Slabs
+                if (income > 250000 && income <= 500000) {
+                    tax = (income - 250000) * 0.05;
+                } else if (income > 500000 && income <= 1000000) {
+                    tax = (income - 500000) * 0.20 + 12500;
+                } else if (income > 1000000) {
+                    tax = (income - 1000000) * 0.30 + 112500;
+                }
+            }
+            return Math.max(0, tax);
+        }
+
+        function calculateTDS() {
+            const type = document.getElementById('paymentType').value;
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const regime = document.getElementById('taxRegime').value;
+            
+            let tds = 0;
+
+            if (type === 'salary') {
+                tds = calculateSalaryTDS(amount, regime);
+            } else if (type === 'professional') {
+                tds = amount * 0.10;
+            } else if (type === 'rent') {
+                tds = amount * 0.10;
+            } else if (type === 'commission') {
+                tds = amount * 0.05;
+            }
+
+            const netAmount = Math.max(0, amount - tds);
+
+            document.getElementById('result').innerHTML = `
+                <div class="result-item"><strong>Gross Amount:</strong> ₹${amount.toLocaleString('en-IN', {maximumFractionDigits: 2})}</div>
+                <div class="result-item"><strong>Estimated TDS:</strong> ₹${tds.toLocaleString('en-IN', {maximumFractionDigits: 2})}</div>
+                <div class="result-item"><strong>Net Amount Receivable:</strong> ₹${netAmount.toLocaleString('en-IN', {maximumFractionDigits: 2})}</div>
+            `;
+
+            updateChart(tds, netAmount);
+        }
+
+        function updateChart(tds, net) {
+            const ctx = document.getElementById('tdsChart').getContext('2d');
+            
+            if (tdsChart) {
+                tdsChart.destroy();
+            }
+
+            tdsChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['TDS Deduction', 'Net Amount'],
+                    datasets: [{
+                        data: [tds, net],
+                        backgroundColor: ['#dc3545', '#198754']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initial chart render
+        updateChart(0, 0);
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding TDS (Tax Deducted at Source)</h2><p>Tax Deducted at Source (TDS) is a mechanism introduced by the Indian Income Tax Department to collect tax from the very source of income. Under this system, a person (deductor) who is liable to make a payment of a specified nature to another person (deductee) must deduct tax at the prescribed rate and remit it to the central government account. Our online <strong>TDS Calculator</strong> simplifies this complex computation process for various payment categories including salaries, professional fees, rental income, and commissions.</p><h3>Key Benefits of Using Our TDS Calculator</h3><ul><li><strong>Versatile Calculations:</strong> Instantly compute deductions for salaries under both old and new tax regimes, professional consultancy fees (Sec 194J), rent (Sec 194I), and brokerage payments.</li><li><strong>Visual Breakdown:</strong> Easily analyze your gross versus net payout using integrated dynamic charts.</li><li><strong>Time-Saving:</strong> Eliminate manual mathematical errors and stay compliant with current financial regulations.</li></ul><h3>Frequently Asked Questions</h3><h4>1. What is the standard TDS rate for professional fees?</h4><p>Under Section 194J of the Income Tax Act, the standard TDS rate for professional or technical services is generally 10%, provided the aggregate payments exceed the statutory threshold limits within a financial year.</p><h4>2. Can I claim a refund if excess TDS is deducted?</h4><p>Yes, if the total TDS deducted exceeds your actual tax liability as calculated when filing your annual Income Tax Return (ITR), you are eligible to claim a refund from the Income Tax Department.</p><h4>3. What happens if the deductor fails to deposit TDS?</h4><p>If a deductor fails to deduct TDS or fails to deposit the deducted tax to the government, they may attract heavy interest penalties and prosecution under the Indian Income Tax laws.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="rental-yield-calculator.html">Rental Yield Calculator</a>
+<a href="break-even-calculator.html">Break-Even Calculator</a>
+<a href="profit-margin-calculator.html">Profit Margin Calculator</a>
+<a href="markup-calculator.html">Markup Calculator</a>
+<a href="discount-calculator.html">Discount Calculator</a>
+<a href="gst-calculator.html">GST Calculator</a>
+<a href="reverse-gst-calculator.html">Reverse GST Calculator</a>
+<a href="vat-calculator.html">VAT Calculator</a>
+<a href="sales-tax-calculator.html">Sales Tax Calculator</a>
+<a href="income-tax-calculator-india.html">Income Tax Calculator India</a>
+<a href="old-vs-new-tax-regime-calculator.html">Old vs New Tax Regime Calculator</a>
+<a href="hra-exemption-calculator.html">HRA Exemption Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

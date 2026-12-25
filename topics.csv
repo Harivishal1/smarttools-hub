@@ -59,11 +59,11 @@ sales-tax-calculator,Sales Tax Calculator,Indian & Global Tax/Salary,Calculate U
 income-tax-calculator-india,Income Tax Calculator India,Indian & Global Tax/Salary,Compute income tax under old and new regime for the current year,done
 old-vs-new-tax-regime-calculator,Old vs New Tax Regime Calculator,Indian & Global Tax/Salary,Compare tax liability under both Indian tax regimes,done
 hra-exemption-calculator,HRA Exemption Calculator,Indian & Global Tax/Salary,Calculate tax exempt House Rent Allowance portion,done
-tds-calculator,TDS Calculator,Indian & Global Tax/Salary,Calculate TDS on salary / rent / professional fees and more,pending
-advance-tax-calculator,Advance Tax Calculator,Indian & Global Tax/Salary,Compute advance tax installments and due dates,pending
-capital-gains-tax-calculator,Capital Gains Tax Calculator,Indian & Global Tax/Salary,Calculate short term and long term capital gains tax,pending
-section-80c-calculator,Section 80C Deduction Calculator,Indian & Global Tax/Salary,Plan eligible 80C investments and see tax saved,pending
-gratuity-calculator,Gratuity Calculator,Indian & Global Tax/Salary,Calculate gratuity payable based on last salary and years of service,pending
+tds-calculator,TDS Calculator,Indian & Global Tax/Salary,Calculate TDS on salary / rent / professional fees and more,done
+advance-tax-calculator,Advance Tax Calculator,Indian & Global Tax/Salary,Compute advance tax installments and due dates,done
+capital-gains-tax-calculator,Capital Gains Tax Calculator,Indian & Global Tax/Salary,Calculate short term and long term capital gains tax,done
+section-80c-calculator,Section 80C Deduction Calculator,Indian & Global Tax/Salary,Plan eligible 80C investments and see tax saved,done
+gratuity-calculator,Gratuity Calculator,Indian & Global Tax/Salary,Calculate gratuity payable based on last salary and years of service,done
 leave-encashment-calculator,Leave Encashment Calculator,Indian & Global Tax/Salary,Estimate leave encashment amount and taxable portion,pending
 ctc-to-in-hand-salary-calculator,CTC to In-Hand Salary Calculator,Indian & Global Tax/Salary,Convert annual CTC to monthly take-home salary,pending
 salary-breakup-calculator,Salary Breakup Calculator,Indian & Global Tax/Salary,Split CTC into basic / HRA / allowances and deductions,pending
