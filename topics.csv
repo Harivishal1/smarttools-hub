@@ -74,11 +74,11 @@ bonus-calculator-india,Statutory Bonus Calculator,Indian & Global Tax/Salary,Com
 hourly-to-salary-calculator,Hourly to Salary Calculator,Indian & Global Tax/Salary,Convert hourly wage to daily / weekly / monthly and annual pay,done
 salary-to-hourly-calculator,Salary to Hourly Calculator,Indian & Global Tax/Salary,Convert annual salary into an hourly rate,done
 overtime-pay-calculator,Overtime Pay Calculator,Indian & Global Tax/Salary,Calculate overtime earnings at custom multiplier rates,done
-salary-hike-calculator,Salary Hike Calculator,Indian & Global Tax/Salary,Find new salary and hike percentage after an increment,pending
-us-paycheck-calculator,US Paycheck Calculator,Indian & Global Tax/Salary,Estimate US take-home pay after federal tax and FICA,pending
-us-federal-income-tax-calculator,US Federal Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax by filing status and brackets,pending
-uk-income-tax-calculator,UK Income Tax Calculator,Indian & Global Tax/Salary,Calculate UK income tax and National Insurance,pending
-canada-income-tax-calculator,Canada Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax in Canada by bracket,pending
+salary-hike-calculator,Salary Hike Calculator,Indian & Global Tax/Salary,Find new salary and hike percentage after an increment,done
+us-paycheck-calculator,US Paycheck Calculator,Indian & Global Tax/Salary,Estimate US take-home pay after federal tax and FICA,done
+us-federal-income-tax-calculator,US Federal Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax by filing status and brackets,done
+uk-income-tax-calculator,UK Income Tax Calculator,Indian & Global Tax/Salary,Calculate UK income tax and National Insurance,done
+canada-income-tax-calculator,Canada Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax in Canada by bracket,done
 australia-tax-calculator,Australia Tax Calculator,Indian & Global Tax/Salary,Calculate Australian income tax and Medicare levy,pending
 self-employment-tax-calculator,Self Employment Tax Calculator,Indian & Global Tax/Salary,Estimate US self employment tax for freelancers,pending
 freelancer-rate-calculator,Freelancer Rate Calculator,Indian & Global Tax/Salary,Work out the hourly rate you need to hit your income goal,pending

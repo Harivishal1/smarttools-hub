@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Federal Income Tax Calculator | CalcBox</title>
+  <meta name="description" content="Estimate federal income tax by filing status and brackets" />
+  <link rel="canonical" href="https://vercel.appus-federal-income-tax-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="US Federal Income Tax Calculator | CalcBox" />
+  <meta property="og:description" content="Estimate federal income tax by filing status and brackets" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>US Federal Income Tax Calculator</h1>
+    <p style="color: var(--muted);">Estimate federal income tax by filing status and brackets</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Federal Income Tax Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-white text-dark">
+    <div class="container py-5">
+        <h1 class="mb-4 text-center">US Federal Income Tax Calculator</h1>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card border-secondary shadow-sm">
+                    <div class="card-body">
+                        <form id="taxForm">
+                            <div class="mb-3">
+                                <label for="filingStatus" class="form-label">Filing Status</label>
+                                <select id="filingStatus" class="form-select">
+                                    <option value="single">Single</option>
+                                    <option value="married_joint">Married Filing Jointly</option>
+                                    <option value="head_household">Head of Household</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="income" class="form-label">Annual Gross Income ($)</label>
+                                <input type="number" id="income" class="form-control" placeholder="e.g. 75000" min="0" required>
+                            </div>
+                            <button type="button" onclick="calculateTax()" class="btn btn-primary w-100">Calculate Tax</button>
+                        </form>
+                        <div class="result-box mt-4" id="result"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function calculateTax() {
+            const incomeInput = document.getElementById('income').value;
+            const status = document.getElementById('filingStatus').value;
+            const resultDiv = document.getElementById('result');
+
+            if (incomeInput === '' || isNaN(incomeInput) || incomeInput < 0) {
+                resultDiv.innerHTML = '<div class="alert alert-danger">Please enter a valid gross income.</div>';
+                return;
+            }
+
+            const income = parseFloat(incomeInput);
+            
+            // 2023 Standard Deductions and Brackets (Simplified Approximation)
+            let standardDeduction = 13850;
+            let brackets = [
+                { limit: 11000, rate: 0.10 },
+                { limit: 44725, rate: 0.12 },
+                { limit: 95375, rate: 0.22 },
+                { limit: 182100, rate: 0.24 },
+                { limit: 231250, rate: 0.32 },
+                { limit: 578125, rate: 0.35 },
+                { limit: Infinity, rate: 0.37 }
+            ];
+
+            if (status === 'married_joint') {
+                standardDeduction = 27700;
+                brackets = [
+                    { limit: 22000, rate: 0.10 },
+                    { limit: 89450, rate: 0.12 },
+                    { limit: 190750, rate: 0.22 },
+                    { limit: 364200, rate: 0.24 },
+                    { limit: 462500, rate: 0.32 },
+                    { limit: 693750, rate: 0.35 },
+                    { limit: Infinity, rate: 0.37 }
+                ];
+            } else if (status === 'head_household') {
+                standardDeduction = 20800;
+                brackets = [
+                    { limit: 15700, rate: 0.10 },
+                    { limit: 59850, rate: 0.12 },
+                    { limit: 95350, rate: 0.22 },
+                    { limit: 182100, rate: 0.24 },
+                    { limit: 231250, rate: 0.32 },
+                    { limit: 578100, rate: 0.35 },
+                    { limit: Infinity, rate: 0.37 }
+                ];
+            }
+
+            let taxableIncome = Math.max(0, income - standardDeduction);
+            let tax = 0;
+            let previousLimit = 0;
+
+            for (let i = 0; i < brackets.length; i++) {
+                let bracket = brackets[i];
+                if (taxableIncome > bracket.limit) {
+                    tax += (bracket.limit - previousLimit) * bracket.rate;
+                    previousLimit = bracket.limit;
+                } else {
+                    tax += (taxableIncome - previousLimit) * bracket.rate;
+                    break;
+                }
+            }
+
+            let effectiveRate = income > 0 ? (tax / income) * 100 : 0;
+
+            resultDiv.innerHTML = `
+                <div class="card bg-light border-0 p-3">
+                    <h4>Calculation Results</h4>
+                    <p class="mb-1"><strong>Gross Income:</strong> $${income.toLocaleString()}</p>
+                    <p class="mb-1"><strong>Standard Deduction:</strong> $${standardDeduction.toLocaleString()}</p>
+                    <p class="mb-1"><strong>Taxable Income:</strong> $${taxableIncome.toLocaleString()}</p>
+                    <p class="mb-1"><strong>Estimated Federal Tax:</strong> $${tax.toFixed(2)}</p>
+                    <p class="mb-0"><strong>Effective Tax Rate:</strong> ${effectiveRate.toFixed(2)}%</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding US Federal Income Tax</h2><p>Navigating the United States federal income tax system can be daunting, but using a reliable calculator helps simplify the process. Federal income taxes are progressive, meaning tax rates increase as your income increases. Your total tax liability depends directly on your filing status, gross income, and the standard or itemized deductions you claim.</p><h3>Key Factors That Affect Your Tax Liability</h3><ul><li><strong>Filing Status:</strong> Your status (Single, Married Filing Jointly, Head of Household) determines your tax bracket thresholds and standard deduction amounts.</li><li><strong>Tax Brackets:</strong> The US uses marginal tax brackets. Only the income falling within a specific bracket is taxed at that bracket's rate.</li><li><strong>Standard Deduction:</strong> A specific dollar amount that reduces the income you're taxed on, lowering your overall tax obligation without requiring itemized receipts.</li></ul><h3>Frequently Asked Questions</h3><h4>1. What is the difference between marginal and effective tax rates?</h4><p>Your marginal tax rate is the highest tax bracket your income reaches. Your effective tax rate is the actual average rate you pay on your entire taxable income.</p><h4>2. Should I take the standard deduction or itemize?</h4><p>Most taxpayers choose the standard deduction because it is simpler and provides a larger deduction than their total itemized deductions. Compare your potential itemized deductions against your standard deduction amount to decide.</p><h4>3. Does this calculator include state and local taxes?</h4><p>No, this tool strictly estimates US federal income taxes and does not account for state income taxes, local taxes, or FICA contributions (Social Security and Medicare).</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="section-80c-calculator.html">Section 80C Deduction Calculator</a>
+<a href="gratuity-calculator.html">Gratuity Calculator</a>
+<a href="leave-encashment-calculator.html">Leave Encashment Calculator</a>
+<a href="ctc-to-in-hand-salary-calculator.html">CTC to In-Hand Salary Calculator</a>
+<a href="salary-breakup-calculator.html">Salary Breakup Calculator</a>
+<a href="professional-tax-calculator.html">Professional Tax Calculator</a>
+<a href="pf-contribution-calculator.html">PF Contribution Calculator</a>
+<a href="esi-calculator.html">ESI Calculator</a>
+<a href="bonus-calculator-india.html">Statutory Bonus Calculator</a>
+<a href="hourly-to-salary-calculator.html">Hourly to Salary Calculator</a>
+<a href="salary-to-hourly-calculator.html">Salary to Hourly Calculator</a>
+<a href="overtime-pay-calculator.html">Overtime Pay Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

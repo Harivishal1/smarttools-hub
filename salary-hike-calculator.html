@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary Hike Calculator | CalcBox</title>
+  <meta name="description" content="Find new salary and hike percentage after an increment" />
+  <link rel="canonical" href="https://vercel.appsalary-hike-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Salary Hike Calculator | CalcBox" />
+  <meta property="og:description" content="Find new salary and hike percentage after an increment" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Salary Hike Calculator</h1>
+    <p style="color: var(--muted);">Find new salary and hike percentage after an increment</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Hike Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        h1 {
+            text-align: center;
+            color: #1a73e8;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555555;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: #333333;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1557b0;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f0fe;
+            border: 1px solid #b9d3fc;
+            border-radius: 4px;
+            display: none;
+        }
+        .result-box h3 {
+            margin-top: 0;
+            color: #1a73e8;
+        }
+        .chart-container {
+            margin-top: 20px;
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Salary Hike Calculator</h1>
+        <div class="form-group">
+            <label for="calculationType">Calculate By:</label>
+            <select id="calculationType" onchange="toggleInputType()">
+                <option value="newSalary">New Salary</option>
+                <option value="hikePercentage">Hike Percentage</option>
+                <option value="hikeAmount">Hike Amount</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="currentSalary">Current Salary (Annual):</label>
+            <input type="number" id="currentSalary" placeholder="e.g., 600000" min="0">
+        </div>
+        <div class="form-group" id="secondaryGroup">
+            <label for="secondaryInput" id="secondaryLabel">New Salary (Annual):</label>
+            <input type="number" id="secondaryInput" placeholder="e.g., 750000" min="0">
+        </div>
+        <button onclick="calculateHike()">Calculate Hike</button>
+        <div class="result-box" id="result">
+            <h3 id="resultTitle">Results</h3>
+            <p id="resultText"></p>
+            <div class="chart-container">
+                <canvas id="hikeChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let myChart = null;
+
+        function toggleInputType() {
+            const type = document.getElementById('calculationType').value;
+            const label = document.getElementById('secondaryLabel');
+            const input = document.getElementById('secondaryInput');
+            
+            if (type === 'newSalary') {
+                label.innerText = 'New Salary (Annual):';
+                input.placeholder = 'e.g., 750000';
+            } else if (type === 'hikePercentage') {
+                label.innerText = 'Hike Percentage (%):';
+                input.placeholder = 'e.g., 25';
+            } else if (type === 'hikeAmount') {
+                label.innerText = 'Hike Amount (Annual):';
+                input.placeholder = 'e.g., 150000';
+            }
+            input.value = '';
+        }
+
+        function calculateHike() {
+            const type = document.getElementById('calculationType').value;
+            const current = parseFloat(document.getElementById('currentSalary').value);
+            const secondary = parseFloat(document.getElementById('secondaryInput').value);
+            const resultBox = document.getElementById('result');
+            const resultText = document.getElementById('resultText');
+
+            if (isNaN(current) || isNaN(secondary) || current <= 0) {
+                alert('Please enter valid positive numbers for all fields.');
+                return;
+            }
+
+            let newSalary, hikeAmount, hikePercentage;
+
+            if (type === 'newSalary') {
+                newSalary = secondary;
+                hikeAmount = newSalary - current;
+                hikePercentage = (hikeAmount / current) * 100;
+            } else if (type === 'hikePercentage') {
+                hikePercentage = secondary;
+                hikeAmount = current * (hikePercentage / 100);
+                newSalary = current + hikeAmount;
+            } else if (type === 'hikeAmount') {
+                hikeAmount = secondary;
+                newSalary = current + hikeAmount;
+                hikePercentage = (hikeAmount / current) * 100;
+            }
+
+            if (newSalary < current && type === 'newSalary') {
+                alert('New salary cannot be less than current salary for a hike.');
+                return;
+            }
+
+            resultBox.style.display = 'block';
+            resultText.innerHTML = `
+                <strong>New Annual Salary:</strong> ${newSalary.toLocaleString(undefined, {maximumFractionDigits: 2})}<br>
+                <strong>Hike Amount:</strong> ${hikeAmount.toLocaleString(undefined, {maximumFractionDigits: 2})}<br>
+                <strong>Hike Percentage:</strong> ${hikePercentage.toFixed(2)}%
+            `;
+
+            renderChart(current, hikeAmount);
+        }
+
+        function renderChart(current, hike) {
+            const ctx = document.getElementById('hikeChart').getContext('2d');
+            
+            if (myChart) {
+                myChart.destroy();
+            }
+
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current Salary', 'Hike Amount'],
+                    datasets: [{
+                        label: 'Amount in Currency',
+                        data: [current, hike],
+                        backgroundColor: ['#1a73e8', '#34a853'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Master Your Compensation with the Salary Hike Calculator</h2>
+<p>Evaluating an increment offer is essential when managing your career trajectory and personal finances. Whether you are navigating annual appraisals in the corporate sector or evaluating a job switch, understanding the exact metrics behind your compensation revision is critical. Our <strong>Salary Hike Calculator</strong> is a powerful, user-friendly tool designed to instantly compute your revised salary, absolute increment amount, and overall percentage increase based on flexible input parameters.</p>
+
+<h2>How to Use the Salary Hike Calculator</h2>
+<p>Our tool adapts to the specific data points you have available. Follow these simple steps to analyze your increment:</p>
+<ul>
+    <li><strong>Select Calculation Mode:</strong> Choose whether you want to calculate based on your targeted New Salary, the expected Hike Percentage, or a fixed Hike Amount.</li>
+    <li><strong>Enter Current Salary:</strong> Input your current annual CTC (Cost to Company) or base salary.</li>
+    <li><strong>Enter Secondary Value:</strong> Provide the corresponding value based on your selected mode (e.g., your new offered CTC or your expected percentage).</li>
+    <li><strong>View Detailed Breakdown:</strong> Click 'Calculate Hike' to instantly view your revised earnings, total monetary increase, visual chart distribution, and exact percentage growth.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>1. How is a salary hike percentage calculated?</h3>
+<p>The hike percentage is calculated by dividing the absolute hike amount (New Salary minus Current Salary) by the Current Salary, and then multiplying the result by 100. For example, if your salary increases from 5,00,000 to 6,00,000, the hike amount is 1,00,000, resulting in a 20% hike.</p>
+
+<h3>2. Can I use this calculator for both Indian and global currencies?</h3>
+<p>Yes. Because the calculator relies strictly on numeric inputs without hardcoded currency symbols, you can easily use it for INR (Lakhs/Rupees), USD (Dollars), EUR, or any other global currency.</p>
+
+<h3>3. Why is it important to know both the flat hike amount and percentage?</h3>
+<p>While a high percentage hike sounds impressive, the absolute monetary amount determines your actual cash flow improvement. Conversely, a large flat amount on a very high base salary might represent a lower percentage increase. Evaluating both provides a complete picture of your financial growth.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="section-80c-calculator.html">Section 80C Deduction Calculator</a>
+<a href="gratuity-calculator.html">Gratuity Calculator</a>
+<a href="leave-encashment-calculator.html">Leave Encashment Calculator</a>
+<a href="ctc-to-in-hand-salary-calculator.html">CTC to In-Hand Salary Calculator</a>
+<a href="salary-breakup-calculator.html">Salary Breakup Calculator</a>
+<a href="professional-tax-calculator.html">Professional Tax Calculator</a>
+<a href="pf-contribution-calculator.html">PF Contribution Calculator</a>
+<a href="esi-calculator.html">ESI Calculator</a>
+<a href="bonus-calculator-india.html">Statutory Bonus Calculator</a>
+<a href="hourly-to-salary-calculator.html">Hourly to Salary Calculator</a>
+<a href="salary-to-hourly-calculator.html">Salary to Hourly Calculator</a>
+<a href="overtime-pay-calculator.html">Overtime Pay Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

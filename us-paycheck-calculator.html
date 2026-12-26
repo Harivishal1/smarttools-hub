@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Paycheck Calculator | CalcBox</title>
+  <meta name="description" content="Estimate US take-home pay after federal tax and FICA" />
+  <link rel="canonical" href="https://vercel.appus-paycheck-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="US Paycheck Calculator | CalcBox" />
+  <meta property="og:description" content="Estimate US take-home pay after federal tax and FICA" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>US Paycheck Calculator</h1>
+    <p style="color: var(--muted);">Estimate US take-home pay after federal tax and FICA</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Paycheck Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"></script>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+    <div class="max-w-2xl mx-auto p-6 bg-white">
+        <h1 class="text-3xl font-bold mb-6 text-gray-900">US Paycheck Calculator</h1>
+        <p class="mb-6 text-gray-600">Estimate your US take-home pay after federal income tax and FICA deductions based on 2024 tax brackets.</p>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="salary" class="block font-semibold mb-1">Gross Annual Salary ($):</label>
+                <input type="number" id="salary" class="w-full p-2 border border-gray-300 rounded" placeholder="e.g., 75000" value="75000">
+            </div>
+            
+            <div>
+                <label for="filingStatus" class="block font-semibold mb-1">Filing Status:</label>
+                <select id="filingStatus" class="w-full p-2 border border-gray-300 rounded">
+                    <option value="single">Single</option>
+                    <option value="married">Married Filing Jointly</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="payFrequency" class="block font-semibold mb-1">Pay Frequency:</label>
+                <select id="payFrequency" class="w-full p-2 border border-gray-300 rounded">
+                    <option value="52">Weekly (52 paychecks)</option>
+                    <option value="26" selected>Bi-weekly (26 paychecks)</option>
+                    <option value="24">Semi-monthly (24 paychecks)</option>
+                    <option value="12">Monthly (12 paychecks)</option>
+                </select>
+            </div>
+
+            <button onclick="calculatePaycheck()" class="w-full bg-blue-600 text-white font-semibold p-3 rounded hover:bg-blue-700 transition-colors">Calculate Paycheck</button>
+        </div>
+
+        <div class="result-box mt-6" id="result"></div>
+    </div>
+
+    <script>
+        function calculatePaycheck() {
+            const salary = parseFloat(document.getElementById('salary').value) || 0;
+            const filingStatus = document.getElementById('filingStatus').value;
+            const payFrequency = parseInt(document.getElementById('payFrequency').value);
+
+            if (salary <= 0) {
+                document.getElementById('result').innerHTML = '<div class="p-4 bg-red-100 text-red-700 rounded">Please enter a valid salary.</div>';
+                return;
+            }
+
+            // FICA Taxes
+            const socialSecurityRate = 0.062;
+            const medicareRate = 0.0145;
+            const socialSecurityCap = 168600; // 2024 limit
+
+            const socialSecurityAnnual = Math.min(salary, socialSecurityCap) * socialSecurityRate;
+            const medicareAnnual = salary * medicareRate;
+            const ficaAnnual = socialSecurityAnnual + medicareAnnual;
+
+            // Standard Deduction 2024
+            const standardDeduction = filingStatus === 'single' ? 14600 : 29200;
+            const taxableIncome = Math.max(0, salary - standardDeduction);
+
+            // Federal Income Tax Brackets 2024 (Simplified)
+            let federalTaxAnnual = 0;
+            if (filingStatus === 'single') {
+                if (taxableIncome <= 11600) {
+                    federalTaxAnnual = taxableIncome * 0.10;
+                } else if (taxableIncome <= 47150) {
+                    federalTaxAnnual = 1160 + (taxableIncome - 11600) * 0.12;
+                } else if (taxableIncome <= 100525) {
+                    federalTaxAnnual = 5426 + (taxableIncome - 47150) * 0.22;
+                } else if (taxableIncome <= 191950) {
+                    federalTaxAnnual = 17168.50 + (taxableIncome - 100525) * 0.24;
+                } else {
+                    federalTaxAnnual = 39110.50 + (taxableIncome - 191950) * 0.32;
+                }
+            } else {
+                if (taxableIncome <= 23200) {
+                    federalTaxAnnual = taxableIncome * 0.10;
+                } else if (taxableIncome <= 94300) {
+                    federalTaxAnnual = 2320 + (taxableIncome - 23200) * 0.12;
+                } else if (taxableIncome <= 201050) {
+                    federalTaxAnnual = 10852 + (taxableIncome - 94300) * 0.22;
+                } else if (taxableIncome <= 383900) {
+                    federalTaxAnnual = 34337.50 + (taxableIncome - 201050) * 0.24;
+                } else {
+                    federalTaxAnnual = 78221.50 + (taxableIncome - 383900) * 0.32;
+                }
+            }
+
+            const totalDeductionsAnnual = ficaAnnual + federalTaxAnnual;
+            const netAnnual = salary - totalDeductionsAnnual;
+
+            const grossPerPeriod = salary / payFrequency;
+            const federalPerPeriod = federalTaxAnnual / payFrequency;
+            const ficaPerPeriod = ficaAnnual / payFrequency;
+            const netPerPeriod = netAnnual / payFrequency;
+
+            const resultHTML = `
+                <div class="p-6 bg-gray-50 border border-gray-200 rounded-lg space-y-3">
+                    <h2 class="text-xl font-bold text-gray-900 border-b pb-2">Paycheck Breakdown</h2>
+                    <div class="flex justify-between"><span>Gross Pay:</span> <span class="font-semibold">$${grossPerPeriod.toFixed(2)}</span></div>
+                    <div class="flex justify-between text-red-600"><span>Federal Income Tax:</span> <span>-$${federalPerPeriod.toFixed(2)}</span></div>
+                    <div class="flex justify-between text-red-600"><span>FICA (Social Security & Medicare):</span> <span>-$${ficaPerPeriod.toFixed(2)}</span></div>
+                    <div class="flex justify-between font-bold text-lg text-green-700 border-t pt-2"><span>Net Take-Home Pay:</span> <span>$${netPerPeriod.toFixed(2)}</span></div>
+                    <p class="text-xs text-gray-500 pt-2">*Estimates based on 2024 federal tax brackets and standard deductions. State and local taxes are not included.</p>
+                </div>
+            `;
+
+            document.getElementById('result').innerHTML = resultHTML;
+        }
+
+        window.onload = calculatePaycheck;
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Your US Paycheck</h2><p>Navigating US payroll deductions can be complex. When looking at your pay stub, your gross salary is heavily impacted by federal income taxes and Federal Insurance Contributions Act (FICA) taxes. Our US Paycheck Calculator helps you easily estimate your take-home pay per pay period.</p><ul><li><strong>Gross Pay:</strong> Your total earnings before any deductions are made.</li><li><strong>Federal Income Tax:</strong> Progressive tax applied to your taxable income based on your filing status and federal tax brackets.</li><li><strong>FICA Taxes:</strong> A mandatory 6.2% for Social Security (up to the annual wage limit) and 1.45% for Medicare.</li><li><strong>Net Pay:</strong> The actual amount deposited into your bank account after all deductions.</li></ul><h2>Frequently Asked Questions</h2><h3>1. Does this calculator include state and local taxes?</h3><p>No, this tool calculates federal income tax and FICA only. Depending on which state you live in, state income tax and local municipal taxes may further reduce your take-home pay.</p><h3>2. What is the standard deduction used in this tool?</h3><p>It uses the 2024 IRS standard deduction, which is $14,600 for single filers and $29,200 for married couples filing jointly.</p><h3>3. How often will I receive my paycheck?</h3><p>Pay frequencies typically include weekly (52 times a year), bi-weekly (26 times), semi-monthly (24 times), or monthly (12 times).</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="section-80c-calculator.html">Section 80C Deduction Calculator</a>
+<a href="gratuity-calculator.html">Gratuity Calculator</a>
+<a href="leave-encashment-calculator.html">Leave Encashment Calculator</a>
+<a href="ctc-to-in-hand-salary-calculator.html">CTC to In-Hand Salary Calculator</a>
+<a href="salary-breakup-calculator.html">Salary Breakup Calculator</a>
+<a href="professional-tax-calculator.html">Professional Tax Calculator</a>
+<a href="pf-contribution-calculator.html">PF Contribution Calculator</a>
+<a href="esi-calculator.html">ESI Calculator</a>
+<a href="bonus-calculator-india.html">Statutory Bonus Calculator</a>
+<a href="hourly-to-salary-calculator.html">Hourly to Salary Calculator</a>
+<a href="salary-to-hourly-calculator.html">Salary to Hourly Calculator</a>
+<a href="overtime-pay-calculator.html">Overtime Pay Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
