@@ -69,11 +69,11 @@ ctc-to-in-hand-salary-calculator,CTC to In-Hand Salary Calculator,Indian & Globa
 salary-breakup-calculator,Salary Breakup Calculator,Indian & Global Tax/Salary,Split CTC into basic / HRA / allowances and deductions,done
 professional-tax-calculator,Professional Tax Calculator,Indian & Global Tax/Salary,Find state wise professional tax on monthly salary,done
 pf-contribution-calculator,PF Contribution Calculator,Indian & Global Tax/Salary,Calculate employee and employer provident fund contributions,done
-esi-calculator,ESI Calculator,Indian & Global Tax/Salary,Calculate ESI employee and employer contribution,pending
-bonus-calculator-india,Statutory Bonus Calculator,Indian & Global Tax/Salary,Compute payable bonus under the Payment of Bonus Act,pending
-hourly-to-salary-calculator,Hourly to Salary Calculator,Indian & Global Tax/Salary,Convert hourly wage to daily / weekly / monthly and annual pay,pending
-salary-to-hourly-calculator,Salary to Hourly Calculator,Indian & Global Tax/Salary,Convert annual salary into an hourly rate,pending
-overtime-pay-calculator,Overtime Pay Calculator,Indian & Global Tax/Salary,Calculate overtime earnings at custom multiplier rates,pending
+esi-calculator,ESI Calculator,Indian & Global Tax/Salary,Calculate ESI employee and employer contribution,done
+bonus-calculator-india,Statutory Bonus Calculator,Indian & Global Tax/Salary,Compute payable bonus under the Payment of Bonus Act,done
+hourly-to-salary-calculator,Hourly to Salary Calculator,Indian & Global Tax/Salary,Convert hourly wage to daily / weekly / monthly and annual pay,done
+salary-to-hourly-calculator,Salary to Hourly Calculator,Indian & Global Tax/Salary,Convert annual salary into an hourly rate,done
+overtime-pay-calculator,Overtime Pay Calculator,Indian & Global Tax/Salary,Calculate overtime earnings at custom multiplier rates,done
 salary-hike-calculator,Salary Hike Calculator,Indian & Global Tax/Salary,Find new salary and hike percentage after an increment,pending
 us-paycheck-calculator,US Paycheck Calculator,Indian & Global Tax/Salary,Estimate US take-home pay after federal tax and FICA,pending
 us-federal-income-tax-calculator,US Federal Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax by filing status and brackets,pending

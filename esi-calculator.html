@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESI Calculator | CalcBox</title>
+  <meta name="description" content="Calculate ESI employee and employer contribution" />
+  <link rel="canonical" href="https://vercel.appesi-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="ESI Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate ESI employee and employer contribution" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>ESI Calculator</h1>
+    <p style="color: var(--muted);">Calculate ESI employee and employer contribution</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESI Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-xl mx-auto p-6 bg-white rounded-lg shadow-md mt-10">
+        <h1 class="text-2xl font-bold mb-6 text-center text-blue-600">Employee State Insurance (ESI) Calculator</h1>
+        
+        <div class="mb-4">
+            <label for="monthlyWages" class="block text-sm font-medium text-gray-700 mb-1">Gross Monthly Wages / Salary (₹):</label>
+            <input type="number" id="monthlyWages" class="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="e.g., 18000" min="0">
+        </div>
+
+        <button onclick="calculateESI()" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition font-medium mb-6">Calculate ESI</button>
+
+        <div class="result-box" id="result">
+            <!-- Results will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        function calculateESI() {
+            const wagesInput = document.getElementById('monthlyWages').value;
+            const resultDiv = document.getElementById('result');
+            
+            const wages = parseFloat(wagesInput);
+            
+            if (isNaN(wages) || wages < 0) {
+                resultDiv.innerHTML = '<p class="text-red-500 text-center font-medium">Please enter a valid monthly wage amount.</p>';
+                return;
+            }
+
+            // ESI Eligibility limit is typically ₹21,000 per month (₹25,000 for persons with disability)
+            const isEligible = wages <= 21000;
+            
+            if (!isEligible) {
+                resultDiv.innerHTML = `
+                    <div class="p-4 bg-yellow-50 border border-yellow-200 rounded text-yellow-800">
+                        <p class="font-semibold">Not Eligible for ESI</p>
+                        <p class="text-sm mt-1">As per current regulations, employees earning gross monthly wages exceeding ₹21,000 are generally not covered under the mandatory ESI scheme.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Rates: Employee = 0.75%, Employer = 3.25%
+            const employeeContribution = Math.ceil(wages * 0.0075);
+            const employerContribution = Math.ceil(wages * 0.0325);
+            const totalContribution = employeeContribution + employerContribution;
+
+            resultDiv.innerHTML = `
+                <div class="p-4 bg-blue-50 border border-blue-200 rounded">
+                    <h3 class="font-bold text-lg text-blue-800 mb-3">ESI Breakdown</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Employee Contribution (0.75%):</span>
+                            <span class="font-semibold">₹${employeeContribution.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Employer Contribution (3.25%):</span>
+                            <span class="font-semibold">₹${employerContribution.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="flex justify-between border-t border-blue-200 pt-2 font-bold text-base">
+                            <span class="text-blue-900">Total Monthly Contribution:</span>
+                            <span class="text-blue-900">₹${totalContribution.toLocaleString('en-IN')}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding the ESI Calculator and Employee State Insurance in India</h2><p>The Employee State Insurance (ESI) scheme is a multidimensional social security system tailored for Indian workers. It is designed to finance medical care and provide cash benefits during times of physical distress such as sickness, temporary or permanent disablement, and maternity. Both employees and employers contribute a fixed percentage of the monthly wages to the ESI Corporation (ESIC).</p><h2>How ESI Contribution is Calculated</h2><p>The ESI contribution rates are statutory and periodically updated by the government. Currently, the calculation is based on the gross monthly wages earned by the employee:</p><ul><li><strong>Employee's Contribution:</strong> 0.75% of the gross monthly wages.</li><li><strong>Employer's Contribution:</strong> 3.25% of the gross monthly wages.</li><li><strong>Total Contribution:</strong> 4.0% combined.</li></ul><p>Note that ESI is mandatory primarily for employees whose gross monthly salary does not exceed ₹21,000 (₹25,000 for disabled persons).</p><h2>Frequently Asked Questions (FAQs)</h2><h3>1. Who is eligible for ESI coverage in India?</h3><p>Any employee receiving a gross monthly wage of up to ₹21,000 employed in factories and specified establishments covered under the ESI Act is eligible for mandatory ESI benefits.</p><h3>2. Is ESI calculated on basic salary or gross salary?</h3><p>ESI is calculated on the gross monthly wages, which includes basic pay, dearness allowance, house rent allowance, overtime, and other regular allowances, excluding bonus and specific exemptions.</p><h3>3. What happens if an employee's salary crosses ₹21,000 mid-year?</h3><p>Once an employee becomes eligible and enrolled in the ESI scheme, they continue to remain covered under the scheme for the remainder of that contribution period, even if their wages exceed the ₹21,000 threshold later.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="old-vs-new-tax-regime-calculator.html">Old vs New Tax Regime Calculator</a>
+<a href="hra-exemption-calculator.html">HRA Exemption Calculator</a>
+<a href="tds-calculator.html">TDS Calculator</a>
+<a href="advance-tax-calculator.html">Advance Tax Calculator</a>
+<a href="capital-gains-tax-calculator.html">Capital Gains Tax Calculator</a>
+<a href="section-80c-calculator.html">Section 80C Deduction Calculator</a>
+<a href="gratuity-calculator.html">Gratuity Calculator</a>
+<a href="leave-encashment-calculator.html">Leave Encashment Calculator</a>
+<a href="ctc-to-in-hand-salary-calculator.html">CTC to In-Hand Salary Calculator</a>
+<a href="salary-breakup-calculator.html">Salary Breakup Calculator</a>
+<a href="professional-tax-calculator.html">Professional Tax Calculator</a>
+<a href="pf-contribution-calculator.html">PF Contribution Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
