@@ -79,11 +79,11 @@ us-paycheck-calculator,US Paycheck Calculator,Indian & Global Tax/Salary,Estimat
 us-federal-income-tax-calculator,US Federal Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax by filing status and brackets,done
 uk-income-tax-calculator,UK Income Tax Calculator,Indian & Global Tax/Salary,Calculate UK income tax and National Insurance,done
 canada-income-tax-calculator,Canada Income Tax Calculator,Indian & Global Tax/Salary,Estimate federal income tax in Canada by bracket,done
-australia-tax-calculator,Australia Tax Calculator,Indian & Global Tax/Salary,Calculate Australian income tax and Medicare levy,pending
-self-employment-tax-calculator,Self Employment Tax Calculator,Indian & Global Tax/Salary,Estimate US self employment tax for freelancers,pending
-freelancer-rate-calculator,Freelancer Rate Calculator,Indian & Global Tax/Salary,Work out the hourly rate you need to hit your income goal,pending
-tip-calculator,Tip Calculator,Indian & Global Tax/Salary,Calculate tip and split the bill between people,pending
-currency-converter-offline,Currency Converter,Indian & Global Tax/Salary,Convert amounts between currencies using manually entered rates,pending
+australia-tax-calculator,Australia Tax Calculator,Indian & Global Tax/Salary,Calculate Australian income tax and Medicare levy,done
+self-employment-tax-calculator,Self Employment Tax Calculator,Indian & Global Tax/Salary,Estimate US self employment tax for freelancers,done
+freelancer-rate-calculator,Freelancer Rate Calculator,Indian & Global Tax/Salary,Work out the hourly rate you need to hit your income goal,done
+tip-calculator,Tip Calculator,Indian & Global Tax/Salary,Calculate tip and split the bill between people,done
+currency-converter-offline,Currency Converter,Indian & Global Tax/Salary,Convert amounts between currencies using manually entered rates,done
 cgpa-to-percentage-calculator,CGPA to Percentage Calculator,Student & Exam Calculators,Convert CGPA to percentage using CBSE and university formulas,pending
 percentage-to-cgpa-calculator,Percentage to CGPA Calculator,Student & Exam Calculators,Convert marks percentage to CGPA on a 10 point scale,pending
 sgpa-calculator,SGPA Calculator,Student & Exam Calculators,Calculate semester grade point average from credits and grades,pending
