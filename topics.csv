@@ -84,11 +84,11 @@ self-employment-tax-calculator,Self Employment Tax Calculator,Indian & Global Ta
 freelancer-rate-calculator,Freelancer Rate Calculator,Indian & Global Tax/Salary,Work out the hourly rate you need to hit your income goal,done
 tip-calculator,Tip Calculator,Indian & Global Tax/Salary,Calculate tip and split the bill between people,done
 currency-converter-offline,Currency Converter,Indian & Global Tax/Salary,Convert amounts between currencies using manually entered rates,done
-cgpa-to-percentage-calculator,CGPA to Percentage Calculator,Student & Exam Calculators,Convert CGPA to percentage using CBSE and university formulas,pending
-percentage-to-cgpa-calculator,Percentage to CGPA Calculator,Student & Exam Calculators,Convert marks percentage to CGPA on a 10 point scale,pending
-sgpa-calculator,SGPA Calculator,Student & Exam Calculators,Calculate semester grade point average from credits and grades,pending
-cgpa-calculator,CGPA Calculator,Student & Exam Calculators,Calculate cumulative grade point average across semesters,pending
-gpa-calculator,GPA Calculator,Student & Exam Calculators,Calculate GPA on a 4.0 scale from courses and credit hours,pending
+cgpa-to-percentage-calculator,CGPA to Percentage Calculator,Student & Exam Calculators,Convert CGPA to percentage using CBSE and university formulas,done
+percentage-to-cgpa-calculator,Percentage to CGPA Calculator,Student & Exam Calculators,Convert marks percentage to CGPA on a 10 point scale,done
+sgpa-calculator,SGPA Calculator,Student & Exam Calculators,Calculate semester grade point average from credits and grades,done
+cgpa-calculator,CGPA Calculator,Student & Exam Calculators,Calculate cumulative grade point average across semesters,done
+gpa-calculator,GPA Calculator,Student & Exam Calculators,Calculate GPA on a 4.0 scale from courses and credit hours,done
 weighted-gpa-calculator,Weighted GPA Calculator,Student & Exam Calculators,Calculate weighted GPA with honors and AP course weighting,pending
 college-gpa-calculator,College GPA Calculator,Student & Exam Calculators,Track semester and cumulative college GPA,pending
 high-school-gpa-calculator,High School GPA Calculator,Student & Exam Calculators,Compute weighted and unweighted high school GPA,pending

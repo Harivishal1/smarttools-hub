@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPA Calculator | CalcBox</title>
+  <meta name="description" content="Calculate GPA on a 4.0 scale from courses and credit hours" />
+  <link rel="canonical" href="https://vercel.appgpa-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="GPA Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate GPA on a 4.0 scale from courses and credit hours" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>GPA Calculator</h1>
+    <p style="color: var(--muted);">Calculate GPA on a 4.0 scale from courses and credit hours</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPA Calculator</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f7f9fc; color: #333333; margin: 0; padding: 20px;">
+    <div style="max-width: 600px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="color: #0066cc; text-align: center;">GPA Calculator</h1>
+        <p style="text-align: center; color: #555555;">Calculate your Grade Point Average (GPA) easily on a 4.0 scale.</p>
+        
+        <div id="course-list" style="margin-bottom: 20px;">
+            <div class="course-row" style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
+                <div style="flex: 2;">
+                    <label style="display: block; font-size: 12px; margin-bottom: 2px;">Course Name</label>
+                    <input type="text" placeholder="e.g., Math 101" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="display: block; font-size: 12px; margin-bottom: 2px;">Credits</label>
+                    <input type="number" class="credits" min="0" step="0.5" value="3" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="display: block; font-size: 12px; margin-bottom: 2px;">Grade</label>
+                    <select class="grade" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                        <option value="4.0">A</option>
+                        <option value="3.7">A-</option>
+                        <option value="3.3">B+</option>
+                        <option value="3.0">B</option>
+                        <option value="2.7">B-</option>
+                        <option value="2.3">C+</option>
+                        <option value="2.0">C</option>
+                        <option value="1.7">C-</option>
+                        <option value="1.3">D+</option>
+                        <option value="1.0">D</option>
+                        <option value="0.0">F</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button type="button" onclick="addCourse()" style="background-color: #0066cc; color: #ffffff; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer;">Add Course</button>
+            <button type="button" onclick="calculateGPA()" style="background-color: #28a745; color: #ffffff; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer;">Calculate GPA</button>
+        </div>
+
+        <div class="result-box" id="result" style="background-color: #eef2f7; padding: 15px; border-radius: 4px; text-align: center; font-size: 18px; font-weight: bold; color: #0066cc;">
+            Your GPA: 0.00
+        </div>
+    </div>
+
+    <script>
+        function addCourse() {
+            const container = document.getElementById('course-list');
+            const row = document.createElement('div');
+            row.className = 'course-row';
+            row.style.cssText = 'display: flex; gap: 10px; margin-bottom: 10px; align-items: center;';
+            row.innerHTML = `
+                <div style="flex: 2;">
+                    <input type="text" placeholder="Course Name" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="flex: 1;">
+                    <input type="number" class="credits" min="0" step="0.5" value="3" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="flex: 1;">
+                    <select class="grade" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+                        <option value="4.0">A</option>
+                        <option value="3.7">A-</option>
+                        <option value="3.3">B+</option>
+                        <option value="3.0">B</option>
+                        <option value="2.7">B-</option>
+                        <option value="2.3">C+</option>
+                        <option value="2.0">C</option>
+                        <option value="1.7">C-</option>
+                        <option value="1.3">D+</option>
+                        <option value="1.0">D</option>
+                        <option value="0.0">F</option>
+                    </select>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function calculateGPA() {
+            const rows = document.querySelectorAll('.course-row');
+            let totalQualityPoints = 0;
+            let totalCredits = 0;
+
+            rows.forEach(row => {
+                const creditsInput = row.querySelector('.credits');
+                const gradeSelect = row.querySelector('.grade');
+                
+                const credits = parseFloat(creditsInput.value) || 0;
+                const gradeValue = parseFloat(gradeSelect.value) || 0;
+
+                totalQualityPoints += credits * gradeValue;
+                totalCredits += credits;
+            });
+
+            const resultDiv = document.getElementById('result');
+            if (totalCredits === 0) {
+                resultDiv.innerText = 'Your GPA: 0.00';
+            } else {
+                const gpa = totalQualityPoints / totalCredits;
+                resultDiv.innerText = `Your GPA: ${gpa.toFixed(2)}`;
+            }
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Your GPA Calculator</h2><p>Our GPA Calculator is an essential student tool designed to help you quickly and accurately calculate your Grade Point Average on a standard 4.0 scale. Whether you are planning your academic goals for the semester, checking your cumulative standing, or preparing for college applications, knowing how to compute your GPA is vital for academic success.</p><h3>How to Use the GPA Calculator</h3><ul><li>Enter your course names optionally to keep track of your subjects.</li><li>Input the credit hours assigned to each course (typically ranging from 1 to 4 credits).</li><li>Select the corresponding letter grade you earned or expect to earn.</li><li>Click the "Add Course" button to include additional subjects, then click "Calculate GPA" to view your results instantly.</li></ul><h3>Frequently Asked Questions</h3><p><strong>1. How is GPA calculated?</strong><br>GPA is calculated by multiplying the numerical value of each grade (e.g., A = 4.0, B = 3.0) by the course credit hours, summing those quality points up, and dividing the total by the total number of credit hours attempted.</p><p><strong>2. What is a standard 4.0 GPA scale?</strong><br>On a 4.0 scale, an 'A' grade translates to 4.0 points, 'B' to 3.0 points, 'C' to 2.0 points, 'D' to 1.0 point, and 'F' yields 0 points. Pluses and minuses typically add or subtract 0.3 points.</p><p><strong>3. Can I use this tool for cumulative GPA?</strong><br>Yes! Simply input all past courses and their respective credits alongside your current semester courses to calculate your overall cumulative GPA.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="salary-to-hourly-calculator.html">Salary to Hourly Calculator</a>
+<a href="overtime-pay-calculator.html">Overtime Pay Calculator</a>
+<a href="salary-hike-calculator.html">Salary Hike Calculator</a>
+<a href="us-paycheck-calculator.html">US Paycheck Calculator</a>
+<a href="us-federal-income-tax-calculator.html">US Federal Income Tax Calculator</a>
+<a href="uk-income-tax-calculator.html">UK Income Tax Calculator</a>
+<a href="canada-income-tax-calculator.html">Canada Income Tax Calculator</a>
+<a href="australia-tax-calculator.html">Australia Tax Calculator</a>
+<a href="self-employment-tax-calculator.html">Self Employment Tax Calculator</a>
+<a href="freelancer-rate-calculator.html">Freelancer Rate Calculator</a>
+<a href="tip-calculator.html">Tip Calculator</a>
+<a href="currency-converter-offline.html">Currency Converter</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
