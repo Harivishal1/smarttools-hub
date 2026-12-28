@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade Calculator | CalcBox</title>
+  <meta name="description" content="Calculate your current course grade from assignment scores" />
+  <link rel="canonical" href="https://vercel.appgrade-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Grade Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate your current course grade from assignment scores" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Grade Calculator</h1>
+    <p style="color: var(--muted);">Calculate your current course grade from assignment scores</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333333; margin: 0; padding: 20px;">
+    <div style="max-width: 600px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <h1 style="color: #0066cc; margin-top: 0; text-align: center;">Grade Calculator</h1>
+        <p style="text-align: center; color: #555555;">Add your graded assignments and weight categories to calculate your current overall grade.</p>
+        
+        <div id="assignment-list" style="margin-bottom: 20px;">
+            <div class="assignment-row" style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
+                <input type="text" placeholder="Assignment Name" style="flex: 2; padding: 10px; border: 1px solid #cccccc; border-radius: 4px;" class="name-input">
+                <input type="number" placeholder="Score Earned" style="flex: 1; padding: 10px; border: 1px solid #cccccc; border-radius: 4px;" class="score-input" min="0">
+                <input type="number" placeholder="Total Possible" style="flex: 1; padding: 10px; border: 1px solid #cccccc; border-radius: 4px;" class="total-input" min="1">
+                <button type="button" onclick="removeRow(this)" style="padding: 10px 15px; background-color: #ff4d4d; color: white; border: none; border-radius: 4px; cursor: pointer;">X</button>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button type="button" onclick="addRow()" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">+ Add Assignment</button>
+            <button type="button" onclick="calculateGrade()" style="padding: 10px 20px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;">Calculate Grade</button>
+        </div>
+
+        <div class="result-box" id="result" style="padding: 20px; background-color: #e9ecef; border-radius: 4px; text-align: center; font-size: 1.2em; font-weight: bold;">
+            Enter your assignments to calculate your grade.
+        </div>
+    </div>
+
+    <script>
+        function addRow() {
+            const container = document.getElementById('assignment-list');
+            const row = document.createElement('div');
+            row.className = 'assignment-row';
+            row.style.cssText = 'display: flex; gap: 10px; margin-bottom: 10px; align-items: center;';
+            row.innerHTML = `
+                <input type="text" placeholder="Assignment Name" style="flex: 2; padding: 10px; border: 1px solid #cccccc; border-radius: 4px;" class="name-input">
+                <input type="number" placeholder="Score Earned" style="flex: 1; padding: 10px; border: 1px solid #cccccc; border-radius: 4px;" class="score-input" min="0">
+                <input type="number" placeholder="Total Possible" style="flex: 1; padding: 10px; border: 1px solid #cccccc; border-radius: 4px;" class="total-input" min="1">
+                <button type="button" onclick="removeRow(this)" style="padding: 10px 15px; background-color: #ff4d4d; color: white; border: none; border-radius: 4px; cursor: pointer;">X</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeRow(button) {
+            const rows = document.getElementsByClassName('assignment-row');
+            if (rows.length > 1) {
+                button.parentElement.remove();
+            } else {
+                alert('You must keep at least one assignment row.');
+            }
+        }
+
+        function calculateGrade() {
+            const scores = document.getElementsByClassName('score-input');
+            const totals = document.getElementsByClassName('total-input');
+            let totalEarned = 0;
+            let totalPossible = 0;
+            let hasError = false;
+
+            for (let i = 0; i < scores.length; i++) {
+                const scoreVal = parseFloat(scores[i].value);
+                const totalVal = parseFloat(totals[i].value);
+
+                if (isNaN(scoreVal) || isNaN(totalVal)) {
+                    continue;
+                }
+
+                if (totalVal <= 0) {
+                    hasError = true;
+                    break;
+                }
+
+                totalEarned += scoreVal;
+                totalPossible += totalVal;
+            }
+
+            const resultBox = document.getElementById('result');
+
+            if (hasError) {
+                resultBox.innerHTML = 'Please ensure all total possible scores are greater than zero.';
+                return;
+            }
+
+            if (totalPossible === 0) {
+                resultBox.innerHTML = 'Please enter valid scores to calculate your grade.';
+                return;
+            }
+
+            const percentage = (totalEarned / totalPossible) * 100;
+            let letterGrade = 'F';
+
+            if (percentage >= 90) letterGrade = 'A';
+            else if (percentage >= 80) letterGrade = 'B';
+            else if (percentage >= 70) letterGrade = 'C';
+            else if (percentage >= 60) letterGrade = 'D';
+
+            resultBox.innerHTML = `Current Grade: ${percentage.toFixed(2)}% (${letterGrade})`;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Master Your Academic Standing with Our Free Grade Calculator</h2><p>Keeping track of your academic performance is essential for student success. Whether you are in middle school, high school, or college, understanding your standing allows you to identify areas for improvement before finals week approaches. Our user-friendly Grade Calculator helps you effortlessly compute your current course grade based on assignment scores and total possible points.</p><h2>How to Use the Grade Calculator</h2><ul><li><strong>Enter Assignment Names:</strong> Clearly label each assignment, quiz, or test to keep your calculation organized.</li><li><strong>Input Earned Scores:</strong> Type in the points you successfully achieved on each completed task.</li><li><strong>Input Total Possible Points:</strong> Enter the maximum possible score for each corresponding assignment.</li><li><strong>Add More Rows:</strong> Click the "+ Add Assignment" button to include as many entries as you need.</li><li><strong>Calculate:</strong> Click "Calculate Grade" to instantly view your aggregate percentage and corresponding letter grade.</li></ul><h2>Frequently Asked Questions</h2><h3>1. How is my final percentage calculated?</h3><p>Your overall percentage is determined by dividing the sum of all points you have earned by the sum of all total possible points, then multiplying the result by 100.</p><h3>2. Can I use this tool for weighted grading systems?</h3><p>This specific calculator computes a straight point-based average. If your class uses heavily weighted categories like exams versus homework, ensure you calculate each category proportionally.</p><h3>3. What letter grade scale is used?</h3><p>The standard grading scale applies: 90% and above is an A, 80% to 89% is a B, 70% to 79% is a C, 60% to 69% is a D, and anything below 60% is an F.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="tip-calculator.html">Tip Calculator</a>
+<a href="currency-converter-offline.html">Currency Converter</a>
+<a href="cgpa-to-percentage-calculator.html">CGPA to Percentage Calculator</a>
+<a href="percentage-to-cgpa-calculator.html">Percentage to CGPA Calculator</a>
+<a href="sgpa-calculator.html">SGPA Calculator</a>
+<a href="cgpa-calculator.html">CGPA Calculator</a>
+<a href="gpa-calculator.html">GPA Calculator</a>
+<a href="weighted-gpa-calculator.html">Weighted GPA Calculator</a>
+<a href="college-gpa-calculator.html">College GPA Calculator</a>
+<a href="high-school-gpa-calculator.html">High School GPA Calculator</a>
+<a href="percentage-calculator.html">Percentage Calculator</a>
+<a href="marks-percentage-calculator.html">Marks Percentage Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Grade Calculator | CalcBox</title>
+  <meta name="description" content="Find the score needed on the final exam to reach a target grade" />
+  <link rel="canonical" href="https://vercel.appfinal-grade-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Final Grade Calculator | CalcBox" />
+  <meta property="og:description" content="Find the score needed on the final exam to reach a target grade" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Final Grade Calculator</h1>
+    <p style="color: var(--muted);">Find the score needed on the final exam to reach a target grade</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Grade Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light text-dark">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h1 class="h3 mb-4 text-center text-primary">Final Grade Calculator</h1>
+                        
+                        <form id="gradeForm">
+                            <div class="mb-3">
+                                <label for="currentGrade" class="form-label fw-bold">Current Grade (%)</label>
+                                <input type="number" class="form-control" id="currentGrade" placeholder="e.g., 85" step="0.01" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="targetGrade" class="form-label fw-bold">Target Grade (%)</label>
+                                <input type="number" class="form-control" id="targetGrade" placeholder="e.g., 90" step="0.01" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="finalWeight" class="form-label fw-bold">Final Exam Weight (%)</label>
+                                <input type="number" class="form-control" id="finalWeight" placeholder="e.g., 30" step="0.01" required>
+                            </div>
+
+                            <button type="button" onclick="calculateGrade()" class="btn btn-primary w-100 py-2 fw-bold">Calculate Required Score</button>
+                        </form>
+
+                        <div class="mt-4">
+                            <div class="result-box" id="result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateGrade() {
+            const current = parseFloat(document.getElementById('currentGrade').value);
+            const target = parseFloat(document.getElementById('targetGrade').value);
+            const weight = parseFloat(document.getElementById('finalWeight').value);
+            const resultDiv = document.getElementById('result');
+
+            if (isNaN(current) || isNaN(target) || isNaN(weight)) {
+                resultDiv.innerHTML = '<div class="alert alert-danger" role="alert">Please fill in all fields with valid numbers.</div>';
+                return;
+            }
+
+            if (weight <= 0 || weight > 100) {
+                resultDiv.innerHTML = '<div class="alert alert-danger" role="alert">Final exam weight must be between 1 and 100.</div>';
+                return;
+            }
+
+            const weightDecimal = weight / 100;
+            const requiredScore = (target - (current * (1 - weightDecimal))) / weightDecimal;
+
+            let alertClass = 'alert-success';
+            let message = `You need to score <strong>${requiredScore.toFixed(2)}%</strong> on your final exam to achieve your target grade of ${target}%.`;
+
+            if (requiredScore > 100) {
+                alertClass = 'alert-warning';
+                message = `You need <strong>${requiredScore.toFixed(2)}%</strong> on the final exam. Since this is over 100%, it may be mathematically impossible without extra credit.`;
+            } else if (requiredScore < 0) {
+                alertClass = 'alert-info';
+                message = `You already secured your target grade! Even with a 0% on the final, you will pass.`;
+            }
+
+            resultDiv.innerHTML = `<div class="alert ${alertClass} text-center" role="alert">${message}</div>`;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+    <h2>Master Your Semester with the Final Grade Calculator</h2>
+    <p>As the semester winds down, the final exam often stands between you and your desired GPA. Knowing exactly what score you need on your upcoming test removes the guesswork and allows you to study strategically. Whether you are aiming to secure an A, maintain a B, or simply pass the class, our Final Grade Calculator delivers precise mathematical insights in seconds.</p>
+    
+    <h3>How to Calculate Your Required Final Exam Score</h3>
+    <ul>
+        <li><strong>Enter your current grade:</strong> Input your overall percentage in the course before taking the final.</li>
+        <li><strong>Set your target grade:</strong> Type the final grade percentage you want to achieve for the entire class.</li>
+        <li><strong>Input the exam weight:</strong> Check your course syllabus to find out what percentage of your final grade the exam accounts for.</li>
+        <li><strong>Review your result:</strong> Click calculate to see the exact percentage required on the test.</li>
+    </ul>
+
+    <h3>Frequently Asked Questions</h3>
+    <h4>What if the calculator says I need over 100%?</h4>
+    <p>If the required score exceeds 100%, it means your target grade is mathematically impossible based on your current standing, unless your professor offers extra credit opportunities.</p>
+    
+    <h4>Does this tool work if my classes use a point system instead of percentages?</h4>
+    <p>You can easily convert your points to a percentage before entering them. Simply divide your current earned points by the total possible points up to this point, then multiply by 100.</p>
+    
+    <h4>How can I improve my chances if my required score is too high?</h4>
+    <p>Speak with your instructor about extra credit assignments, form study groups, review past exams, and focus heavily on the topics carrying the most weight on the final test blueprint.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="tip-calculator.html">Tip Calculator</a>
+<a href="currency-converter-offline.html">Currency Converter</a>
+<a href="cgpa-to-percentage-calculator.html">CGPA to Percentage Calculator</a>
+<a href="percentage-to-cgpa-calculator.html">Percentage to CGPA Calculator</a>
+<a href="sgpa-calculator.html">SGPA Calculator</a>
+<a href="cgpa-calculator.html">CGPA Calculator</a>
+<a href="gpa-calculator.html">GPA Calculator</a>
+<a href="weighted-gpa-calculator.html">Weighted GPA Calculator</a>
+<a href="college-gpa-calculator.html">College GPA Calculator</a>
+<a href="high-school-gpa-calculator.html">High School GPA Calculator</a>
+<a href="percentage-calculator.html">Percentage Calculator</a>
+<a href="marks-percentage-calculator.html">Marks Percentage Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

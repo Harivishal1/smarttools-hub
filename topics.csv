@@ -94,11 +94,11 @@ college-gpa-calculator,College GPA Calculator,Student & Exam Calculators,Track s
 high-school-gpa-calculator,High School GPA Calculator,Student & Exam Calculators,Compute weighted and unweighted high school GPA,done
 percentage-calculator,Percentage Calculator,Student & Exam Calculators,Solve any percentage problem including percent of and percent change,done
 marks-percentage-calculator,Marks Percentage Calculator,Student & Exam Calculators,Calculate percentage from obtained and total marks,done
-average-marks-calculator,Average Marks Calculator,Student & Exam Calculators,Find the average of marks across multiple subjects,pending
-grade-calculator,Grade Calculator,Student & Exam Calculators,Calculate your current course grade from assignment scores,pending
-final-grade-calculator,Final Grade Calculator,Student & Exam Calculators,Find the score needed on the final exam to reach a target grade,pending
-attendance-calculator,Attendance Percentage Calculator,Student & Exam Calculators,Calculate attendance percentage and classes needed for 75 percent,pending
-bunk-calculator,Bunk Calculator,Student & Exam Calculators,Find how many classes you can skip while keeping required attendance,pending
+average-marks-calculator,Average Marks Calculator,Student & Exam Calculators,Find the average of marks across multiple subjects,done
+grade-calculator,Grade Calculator,Student & Exam Calculators,Calculate your current course grade from assignment scores,done
+final-grade-calculator,Final Grade Calculator,Student & Exam Calculators,Find the score needed on the final exam to reach a target grade,done
+attendance-calculator,Attendance Percentage Calculator,Student & Exam Calculators,Calculate attendance percentage and classes needed for 75 percent,done
+bunk-calculator,Bunk Calculator,Student & Exam Calculators,Find how many classes you can skip while keeping required attendance,done
 jee-main-percentile-calculator,JEE Main Percentile Calculator,Student & Exam Calculators,Estimate JEE Main percentile from your raw score,pending
 neet-score-calculator,NEET Score Calculator,Student & Exam Calculators,Calculate NEET marks with correct and incorrect answer scoring,pending
 cat-percentile-calculator,CAT Percentile Calculator,Student & Exam Calculators,Estimate CAT percentile from expected score,pending

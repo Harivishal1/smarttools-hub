@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Average Marks Calculator | CalcBox</title>
+  <meta name="description" content="Find the average of marks across multiple subjects" />
+  <link rel="canonical" href="https://vercel.appaverage-marks-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Average Marks Calculator | CalcBox" />
+  <meta property="og:description" content="Find the average of marks across multiple subjects" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Average Marks Calculator</h1>
+    <p style="color: var(--muted);">Find the average of marks across multiple subjects</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Average Marks Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+        <h1 class="text-2xl font-bold text-gray-900 mb-2 text-center">Average Marks Calculator</h1>
+        <p class="text-sm text-gray-600 mb-6 text-center">Enter your marks for each subject to calculate the overall average and percentage.</p>
+        
+        <div id="subjects-container" class="space-y-4 mb-4">
+            <div class="flex gap-2 subject-row">
+                <input type="text" placeholder="Subject Name" class="subject-name flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="number" placeholder="Marks Obtained" class="subject-marks w-32 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="number" placeholder="Max Marks" value="100" class="subject-max w-28 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="flex gap-2 subject-row">
+                <input type="text" placeholder="Subject Name" class="subject-name flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="number" placeholder="Marks Obtained" class="subject-marks w-32 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="number" placeholder="Max Marks" value="100" class="subject-max w-28 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+        </div>
+
+        <div class="flex gap-2 mb-6">
+            <button type="button" onclick="addSubjectRow()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg text-sm transition-colors cursor-pointer">+ Add Subject</button>
+            <button type="button" onclick="calculateAverage()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg text-sm transition-colors cursor-pointer">Calculate Average</button>
+        </div>
+
+        <div class="result-box" id="result"></div>
+    </div>
+
+    <script>
+        function addSubjectRow() {
+            const container = document.getElementById('subjects-container');
+            const row = document.createElement('div');
+            row.className = 'flex gap-2 subject-row';
+            row.innerHTML = `
+                <input type="text" placeholder="Subject Name" class="subject-name flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="number" placeholder="Marks Obtained" class="subject-marks w-32 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="number" placeholder="Max Marks" value="100" class="subject-max w-28 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            `;
+            container.appendChild(row);
+        }
+
+        function calculateAverage() {
+            const rows = document.querySelectorAll('.subject-row');
+            let totalObtained = 0;
+            let totalMax = 0;
+            let count = 0;
+
+            rows.forEach(row => {
+                const marksInput = row.querySelector('.subject-marks').value;
+                const maxInput = row.querySelector('.subject-max').value;
+
+                if (marksInput !== '' && maxInput !== '') {
+                    totalObtained += parseFloat(marksInput);
+                    totalMax += parseFloat(maxInput);
+                    count++;
+                }
+            });
+
+            const resultDiv = document.getElementById('result');
+
+            if (count === 0 || totalMax === 0) {
+                resultDiv.innerHTML = `<div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm text-center">Please enter valid marks for at least one subject.</div>`;
+                return;
+            }
+
+            const averageMarks = (totalObtained / count).toFixed(2);
+            const percentage = ((totalObtained / totalMax) * 100).toFixed(2);
+
+            resultDiv.innerHTML = `
+                <div class="p-4 bg-blue-50 border border-blue-200 text-blue-900 rounded-lg text-sm space-y-2">
+                    <div class="flex justify-between"><span>Total Marks:</span> <span class="font-semibold">${totalObtained} / ${totalMax}</span></div>
+                    <div class="flex justify-between"><span>Average Marks per Subject:</span> <span class="font-semibold">${averageMarks}</span></div>
+                    <div class="flex justify-between"><span>Overall Percentage:</span> <span class="font-semibold">${percentage}%</span></div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div><h2>Master Your Academic Performance with the Average Marks Calculator</h2><p>Tracking academic progress is essential for students striving for excellence. Whether you are preparing for final examinations, midterms, or university semesters, knowing how to accurately calculate your average marks helps you understand your academic standing and set realistic improvement goals.</p><p>Our intuitive Average Marks Calculator allows you to instantly input your scores across multiple subjects, specify individual maximum marks, and evaluate your performance in seconds. Say goodbye to manual arithmetic and potential calculation errors!</p><h3>Why Calculate Your Average Marks?</h3><ul><li><strong>Performance Tracking:</strong> Monitor your overall academic progress across different grading periods.</li><li><strong>Identify Strengths and Weaknesses:</strong> Easily spot which subjects require more focus and study time.</li><li><strong>Percentage Conversion:</strong> Automatically compute your cumulative percentage alongside your raw average.</li><li><strong>Flexibility:</strong> Accommodates varying maximum scores for different tests and assignments.</li></ul><h3>Frequently Asked Questions</h3><h4>1. How is the subject average calculated?</h4><p>The average marks are calculated by taking the sum of all marks obtained across the entered subjects and dividing that total by the number of subjects.</p><h4>2. Can I include subjects with different maximum marks?</h4><p>Yes! Our calculator accounts for varying maximum scores, allowing you to compute an accurate percentage even if different assessments are graded out of different totals (e.g., out of 50, 100, or 75).</p><h4>3. Is this tool free to use?</h4><p>Completely free, client-side, and privacy-focused. Your personal academic data never leaves your browser.</p></div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="tip-calculator.html">Tip Calculator</a>
+<a href="currency-converter-offline.html">Currency Converter</a>
+<a href="cgpa-to-percentage-calculator.html">CGPA to Percentage Calculator</a>
+<a href="percentage-to-cgpa-calculator.html">Percentage to CGPA Calculator</a>
+<a href="sgpa-calculator.html">SGPA Calculator</a>
+<a href="cgpa-calculator.html">CGPA Calculator</a>
+<a href="gpa-calculator.html">GPA Calculator</a>
+<a href="weighted-gpa-calculator.html">Weighted GPA Calculator</a>
+<a href="college-gpa-calculator.html">College GPA Calculator</a>
+<a href="high-school-gpa-calculator.html">High School GPA Calculator</a>
+<a href="percentage-calculator.html">Percentage Calculator</a>
+<a href="marks-percentage-calculator.html">Marks Percentage Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
