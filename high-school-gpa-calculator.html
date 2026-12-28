@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High School GPA Calculator | CalcBox</title>
+  <meta name="description" content="Compute weighted and unweighted high school GPA" />
+  <link rel="canonical" href="https://vercel.apphigh-school-gpa-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="High School GPA Calculator | CalcBox" />
+  <meta property="og:description" content="Compute weighted and unweighted high school GPA" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>High School GPA Calculator</h1>
+    <p style="color: var(--muted);">Compute weighted and unweighted high school GPA</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School GPA Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"></script>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+    <div class="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg mt-10 border border-gray-200">
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">High School GPA Calculator</h1>
+        <p class="text-center text-gray-600 mb-8">Calculate both your unweighted and weighted GPA easily by adding your classes below.</p>
+        
+        <div id="course-list" class="space-y-4 mb-6">
+            <div class="course-row grid grid-cols-1 md:grid-cols-4 gap-4 items-center bg-gray-50 p-4 rounded-md border border-gray-200">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Course Name</label>
+                    <input type="text" class="course-name w-full p-2 border border-gray-300 rounded-md" placeholder="e.g., Math">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Grade</label>
+                    <select class="course-grade w-full p-2 border border-gray-300 rounded-md">
+                        <option value="4.0">A</option>
+                        <option value="3.0">B</option>
+                        <option value="2.0">C</option>
+                        <option value="1.0">D</option>
+                        <option value="0.0">F</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Course Type</label>
+                    <select class="course-type w-full p-2 border border-gray-300 rounded-md">
+                        <option value="regular">Regular / Honors</option>
+                        <option value="ap">AP / IB / Dual Enrollment</option>
+                    </select>
+                </div>
+                <div class="flex items-end h-full pt-6 md:pt-0">
+                    <button type="button" onclick="removeRow(this)" class="w-full bg-red-100 text-red-600 hover:bg-red-200 p-2 rounded-md font-semibold transition">Remove</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 mb-8">
+            <button type="button" onclick="addRow()" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-md transition">Add Course</button>
+            <button type="button" onclick="calculateGPA()" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded-md transition">Calculate GPA</button>
+        </div>
+
+        <div class="result-box" id="result">
+            <div class="p-6 bg-gray-50 border border-gray-200 rounded-lg text-center">
+                <h2 class="text-xl font-semibold text-gray-700 mb-2">Your Results</h2>
+                <p class="text-gray-500">Add your courses and click calculate to see your GPA.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addRow() {
+            const container = document.getElementById('course-list');
+            const newRow = document.createElement('div');
+            newRow.className = 'course-row grid grid-cols-1 md:grid-cols-4 gap-4 items-center bg-gray-50 p-4 rounded-md border border-gray-200';
+            newRow.innerHTML = `
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Course Name</label>
+                    <input type="text" class="course-name w-full p-2 border border-gray-300 rounded-md" placeholder="e.g., Science">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Grade</label>
+                    <select class="course-grade w-full p-2 border border-gray-300 rounded-md">
+                        <option value="4.0">A</option>
+                        <option value="3.0">B</option>
+                        <option value="2.0">C</option>
+                        <option value="1.0">D</option>
+                        <option value="0.0">F</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Course Type</label>
+                    <select class="course-type w-full p-2 border border-gray-300 rounded-md">
+                        <option value="regular">Regular / Honors</option>
+                        <option value="ap">AP / IB / Dual Enrollment</option>
+                    </select>
+                </div>
+                <div class="flex items-end h-full pt-6 md:pt-0">
+                    <button type="button" onclick="removeRow(this)" class="w-full bg-red-100 text-red-600 hover:bg-red-200 p-2 rounded-md font-semibold transition">Remove</button>
+                </div>
+            `;
+            container.appendChild(newRow);
+        }
+
+        function removeRow(button) {
+            const rows = document.querySelectorAll('.course-row');
+            if (rows.length > 1) {
+                button.closest('.course-row').remove();
+            } else {
+                alert('You must have at least one course.');
+            }
+        }
+
+        function calculateGPA() {
+            const rows = document.querySelectorAll('.course-row');
+            let totalUnweightedPoints = 0;
+            let totalWeightedPoints = 0;
+            let courseCount = rows.length;
+
+            rows.forEach(row => {
+                const grade = parseFloat(row.querySelector('.course-grade').value);
+                const type = row.querySelector('.course-type').value;
+
+                totalUnweightedPoints += grade;
+                
+                let weightedGrade = grade;
+                if (type === 'ap' && grade > 0) {
+                    weightedGrade += 1.0;
+                }
+                totalWeightedPoints += weightedGrade;
+            });
+
+            const unweightedGPA = (totalUnweightedPoints / courseCount).toFixed(2);
+            const weightedGPA = (totalWeightedPoints / courseCount).toFixed(2);
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div class="p-6 bg-blue-50 border border-blue-200 rounded-lg text-center">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-4">Your GPA Results</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-md border border-blue-100 shadow-sm">
+                            <p class="text-sm text-gray-600 font-medium">Unweighted GPA</p>
+                            <p class="text-3xl font-extrabold text-blue-600">${unweightedGPA}</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-md border border-blue-100 shadow-sm">
+                            <p class="text-sm text-gray-600 font-medium">Weighted GPA</p>
+                            <p class="text-3xl font-extrabold text-green-600">${weightedGPA}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+    <h2>Understanding Your High School GPA</h2>
+    <p>Your Grade Point Average (GPA) is a crucial metric used by colleges, universities, and scholarship committees to evaluate your academic performance. High schools typically use two different scales to measure your success: the unweighted GPA and the weighted GPA. Utilizing our High School GPA Calculator allows you to quickly determine both values to see how advanced courses impact your overall academic standing.</p>
+    
+    <h2>Unweighted vs. Weighted GPA</h2>
+    <ul>
+        <li><strong>Unweighted GPA:</strong> Measures your performance on a standard 4.0 scale, regardless of course difficulty. An 'A' is always worth 4.0 points, a 'B' is 3.0, and so on.</li>
+        <li><strong>Weighted GPA:</strong> Takes course rigor into account by giving extra weight to advanced classes like Advanced Placement (AP), International Baccalaureate (IB), or Dual Enrollment courses, often pushing the scale beyond 4.0.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>What is a good high school GPA?</h3>
+    <p>A 'good' GPA depends on your personal goals and the colleges you plan to apply to. Generally, a 3.0 (B average) is considered good, while highly competitive universities often look for weighted GPAs well above 4.0.</p>
+
+    <h3>Do colleges prefer unweighted or weighted GPA?</h3>
+    <p>Admissions officers usually look at both. The unweighted GPA provides a standardized baseline, while the weighted GPA shows that you challenged yourself with rigorous coursework.</p>
+
+    <h3>How do I calculate my GPA using this tool?</h3>
+    <p>Simply enter each of your course names, select your letter grade, and choose whether the course is a regular/honors class or an advanced AP/IB/Dual Enrollment class. Click "Calculate GPA" to instantly view your results.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="uk-income-tax-calculator.html">UK Income Tax Calculator</a>
+<a href="canada-income-tax-calculator.html">Canada Income Tax Calculator</a>
+<a href="australia-tax-calculator.html">Australia Tax Calculator</a>
+<a href="self-employment-tax-calculator.html">Self Employment Tax Calculator</a>
+<a href="freelancer-rate-calculator.html">Freelancer Rate Calculator</a>
+<a href="tip-calculator.html">Tip Calculator</a>
+<a href="currency-converter-offline.html">Currency Converter</a>
+<a href="cgpa-to-percentage-calculator.html">CGPA to Percentage Calculator</a>
+<a href="percentage-to-cgpa-calculator.html">Percentage to CGPA Calculator</a>
+<a href="sgpa-calculator.html">SGPA Calculator</a>
+<a href="cgpa-calculator.html">CGPA Calculator</a>
+<a href="gpa-calculator.html">GPA Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -89,11 +89,11 @@ percentage-to-cgpa-calculator,Percentage to CGPA Calculator,Student & Exam Calcu
 sgpa-calculator,SGPA Calculator,Student & Exam Calculators,Calculate semester grade point average from credits and grades,done
 cgpa-calculator,CGPA Calculator,Student & Exam Calculators,Calculate cumulative grade point average across semesters,done
 gpa-calculator,GPA Calculator,Student & Exam Calculators,Calculate GPA on a 4.0 scale from courses and credit hours,done
-weighted-gpa-calculator,Weighted GPA Calculator,Student & Exam Calculators,Calculate weighted GPA with honors and AP course weighting,pending
-college-gpa-calculator,College GPA Calculator,Student & Exam Calculators,Track semester and cumulative college GPA,pending
-high-school-gpa-calculator,High School GPA Calculator,Student & Exam Calculators,Compute weighted and unweighted high school GPA,pending
-percentage-calculator,Percentage Calculator,Student & Exam Calculators,Solve any percentage problem including percent of and percent change,pending
-marks-percentage-calculator,Marks Percentage Calculator,Student & Exam Calculators,Calculate percentage from obtained and total marks,pending
+weighted-gpa-calculator,Weighted GPA Calculator,Student & Exam Calculators,Calculate weighted GPA with honors and AP course weighting,done
+college-gpa-calculator,College GPA Calculator,Student & Exam Calculators,Track semester and cumulative college GPA,done
+high-school-gpa-calculator,High School GPA Calculator,Student & Exam Calculators,Compute weighted and unweighted high school GPA,done
+percentage-calculator,Percentage Calculator,Student & Exam Calculators,Solve any percentage problem including percent of and percent change,done
+marks-percentage-calculator,Marks Percentage Calculator,Student & Exam Calculators,Calculate percentage from obtained and total marks,done
 average-marks-calculator,Average Marks Calculator,Student & Exam Calculators,Find the average of marks across multiple subjects,pending
 grade-calculator,Grade Calculator,Student & Exam Calculators,Calculate your current course grade from assignment scores,pending
 final-grade-calculator,Final Grade Calculator,Student & Exam Calculators,Find the score needed on the final exam to reach a target grade,pending
