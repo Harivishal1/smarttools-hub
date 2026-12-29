@@ -104,7 +104,7 @@ neet-score-calculator,NEET Score Calculator,Student & Exam Calculators,Calculate
 cat-percentile-calculator,CAT Percentile Calculator,Student & Exam Calculators,Estimate CAT percentile from expected score,done
 gate-score-calculator,GATE Score Calculator,Student & Exam Calculators,Calculate normalized GATE score from marks,done
 upsc-prelims-score-calculator,UPSC Prelims Score Calculator,Student & Exam Calculators,Calculate UPSC prelims marks with negative marking,done
-sat-score-calculator,SAT Score Calculator,Student & Exam Calculators,Estimate SAT scaled score from raw section scores,pending
+sat-score-calculator,SAT Score Calculator,Student & Exam Calculators,Estimate SAT scaled score from raw section scores,done
 ielts-band-score-calculator,IELTS Band Score Calculator,Student & Exam Calculators,Convert IELTS section scores to overall band score,pending
 toefl-score-calculator,TOEFL Score Calculator,Student & Exam Calculators,Add TOEFL section scores to get your total,pending
 negative-marking-calculator,Negative Marking Calculator,Student & Exam Calculators,Calculate exam score with negative marking per wrong answer,pending
