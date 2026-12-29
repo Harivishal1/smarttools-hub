@@ -99,11 +99,11 @@ grade-calculator,Grade Calculator,Student & Exam Calculators,Calculate your curr
 final-grade-calculator,Final Grade Calculator,Student & Exam Calculators,Find the score needed on the final exam to reach a target grade,done
 attendance-calculator,Attendance Percentage Calculator,Student & Exam Calculators,Calculate attendance percentage and classes needed for 75 percent,done
 bunk-calculator,Bunk Calculator,Student & Exam Calculators,Find how many classes you can skip while keeping required attendance,done
-jee-main-percentile-calculator,JEE Main Percentile Calculator,Student & Exam Calculators,Estimate JEE Main percentile from your raw score,pending
-neet-score-calculator,NEET Score Calculator,Student & Exam Calculators,Calculate NEET marks with correct and incorrect answer scoring,pending
-cat-percentile-calculator,CAT Percentile Calculator,Student & Exam Calculators,Estimate CAT percentile from expected score,pending
-gate-score-calculator,GATE Score Calculator,Student & Exam Calculators,Calculate normalized GATE score from marks,pending
-upsc-prelims-score-calculator,UPSC Prelims Score Calculator,Student & Exam Calculators,Calculate UPSC prelims marks with negative marking,pending
+jee-main-percentile-calculator,JEE Main Percentile Calculator,Student & Exam Calculators,Estimate JEE Main percentile from your raw score,done
+neet-score-calculator,NEET Score Calculator,Student & Exam Calculators,Calculate NEET marks with correct and incorrect answer scoring,done
+cat-percentile-calculator,CAT Percentile Calculator,Student & Exam Calculators,Estimate CAT percentile from expected score,done
+gate-score-calculator,GATE Score Calculator,Student & Exam Calculators,Calculate normalized GATE score from marks,done
+upsc-prelims-score-calculator,UPSC Prelims Score Calculator,Student & Exam Calculators,Calculate UPSC prelims marks with negative marking,done
 sat-score-calculator,SAT Score Calculator,Student & Exam Calculators,Estimate SAT scaled score from raw section scores,pending
 ielts-band-score-calculator,IELTS Band Score Calculator,Student & Exam Calculators,Convert IELTS section scores to overall band score,pending
 toefl-score-calculator,TOEFL Score Calculator,Student & Exam Calculators,Add TOEFL section scores to get your total,pending

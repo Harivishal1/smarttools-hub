@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Prelims Score Calculator | CalcBox</title>
+  <meta name="description" content="Calculate UPSC prelims marks with negative marking" />
+  <link rel="canonical" href="https://vercel.appupsc-prelims-score-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="UPSC Prelims Score Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate UPSC prelims marks with negative marking" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>UPSC Prelims Score Calculator</h1>
+    <p style="color: var(--muted);">Calculate UPSC prelims marks with negative marking</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC Prelims Score Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 sm:p-6">
+    <main class="max-w-xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <header class="mb-6">
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">UPSC Prelims Score Calculator</h1>
+            <p class="text-sm text-slate-600">Calculate your estimated Civil Services Examination (CSE) Prelims score for Paper 1 (GS) and Paper 2 (CSAT) adhering to official negative marking rules.</p>
+        </header>
+
+        <form id="calcForm" class="space-y-4">
+            <div>
+                <label for="paperType" class="block text-sm font-medium text-slate-700 mb-1">Select Paper Type</label>
+                <select id="paperType" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="gs1">Paper I - General Studies (Max Marks: 200, 100 Qs)</option>
+                    <option value="csat">Paper II - CSAT (Max Marks: 200, 80 Qs)</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="correctCount" class="block text-sm font-medium text-slate-700 mb-1">Correct Answers</label>
+                    <input type="number" id="correctCount" min="0" value="0" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                </div>
+                <div>
+                    <label for="incorrectCount" class="block text-sm font-medium text-slate-700 mb-1">Incorrect Answers</label>
+                    <input type="number" id="incorrectCount" min="0" value="0" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                </div>
+            </div>
+
+            <button type="button" onclick="calculateScore()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors text-sm">
+                Calculate Score
+            </button>
+        </form>
+
+        <div class="result-box mt-6" id="result">
+            <!-- Results will be injected here -->
+        </div>
+    </main>
+
+    <script>
+        function calculateScore() {
+            const paperType = document.getElementById('paperType').value;
+            const correct = parseInt(document.getElementById('correctCount').value) || 0;
+            const incorrect = parseInt(document.getElementById('incorrectCount').value) || 0;
+            const resultDiv = document.getElementById('result');
+
+            let totalQuestions, maxMarks, marksPerCorrect, negativeWeight;
+
+            if (paperType === 'gs1') {
+                totalQuestions = 100;
+                maxMarks = 200;
+                marksPerCorrect = 2.0;
+                negativeWeight = 1 / 3; // 1/3rd of the assigned mark (0.666 per incorrect)
+            } else {
+                totalQuestions = 80;
+                maxMarks = 200;
+                marksPerCorrect = 2.5;
+                negativeWeight = 1 / 3; // 1/3rd of the assigned mark (0.833 per incorrect)
+            }
+
+            if ((correct + incorrect) > totalQuestions) {
+                resultDiv.innerHTML = `<div class="p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-sm">Error: The sum of correct and incorrect answers cannot exceed total questions (${totalQuestions}).</div>`;
+                return;
+            }
+
+            const positiveScore = correct * marksPerCorrect;
+            const negativeScore = incorrect * (marksPerCorrect * negativeWeight);
+            const finalScore = Math.max(0, positiveScore - negativeScore);
+            const attempted = correct + incorrect;
+            const unattempted = totalQuestions - attempted;
+
+            resultDiv.innerHTML = `
+                <div class="p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+                    <h2 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2">Calculation Summary</h2>
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <span class="text-slate-600">Total Attempted:</span>
+                        <span class="font-medium text-slate-900 text-right">${attempted} / ${totalQuestions}</span>
+                        <span class="text-slate-600">Unattempted:</span>
+                        <span class="font-medium text-slate-900 text-right">${unattempted}</span>
+                        <span class="text-slate-600">Positive Marks:</span>
+                        <span class="font-medium text-emerald-600 text-right">+${positiveScore.toFixed(2)}</span>
+                        <span class="text-slate-600">Negative Deduction:</span>
+                        <span class="font-medium text-rose-600 text-right">-${negativeScore.toFixed(2)}</span>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 flex justify-between items-center">
+                        <span class="font-bold text-slate-800">Final Score:</span>
+                        <span class="text-xl font-extrabold text-blue-600">${finalScore.toFixed(2)} / ${maxMarks}</span>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>How to Use the UPSC Prelims Score Calculator</h2><p>The Union Public Service Commission (UPSC) Civil Services Preliminary Examination is the gateway to India's most prestigious civil services. Evaluating your performance accurately right after the exam is crucial for planning your Mains preparation. Our UPSC Prelims Score Calculator is designed to compute your expected scores for both General Studies Paper I and CSAT Paper II instantly while factoring in standard commission guidelines.</p><h3>UPSC Marking Scheme & Negative Marking Rules</h3><ul><li><strong>General Studies Paper I:</strong> Consists of 100 multiple-choice questions carrying a total of 200 marks (2 marks per correct answer).</li><li><strong>CSAT Paper II:</strong> Consists of 80 multiple-choice questions carrying a total of 200 marks (2.5 marks per correct answer).</li><li><strong>Negative Marking:</strong> For every incorrect answer, 1/3rd of the marks assigned to that specific question are deducted. This equals 0.66 marks for Paper I and 0.83 marks for Paper II.</li><li>Unattempted questions attract no penalty and contribute zero marks to your total.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>How is the negative marking calculated in UPSC Prelims?</strong><br>UPSC penalizes incorrect responses by deducting 33.3% (1/3rd) of the total marks allotted to that question. Multi-statement or incorrect choices selected will trigger this deduction.</li><li><strong>Is CSAT marks calculation included in the merit list?</strong><br>No, CSAT (Paper II) is strictly qualifying in nature. Candidates need to secure a minimum of 33% (66 marks out of 200), but the final cutoff for Prelims qualification is determined solely by your score in General Studies Paper I.</li><li><strong>Should I trust official answer keys over coaching institute keys?</strong><br>While coaching keys provide immediate estimates post-exam, always rely on the official UPSC answer key released months later for absolute accuracy. Use this calculator with various institute keys to evaluate your safe score margin.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="cgpa-calculator.html">CGPA Calculator</a>
+<a href="gpa-calculator.html">GPA Calculator</a>
+<a href="weighted-gpa-calculator.html">Weighted GPA Calculator</a>
+<a href="college-gpa-calculator.html">College GPA Calculator</a>
+<a href="high-school-gpa-calculator.html">High School GPA Calculator</a>
+<a href="percentage-calculator.html">Percentage Calculator</a>
+<a href="marks-percentage-calculator.html">Marks Percentage Calculator</a>
+<a href="average-marks-calculator.html">Average Marks Calculator</a>
+<a href="grade-calculator.html">Grade Calculator</a>
+<a href="final-grade-calculator.html">Final Grade Calculator</a>
+<a href="attendance-calculator.html">Attendance Percentage Calculator</a>
+<a href="bunk-calculator.html">Bunk Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

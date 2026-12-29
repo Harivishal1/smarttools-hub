@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET Score Calculator | CalcBox</title>
+  <meta name="description" content="Calculate NEET marks with correct and incorrect answer scoring" />
+  <link rel="canonical" href="https://vercel.appneet-score-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="NEET Score Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate NEET marks with correct and incorrect answer scoring" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>NEET Score Calculator</h1>
+    <p style="color: var(--muted);">Calculate NEET marks with correct and incorrect answer scoring</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET Score Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-md mt-10">
+        <h1 class="text-2xl font-bold mb-6 text-center text-blue-600">NEET Score Calculator</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="correctAnswers" class="block text-sm font-medium text-gray-700">Number of Correct Answers:</label>
+                <input type="number" id="correctAnswers" min="0" max="180" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 p-2 border">
+            </div>
+
+            <div>
+                <label for="incorrectAnswers" class="block text-sm font-medium text-gray-700">Number of Incorrect Answers:</label>
+                <input type="number" id="incorrectAnswers" min="0" max="180" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 p-2 border">
+            </div>
+
+            <div>
+                <label for="unanswered" class="block text-sm font-medium text-gray-700">Number of Unanswered Questions:</label>
+                <input type="number" id="unanswered" min="0" max="180" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 p-2 border">
+            </div>
+
+            <button onclick="calculateNeetScore()" class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">Calculate Score</button>
+        </div>
+
+        <div class="result-box mt-6 p-4 bg-blue-50 border border-blue-200 rounded-md" id="result">
+            <p class="text-center text-gray-600">Enter your answers and click 'Calculate Score' to see your results.</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateNeetScore() {
+            const correct = parseInt(document.getElementById('correctAnswers').value) || 0;
+            const incorrect = parseInt(document.getElementById('incorrectAnswers').value) || 0;
+            const unanswered = parseInt(document.getElementById('unanswered').value) || 0;
+
+            const totalAttempted = correct + incorrect;
+            const totalQuestions = totalAttempted + unanswered;
+
+            if (totalQuestions > 180) {
+                document.getElementById('result').innerHTML = '<p class="text-red-600 font-semibold text-center">Error: Total questions (Correct + Incorrect + Unanswered) cannot exceed 180.</p>';
+                return;
+            }
+
+            const marksFromCorrect = correct * 4;
+            const marksFromIncorrect = incorrect * 1;
+            const finalScore = marksFromCorrect - marksFromIncorrect;
+            const maxPossibleScore = 720;
+            const percentage = ((finalScore / maxPossibleScore) * 100).toFixed(2);
+
+            document.getElementById('result').innerHTML = `
+                <h2 class="text-lg font-bold text-blue-800 mb-2 text-center">Your NEET Score Breakdown</h2>
+                <ul class="space-y-1 text-sm text-gray-700">
+                    <li><strong>Total Attempted:</strong> ${totalAttempted}</li>
+                    <li><strong>Correct Answers:</strong> ${correct} (+${marksMarks(marksFromCorrect)})</li>
+                    <li><strong>Incorrect Answers:</strong> ${incorrect} (-${marksFromIncorrect})</li>
+                    <li><strong>Unanswered:</strong> ${unanswered} (0)</li>
+                    <li class="text-base font-bold text-blue-900 mt-2 pt-2 border-t border-blue-200">Final Score: ${finalScore} / 720</li>
+                    <li class="text-sm text-gray-600">Percentage: ${percentage}%</li>
+                </ul>
+            `;
+        }
+
+        function marksMarks(val) {
+            return val;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+    <h2>Understanding Your NEET Score Calculator Results</h2>
+    <p>The National Eligibility cum Entrance Test (NEET) is the premier medical entrance examination in India. Estimating your score accurately right after the exam is crucial for reducing anxiety and planning your next academic steps. Our NEET Score Calculator is designed to provide a fast, reliable, and precise evaluation of your performance based on the official marking scheme set by the National Testing Agency (NTA).</p>
+    
+    <h3>How the NEET Marking Scheme Works</h3>
+    <p>To use any NEET calculator effectively, you must understand the underlying scoring rules:</p>
+    <ul>
+        <li><strong>Correct Answers:</strong> Each correct response awards you 4 marks.</li>
+        <li><strong>Incorrect Answers:</strong> Each incorrect response incurs a penalty of 1 negative mark (-1).</li>
+        <li><strong>Unanswered Questions:</strong> Questions left blank carry zero marks (no negative marking).</li>
+        <li><strong>Maximum Marks:</strong> The exam comprises 180 questions, culminating in a maximum possible score of 720 marks.</li>
+    </ul>
+
+    <h3>Frequently Asked Questions</h3>
+    <p><strong>Q1: What happens if I attempt both options in a optional section?</strong><br>A1: In the updated NEET pattern, sections often have optional questions. If you attempt more than required, only the first evaluated answers as per the serial order may be considered, but generally, over-attempting leads to confusion. Always adhere strictly to the instructed number of attempts.</p>
+    <p><strong>Q2: Is negative marking applicable to unattempted questions?</strong><br>A2: No, unattempted questions do not attract any negative marking. They simply yield zero marks.</p>
+    <p><strong>Q3: How accurate is this NEET score calculator?</strong><br>A3: This calculator is 100% accurate mathematically according to the official NTA marking scheme (+4 for correct, -1 for incorrect). However, your final official rank will depend on normalization, tie-breaker rules, and overall participant performance.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="cgpa-calculator.html">CGPA Calculator</a>
+<a href="gpa-calculator.html">GPA Calculator</a>
+<a href="weighted-gpa-calculator.html">Weighted GPA Calculator</a>
+<a href="college-gpa-calculator.html">College GPA Calculator</a>
+<a href="high-school-gpa-calculator.html">High School GPA Calculator</a>
+<a href="percentage-calculator.html">Percentage Calculator</a>
+<a href="marks-percentage-calculator.html">Marks Percentage Calculator</a>
+<a href="average-marks-calculator.html">Average Marks Calculator</a>
+<a href="grade-calculator.html">Grade Calculator</a>
+<a href="final-grade-calculator.html">Final Grade Calculator</a>
+<a href="attendance-calculator.html">Attendance Percentage Calculator</a>
+<a href="bunk-calculator.html">Bunk Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

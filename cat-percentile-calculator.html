@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAT Percentile Calculator | CalcBox</title>
+  <meta name="description" content="Estimate CAT percentile from expected score" />
+  <link rel="canonical" href="https://vercel.appcat-percentile-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="CAT Percentile Calculator | CalcBox" />
+  <meta property="og:description" content="Estimate CAT percentile from expected score" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>CAT Percentile Calculator</h1>
+    <p style="color: var(--muted);">Estimate CAT percentile from expected score</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT Percentile Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444444;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #0056b3;
+            color: #ffffff;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #004494;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-left: 5px solid #0056b3;
+            border-radius: 4px;
+            display: none;
+        }
+        .chart-container {
+            position: relative;
+            margin-top: 20px;
+            height: 250px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CAT Percentile Calculator</h1>
+    
+    <div class="form-group">
+        <label for="varc">VARC Score (Expected)</label>
+        <input type="number" id="varc" placeholder="Enter marks" min="0" max="72">
+    </div>
+
+    <div class="form-group">
+        <label for="dilr">DILR Score (Expected)</label>
+        <input type="number" id="dilr" placeholder="Enter marks" min="0" max="60">
+    </div>
+
+    <div class="form-group">
+        <label for="qa">QA Score (Expected)</label>
+        <input type="number" id="qa" placeholder="Enter marks" min="0" max="66">
+    </div>
+
+    <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category">
+            <option value="general">General</option>
+            <option value="nc-obc">NC-OBC</option>
+            <option value="sc-st">SC / ST</option>
+        </select>
+    </div>
+
+    <button onclick="calculatePercentile()">Calculate Percentile</button>
+
+    <div class="result-box" id="result">
+        <h3 style="margin-top:0; color:#0056b3;">Your Estimated Results</h3>
+        <p id="totalScoreText"></p>
+        <p id="percentileText"></p>
+        <div class="chart-container">
+            <canvas id="scoreChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    let myChart = null;
+
+    function calculatePercentile() {
+        const varc = parseFloat(document.getElementById('varc').value) || 0;
+        const dilr = parseFloat(document.getElementById('dilr').value) || 0;
+        const qa = parseFloat(document.getElementById('qa').value) || 0;
+        const category = document.getElementById('category').value;
+
+        const totalScore = varc + dilr + qa;
+        
+        // Simplified estimation logic based on historical CAT trends
+        let basePercentile = 0;
+        if (totalScore >= 95) basePercentile = 99.5;
+        else if (totalScore >= 80) basePercentile = 98.0;
+        else if (totalScore >= 65) basePercentile = 95.0;
+        else if (totalScore >= 50) basePercentile = 90.0;
+        else if (totalScore >= 35) basePercentile = 80.0;
+        else if (totalScore >= 20) basePercentile = 60.0;
+        else basePercentile = Math.max(5, totalScore * 2.5);
+
+        // Adjust slightly for categories
+        if (category === 'nc-obc' && basePercentile < 99) basePercentile = Math.min(99.9, basePercentile + 1.5);
+        if (category === 'sc-st' && basePercentile < 99) basePercentile = Math.min(99.9, basePercentile + 3.0);
+        
+        basePercentile = Math.min(99.99, Math.max(1, basePercentile)).toFixed(2);
+
+        document.getElementById('totalScoreText').innerHTML = `<strong>Total Expected Score:</strong> ${totalScore} / 198`;
+        document.getElementById('percentileText').innerHTML = `<strong>Estimated Percentile:</strong> ${basePercentile}%`;
+        
+        document.getElementById('result').style.display = 'block';
+
+        // Render Chart
+        const ctx = document.getElementById('scoreChart').getContext('2d');
+        if (myChart) {
+            myChart.destroy();
+        }
+        myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['VARC', 'DILR', 'QA'],
+                datasets: [{
+                    label: 'Sectional Scores',
+                    data: [varc, dilr, qa],
+                    backgroundColor: ['#0056b3', '#28a745', '#ffc107']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering Your CAT Percentile: A Complete Guide</h2>
+<p>The Common Admission Test (CAT) is one of the most competitive management entrance examinations globally. Understanding how your raw scores translate into scaled percentiles is crucial for mapping out your business school applications. Our CAT Percentile Calculator offers an intuitive way to estimate your standing based on historical data across all three sections: Verbal Ability and Reading Comprehension (VARC), Data Interpretation and Logical Reasoning (DILR), and Quantitative Aptitude (QA).</p>
+<h2>How the CAT Percentile Calculation Works</h2>
+<p>Raw scores alone do not determine your admission eligibility. Due to varying difficulty levels across different slots, IIMs employ a normalization process. This tool simulates standard scaling trends, factoring in your section-wise inputs and category considerations to provide a reliable baseline estimation.</p>
+<ul>
+  <li><strong>VARC Section:</strong> Focuses on reading comprehension, summary, and verbal reasoning.</li>
+  <li><strong>DILR Section:</strong> Tests your analytical capability through complex data sets and logic puzzles.</li>
+  <li><strong>QA Section:</strong> Evaluates mathematical proficiency ranging from arithmetic to advanced calculus.</li>
+  <li><strong>Category Benefits:</strong> Adjustments reflect historical cut-off relaxations for NC-OBC, SC, and ST candidates.</li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<ul>
+  <li><strong>Is this CAT percentile calculator accurate?</strong><br>It provides a close estimation based on previous years' score-vs-percentile trends. Actual results may vary depending on normalization and overall test difficulty.</li>
+  <li><strong>What is a good CAT score for top IIMs?</strong><br>A total score above 85-90 marks generally secures a 99+ percentile, which is heavily favored by old IIMs like Ahmedabad, Bangalore, and Calcutta.</li>
+  <li><strong>Does negative marking affect my score?</strong><br>Yes, CAT carries a -1 penalty for incorrect MCQs. Ensure your expected score inputs account for incorrect attempts.</li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="cgpa-calculator.html">CGPA Calculator</a>
+<a href="gpa-calculator.html">GPA Calculator</a>
+<a href="weighted-gpa-calculator.html">Weighted GPA Calculator</a>
+<a href="college-gpa-calculator.html">College GPA Calculator</a>
+<a href="high-school-gpa-calculator.html">High School GPA Calculator</a>
+<a href="percentage-calculator.html">Percentage Calculator</a>
+<a href="marks-percentage-calculator.html">Marks Percentage Calculator</a>
+<a href="average-marks-calculator.html">Average Marks Calculator</a>
+<a href="grade-calculator.html">Grade Calculator</a>
+<a href="final-grade-calculator.html">Final Grade Calculator</a>
+<a href="attendance-calculator.html">Attendance Percentage Calculator</a>
+<a href="bunk-calculator.html">Bunk Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
