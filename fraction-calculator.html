@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fraction Calculator | CalcBox</title>
+  <meta name="description" content="Add / subtract / multiply and divide fractions with steps" />
+  <link rel="canonical" href="https://vercel.appfraction-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Fraction Calculator | CalcBox" />
+  <meta property="og:description" content="Add / subtract / multiply and divide fractions with steps" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Fraction Calculator</h1>
+    <p style="color: var(--muted);">Add / subtract / multiply and divide fractions with steps</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraction Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-xl shadow-md p-6 border border-gray-100">
+        <h1 class="text-2xl font-bold text-center text-gray-900 mb-6">Fraction Calculator</h1>
+        
+        <div class="space-y-4">
+            <!-- Fraction 1 -->
+            <div class="flex items-center space-x-2">
+                <div class="flex-1 flex flex-col">
+                    <label for="num1" class="text-xs text-gray-500 mb-1">Numerator 1</label>
+                    <input type="number" id="num1" class="border border-gray-300 rounded p-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-500" value="1">
+                </div>
+                <span class="text-xl font-bold text-gray-400 mt-5">/</span>
+                <div class="flex-1 flex flex-col">
+                    <label for="den1" class="text-xs text-gray-500 mb-1">Denominator 1</label>
+                    <input type="number" id="den1" class="border border-gray-300 rounded p-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-500" value="2">
+                </div>
+            </div>
+
+            <!-- Operation -->
+            <div class="flex flex-col">
+                <label for="operation" class="text-xs text-gray-500 mb-1">Operation</label>
+                <select id="operation" class="border border-gray-300 rounded p-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="add">Addition (+)</option>
+                    <option value="subtract">Subtraction (-)</option>
+                    <option value="multiply">Multiplication (&times;)</option>
+                    <option value="divide">Division (&divide;)</option>
+                </select>
+            </div>
+
+            <!-- Fraction 2 -->
+            <div class="flex items-center space-x-2">
+                <div class="flex-1 flex flex-col">
+                    <label for="num2" class="text-xs text-gray-500 mb-1">Numerator 2</label>
+                    <input type="number" id="num2" class="border border-gray-300 rounded p-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-500" value="1">
+                </div>
+                <span class="text-xl font-bold text-gray-400 mt-5">/</span>
+                <div class="flex-1 flex flex-col">
+                    <label for="den2" class="text-xs text-gray-500 mb-1">Denominator 2</label>
+                    <input type="number" id="den2" class="border border-gray-300 rounded p-2 text-center focus:outline-none focus:ring-2 focus:ring-blue-500" value="3">
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <button onclick="calculateFraction()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold p-2 rounded transition duration-200 mt-2">Calculate</button>
+
+            <!-- Result Box -->
+            <div class="result-box mt-6 p-4 bg-gray-50 border border-gray-200 rounded-lg" id="result">
+                <p class="text-gray-500 text-center">Enter fractions and click calculate to see the result and steps.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function calculateFraction() {
+            const num1 = parseInt(document.getElementById('num1').value);
+            const den1 = parseInt(document.getElementById('den1').value);
+            const num2 = parseInt(document.getElementById('num2').value);
+            const den2 = parseInt(document.getElementById('den2').value);
+            const operation = document.getElementById('operation').value;
+            const resultBox = document.getElementById('result');
+
+            if (isNaN(num1) || isNaN(den1) || isNaN(num2) || isNaN(den2)) {
+                resultBox.innerHTML = '<p class="text-red-500 text-center font-medium">Please enter valid numbers for all fields.</p>';
+                return;
+            }
+
+            if (den1 === 0 || den2 === 0) {
+                resultBox.innerHTML = '<p class="text-red-500 text-center font-medium">Denominator cannot be zero.</p>';
+                return;
+            }
+
+            let resNum, resDen;
+            let steps = [];
+
+            steps.push(`<p class="text-sm text-gray-600"><strong>Initial Expression:</strong> (${num1}/${den1}) ${getSymbol(operation)} (${num2}/${den2})</p>`);
+
+            if (operation === 'add') {
+                resNum = num1 * den2 + num2 * den1;
+                resDen = den1 * den2;
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Find common denominator: (${num1}&times;${den2} + ${num2}&times;${den1}) / (${den1}&times;${den2})</p>`);
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Combine numerators: ${resNum}/${resDen}</p>`);
+            } else if (operation === 'subtract') {
+                resNum = num1 * den2 - num2 * den1;
+                resDen = den1 * den2;
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Find common denominator: (${num1}&times;${den2} - ${num2}&times;${den1}) / (${den1}&times;${den2})</p>`);
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Combine numerators: ${resNum}/${resDen}</p>`);
+            } else if (operation === 'multiply') {
+                resNum = num1 * num2;
+                resDen = den1 * den2;
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Multiply numerators and denominators: (${num1}&times;${num2}) / (${den1}&times;${den2})</p>`);
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Result before simplification: ${resNum}/${resDen}</p>`);
+            } else if (operation === 'divide') {
+                if (num2 === 0) {
+                    resultBox.innerHTML = '<p class="text-red-500 text-center font-medium">Cannot divide by zero fraction.</p>';
+                    return;
+                }
+                resNum = num1 * den2;
+                resDen = den1 * num2;
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Multiply by the reciprocal: (${num1}/${den1}) &times; (${den2}/${num2})</p>`);
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Result before simplification: ${resNum}/${resDen}</p>`);
+            }
+
+            // Simplify
+            let commonDivisor = gcd(Math.abs(resNum), Math.abs(resDen));
+            let simplifiedNum = resNum / commonDivisor;
+            let simplifiedDen = resDen / commonDivisor;
+
+            if (simplifiedDen < 0) {
+                simplifiedNum = -simplifiedNum;
+                simplifiedDen = -simplifiedDen;
+            }
+
+            if (commonDivisor > 1) {
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Simplify by dividing by greatest common divisor (${commonDivisor}): <strong>${simplifiedNum}/${simplifiedDen}</strong></p>`);
+            } else {
+                steps.push(`<p class="text-sm text-gray-600 mt-1">Fraction is already in simplest form.</p>`);
+            }
+
+            let finalOutput = `<div class="text-center">
+                <p class="text-lg font-bold text-blue-600 mb-2">Result: ${simplifiedNum}${simplifiedDen !== 1 ? '/' + simplifiedDen : ''}</p>
+                <div class="border-t border-gray-200 pt-2 text-left">
+                    <p class="text-xs font-bold text-gray-500 mb-1">Step-by-Step Solution:</p>
+                    ${steps.join('')}
+                </div>
+            </div>`;
+
+            resultBox.innerHTML = finalOutput;
+        }
+
+        function getSymbol(op) {
+            switch(op) {
+                case 'add': return '+';
+                case 'subtract': return '-';
+                case 'multiply': return '&times;';
+                case 'divide': return '&divide;';
+                default: return '';
+            }
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering Fractions with Our Free Online Fraction Calculator</h2><p>Fractions can often seem intimidating, whether you are tackling complex homework assignments, studying for exams, or calculating measurements for a project. Our student-friendly Fraction Calculator is engineered to take the frustration out of mathematics. By instantly adding, subtracting, multiplying, or dividing fractions while showing clear, actionable steps, this tool serves as both a calculator and an educational tutor.</p><h3>How to Use the Fraction Calculator</h3><ul><li><strong>Enter Fraction 1:</strong> Type your first numerator and denominator into the respective input fields.</li><li><strong>Choose Your Operation:</strong> Select whether you want to add, subtract, multiply, or divide using the dropdown menu.</li><li><strong>Enter Fraction 2:</strong> Input the second fraction's numerator and denominator.</li><li><strong>Calculate:</strong> Click the calculate button to instantly view the final simplified answer along with detailed step-by-step working.</li></ul><h3>Benefits for Students and Educators</h3><p>Learning math requires understanding the 'why' behind the answer, not just the final result. Our calculator breaks down finding common denominators, cross-multiplications, reciprocal inversions, and finding the Greatest Common Divisor (GCD) to simplify fractions. It is an ideal companion for middle school, high school, and college students aiming to verify homework and build foundational math confidence.</p><h2>Frequently Asked Questions</h2><ul><li><strong>How do you add fractions with different denominators?</strong> To add fractions with different denominators, you must first find a common denominator (often by finding the Least Common Multiple). Convert each fraction so they share the bottom number, then add the numerators together while keeping the denominator the same. Finally, simplify the result if possible.</li><li><strong>What is the rule for dividing fractions?</strong> The rule for dividing fractions is often remembered as 'Keep-Change-Flip'. You keep the first fraction the same, change the division sign to multiplication, and flip the second fraction to its reciprocal. Then, multiply straight across.</li><li><strong>Can this calculator handle improper fractions?</strong> Yes, you can input improper fractions (where the numerator is larger than the denominator), and the tool will compute the exact mathematical operation and simplify the outcome accordingly.</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="bunk-calculator.html">Bunk Calculator</a>
+<a href="jee-main-percentile-calculator.html">JEE Main Percentile Calculator</a>
+<a href="neet-score-calculator.html">NEET Score Calculator</a>
+<a href="cat-percentile-calculator.html">CAT Percentile Calculator</a>
+<a href="gate-score-calculator.html">GATE Score Calculator</a>
+<a href="upsc-prelims-score-calculator.html">UPSC Prelims Score Calculator</a>
+<a href="sat-score-calculator.html">SAT Score Calculator</a>
+<a href="ielts-band-score-calculator.html">IELTS Band Score Calculator</a>
+<a href="toefl-score-calculator.html">TOEFL Score Calculator</a>
+<a href="negative-marking-calculator.html">Negative Marking Calculator</a>
+<a href="rank-predictor-calculator.html">Exam Rank Predictor</a>
+<a href="study-planner-calculator.html">Study Time Planner</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

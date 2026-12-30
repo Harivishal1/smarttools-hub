@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer | CalcBox</title>
+  <meta name="description" content="Focus timer with work and break intervals" />
+  <link rel="canonical" href="https://vercel.apppomodoro-timer.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Pomodoro Timer | CalcBox" />
+  <meta property="og:description" content="Focus timer with work and break intervals" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Pomodoro Timer</h1>
+    <p style="color: var(--muted);">Focus timer with work and break intervals</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-sky-50 text-slate-800 min-h-screen flex flex-col justify-between">
+    <div class="max-w-md w-full mx-auto p-6 bg-white rounded-xl shadow-lg mt-10 mb-10">
+        <h1 class="text-2xl font-bold text-center text-sky-700 mb-6">Pomodoro Focus Timer</h1>
+        
+        <div class="space-y-4 mb-6">
+            <div>
+                <label for="workDuration" class="block text-sm font-medium text-slate-600 mb-1">Work Duration (minutes)</label>
+                <input type="number" id="workDuration" value="25" min="1" max="120" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+            
+            <div>
+                <label for="breakDuration" class="block text-sm font-medium text-slate-600 mb-1">Break Duration (minutes)</label>
+                <input type="number" id="breakDuration" value="5" min="1" max="60" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+
+            <div class="flex space-x-2 pt-2">
+                <button id="startBtn" onclick="startTimer()" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-medium py-2 px-4 rounded-md transition-colors cursor-pointer">Start</button>
+                <button id="pauseBtn" onclick="pauseTimer()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-medium py-2 px-4 rounded-md transition-colors cursor-pointer">Pause</button>
+                <button id="resetBtn" onclick="resetTimer()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-medium py-2 px-4 rounded-md transition-colors cursor-pointer">Reset</button>
+            </div>
+        </div>
+
+        <div class="result-box bg-sky-50 border border-sky-200 rounded-lg p-6 text-center" id="result">
+            <p id="timerStatus" class="text-sm font-semibold text-sky-800 uppercase tracking-wider mb-2">Ready to Focus</p>
+            <div id="timerDisplay" class="text-5xl font-mono font-bold text-slate-700">25:00</div>
+        </div>
+    </div>
+
+    <script>
+        let timerInterval = null;
+        let totalSeconds = 25 * 60;
+        let isWorkSession = true;
+        let isRunning = false;
+
+        function updateDisplay() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            document.getElementById('timerDisplay').textContent = 
+                String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            
+            const workInput = parseInt(document.getElementById('workDuration').value) || 25;
+            const breakInput = parseInt(document.getElementById('breakDuration').value) || 5;
+            
+            if (totalSeconds === 25 * 60 && isWorkSession) {
+                totalSeconds = workInput * 60;
+            }
+
+            isRunning = true;
+            document.getElementById('timerStatus').textContent = isWorkSession ? 'Focus Time' : 'Break Time';
+            
+            timerInterval = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    updateDisplay();
+                } else {
+                    alert(isWorkSession ? 'Work session ended! Time for a break.' : 'Break ended! Back to work.');
+                    isWorkSession = !isWorkSession;
+                    totalSeconds = (isWorkSession ? workInput : breakInput) * 60;
+                    document.getElementById('timerStatus').textContent = isWorkSession ? 'Focus Time' : 'Break Time';
+                    updateDisplay();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            document.getElementById('timerStatus').textContent = 'Paused';
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            isWorkSession = true;
+            const workInput = parseInt(document.getElementById('workDuration').value) || 25;
+            totalSeconds = workInput * 60;
+            document.getElementById('timerStatus').textContent = 'Ready to Focus';
+            updateDisplay();
+        }
+
+        document.getElementById('workDuration').addEventListener('change', (e) => {
+            if (!isRunning && isWorkSession) {
+                totalSeconds = (parseInt(e.target.value) || 25) * 60;
+                updateDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div><h2>Master Your Productivity with the Pomodoro Timer</h2><p>The Pomodoro Technique is a proven time management method designed to boost productivity, minimize distractions, and prevent mental fatigue during long study or work sessions. By breaking your schedule into structured intervals of intense focus followed by short, refreshing breaks, you can accomplish more while maintaining high energy levels.</p><h3>How to Use the Student Pomodoro Calculator</h3><ul><li><strong>Set Your Focus Duration:</strong> Enter your desired work block in minutes (the standard is 25 minutes for optimal concentration).</li><li><strong>Configure Your Break Time:</strong> Choose a short rest period (usually 5 minutes) to clear your mind between tasks.</li><li><strong>Start Tracking:</strong> Click the Start button to begin your countdown. The timer will automatically switch between work mode and break mode.</li><li><strong>Stay Consistent:</strong> Complete multiple rounds to build lasting study habits and conquer exam preparation stress.</li></ul><h3>Frequently Asked Questions</h3><h4>What is the ideal Pomodoro work duration?</h4><p>The traditional Pomodoro technique recommends 25 minutes of continuous focus followed by a 5-minute break. However, you can adjust these values using our tool to match your personal attention span and task complexity.</p><h4>Can I use this timer for exam preparation?</h4><p>Yes! This tool is specifically designed for students managing heavy reading loads, math practice, or revision schedules. Structured intervals prevent burnout during intense study marathons.</p><h4>What should I do during the break intervals?</h4><p>Use your break time to step away from your screen, stretch, hydrate, or rest your eyes. Avoid heavy multitasking or checking social media to allow your brain to properly reset for the next session.</p></div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="bunk-calculator.html">Bunk Calculator</a>
+<a href="jee-main-percentile-calculator.html">JEE Main Percentile Calculator</a>
+<a href="neet-score-calculator.html">NEET Score Calculator</a>
+<a href="cat-percentile-calculator.html">CAT Percentile Calculator</a>
+<a href="gate-score-calculator.html">GATE Score Calculator</a>
+<a href="upsc-prelims-score-calculator.html">UPSC Prelims Score Calculator</a>
+<a href="sat-score-calculator.html">SAT Score Calculator</a>
+<a href="ielts-band-score-calculator.html">IELTS Band Score Calculator</a>
+<a href="toefl-score-calculator.html">TOEFL Score Calculator</a>
+<a href="negative-marking-calculator.html">Negative Marking Calculator</a>
+<a href="rank-predictor-calculator.html">Exam Rank Predictor</a>
+<a href="study-planner-calculator.html">Study Time Planner</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

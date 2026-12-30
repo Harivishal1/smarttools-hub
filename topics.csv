@@ -110,11 +110,11 @@ toefl-score-calculator,TOEFL Score Calculator,Student & Exam Calculators,Add TOE
 negative-marking-calculator,Negative Marking Calculator,Student & Exam Calculators,Calculate exam score with negative marking per wrong answer,done
 rank-predictor-calculator,Exam Rank Predictor,Student & Exam Calculators,Estimate expected rank from marks and past year trends,done
 study-planner-calculator,Study Time Planner,Student & Exam Calculators,Plan daily study hours based on syllabus and exam date,done
-pomodoro-timer,Pomodoro Timer,Student & Exam Calculators,Focus timer with work and break intervals,pending
-exam-countdown-timer,Exam Countdown Timer,Student & Exam Calculators,Count days hours and minutes left until your exam,pending
-scientific-calculator,Scientific Calculator,Student & Exam Calculators,Online scientific calculator with trig / log and exponent functions,pending
-fraction-calculator,Fraction Calculator,Student & Exam Calculators,Add / subtract / multiply and divide fractions with steps,pending
-quadratic-equation-solver,Quadratic Equation Solver,Student & Exam Calculators,Solve quadratic equations with roots and discriminant,pending
+pomodoro-timer,Pomodoro Timer,Student & Exam Calculators,Focus timer with work and break intervals,done
+exam-countdown-timer,Exam Countdown Timer,Student & Exam Calculators,Count days hours and minutes left until your exam,done
+scientific-calculator,Scientific Calculator,Student & Exam Calculators,Online scientific calculator with trig / log and exponent functions,done
+fraction-calculator,Fraction Calculator,Student & Exam Calculators,Add / subtract / multiply and divide fractions with steps,done
+quadratic-equation-solver,Quadratic Equation Solver,Student & Exam Calculators,Solve quadratic equations with roots and discriminant,done
 lcm-hcf-calculator,LCM and HCF Calculator,Student & Exam Calculators,Find least common multiple and highest common factor,pending
 prime-number-checker,Prime Number Checker,Student & Exam Calculators,Check whether a number is prime and list prime factors,pending
 standard-deviation-calculator,Standard Deviation Calculator,Student & Exam Calculators,Calculate mean / variance and standard deviation of a data set,pending

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Calculator | CalcBox</title>
+  <meta name="description" content="Online scientific calculator with trig / log and exponent functions" />
+  <link rel="canonical" href="https://vercel.appscientific-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Scientific Calculator | CalcBox" />
+  <meta property="og:description" content="Online scientific calculator with trig / log and exponent functions" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Scientific Calculator</h1>
+    <p style="color: var(--muted);">Online scientific calculator with trig / log and exponent functions</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+        <h1 class="text-2xl font-bold text-center mb-6 text-gray-700">Scientific Calculator</h1>
+        
+        <div class="mb-4">
+            <input type="text" id="display" readonly class="w-full h-14 bg-gray-100 border border-gray-300 rounded-md px-4 text-right text-2xl font-mono tracking-wider focus:outline-none" value="0">
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+            <button onclick="clearDisplay()" class="bg-red-100 text-red-700 font-semibold py-3 rounded hover:bg-red-200 transition">AC</button>
+            <button onclick="deleteChar()" class="bg-gray-100 text-gray-700 font-semibold py-3 rounded hover:bg-gray-200 transition">DEL</button>
+            <button onclick="appendValue('(')" class="bg-gray-100 text-gray-700 font-semibold py-3 rounded hover:bg-gray-200 transition">(</button>
+            <button onclick="appendValue(')')" class="bg-gray-100 text-gray-700 font-semibold py-3 rounded hover:bg-gray-200 transition">)</button>
+
+            <button onclick="appendFunction('Math.sin(')" class="bg-blue-50 text-blue-700 font-semibold py-3 rounded hover:bg-blue-100 transition">sin</button>
+            <button onclick="appendFunction('Math.cos(')" class="bg-blue-50 text-blue-700 font-semibold py-3 rounded hover:bg-blue-100 transition">cos</button>
+            <button onclick="appendFunction('Math.tan(')" class="bg-blue-50 text-blue-700 font-semibold py-3 rounded hover:bg-blue-100 transition">tan</button>
+            <button onclick="appendValue('/')" class="bg-gray-100 text-gray-700 font-semibold py-3 rounded hover:bg-gray-200 transition">÷</button>
+
+            <button onclick="appendFunction('Math.log10(')" class="bg-blue-50 text-blue-700 font-semibold py-3 rounded hover:bg-blue-100 transition">log</button>
+            <button onclick="appendValue('7')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">7</button>
+            <button onclick="appendValue('8')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">8</button>
+            <button onclick="appendValue('9')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">9</button>
+
+            <button onclick="appendFunction('Math.log(')" class="bg-blue-50 text-blue-700 font-semibold py-3 rounded hover:bg-blue-100 transition">ln</button>
+            <button onclick="appendValue('4')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">4</button>
+            <button onclick="appendValue('5')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">5</button>
+            <button onclick="appendValue('6')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">6</button>
+
+            <button onclick="appendValue('**')" class="bg-blue-50 text-blue-700 font-semibold py-3 rounded hover:bg-blue-100 transition">x^y</button>
+            <button onclick="appendValue('1')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">1</button>
+            <button onclick="appendValue('2')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">2</button>
+            <button onclick="appendValue('3')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">3</button>
+
+            <button onclick="appendFunction('Math.sqrt(')" class="bg-blue-50 text-blue-700 font-semibold py-3 rounded hover:bg-blue-100 transition">√</button>
+            <button onclick="appendValue('0')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">0</button>
+            <button onclick="appendValue('.')" class="bg-white border border-gray-200 font-semibold py-3 rounded hover:bg-gray-50 transition">.</button>
+            <button onclick="calculate()" class="bg-blue-600 text-white font-semibold py-3 rounded hover:bg-blue-700 transition">=</button>
+        </div>
+
+        <div class="mt-6">
+            <label for="result" class="block text-sm font-medium text-gray-600 mb-1">Result Box:</label>
+            <div class="result-box" id="result">0</div>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let resultBox = document.getElementById('result');
+        let currentInput = '0';
+
+        function updateDisplay() {
+            display.value = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            updateDisplay();
+            resultBox.innerText = '0';
+        }
+
+        function deleteChar() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function appendValue(val) {
+            if (currentInput === '0' && val !== '.') {
+                currentInput = val;
+            } else {
+                currentInput += val;
+            }
+            updateDisplay();
+        }
+
+        function appendFunction(func) {
+            if (currentInput === '0') {
+                currentInput = func;
+            } else {
+                currentInput += func;
+            }
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                // Replace friendly symbols if needed, evaluate expression safely via Function
+                let evaluated = Function('return ' + currentInput)();
+                if (evaluated === undefined || isNaN(evaluated)) {
+                    throw new Error('Invalid');
+                }
+                resultBox.innerText = evaluated;
+                currentInput = evaluated.toString();
+                updateDisplay();
+            } catch (error) {
+                resultBox.innerText = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering Advanced Mathematics with Our Free Scientific Calculator</h2>
+<p>Whether you are tackling complex engineering problems, high school algebra, or university-level calculus, having reliable computational tools is essential. Our online scientific calculator provides a comprehensive suite of mathematical functions designed specifically for students, educators, and professionals.</p>
+<p>From fundamental arithmetic to sophisticated operations involving trigonometry and exponents, this tool streamlines your workflow. It eliminates the need for expensive handheld graphing devices, offering instant solutions directly in your browser.</p>
+<h2>Key Features and Functions</h2>
+<ul>
+    <li><strong>Trigonometric Operations:</strong> Quickly calculate sine, cosine, and tangent values for geometry and physics applications.</li>
+    <li><strong>Logarithmic Calculations:</strong> Access common logarithms (log10) and natural logarithms (ln) seamlessly.</li>
+    <li><strong>Exponents and Roots:</strong> Raise numbers to any power using x^y or find square roots effortlessly.</li>
+    <li><strong>Responsive Interface:</strong> Clean, minimalist layout ensuring high readability and ease of use on any device.</li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>How do I calculate trigonometric functions like sine or cosine?</h3>
+<p>Simply click the trig function button (e.g., 'sin'), enter your numeric value, and close the parentheses before hitting the equals button.</p>
+<div></div>
+<h3>Does this calculator support order of operations?</h3>
+<p>Yes, the underlying calculation engine adheres strictly to standard mathematical order of operations, including nested parentheses.</p>
+<div></div>
+<h3>Can I compute powers and roots?</h3>
+<p>Yes, use the 'x^y' button for exponents and the square root button ('√') for radical expressions.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="bunk-calculator.html">Bunk Calculator</a>
+<a href="jee-main-percentile-calculator.html">JEE Main Percentile Calculator</a>
+<a href="neet-score-calculator.html">NEET Score Calculator</a>
+<a href="cat-percentile-calculator.html">CAT Percentile Calculator</a>
+<a href="gate-score-calculator.html">GATE Score Calculator</a>
+<a href="upsc-prelims-score-calculator.html">UPSC Prelims Score Calculator</a>
+<a href="sat-score-calculator.html">SAT Score Calculator</a>
+<a href="ielts-band-score-calculator.html">IELTS Band Score Calculator</a>
+<a href="toefl-score-calculator.html">TOEFL Score Calculator</a>
+<a href="negative-marking-calculator.html">Negative Marking Calculator</a>
+<a href="rank-predictor-calculator.html">Exam Rank Predictor</a>
+<a href="study-planner-calculator.html">Study Time Planner</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
