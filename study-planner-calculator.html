@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Time Planner | CalcBox</title>
+  <meta name="description" content="Plan daily study hours based on syllabus and exam date" />
+  <link rel="canonical" href="https://vercel.appstudy-planner-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Study Time Planner | CalcBox" />
+  <meta property="og:description" content="Plan daily study hours based on syllabus and exam date" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Study Time Planner</h1>
+    <p style="color: var(--muted);">Plan daily study hours based on syllabus and exam date</p>
+
+    <div class="tool-box">
+      <div class="container">
+    <h1>Study Time Planner</h1>
+    <p class="description">Calculate your daily study hours needed to cover your syllabus before your exam date.</p>
+    
+    <div class="form-group">
+        <label for="totalChapters">Total Chapters / Topics:</label>
+        <input type="number" id="totalChapters" min="1" value="20">
+    </div>
+    
+    <div class="form-group">
+        <label for="completedChapters">Chapters Already Completed:</label>
+        <input type="number" id="completedChapters" min="0" value="5">
+    </div>
+
+    <div class="form-group">
+        <label for="examDate">Exam Date:</label>
+        <input type="date" id="examDate">
+    </div>
+
+    <div class="form-group">
+        <label for="hoursPerChapter">Average Hours Needed Per Chapter:</label>
+        <input type="number" id="hoursPerChapter" min="0.5" step="0.5" value="3">
+    </div>
+
+    <div class="form-group">
+        <label for="restDays">Estimated Days Off / Buffer Days:</label>
+        <input type="number" id="restDays" min="0" value="3">
+    </div>
+
+    <button onclick="calculateStudyPlan()">Calculate Study Plan</button>
+
+    <div class="result-box" id="result">
+        Enter your details above and click calculate to see your daily study plan.
+    </div>
+</div>
+
+<script>
+    // Set default exam date to 30 days from today
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date();
+        today.setDate(today.getDate() + 30);
+        document.getElementById('examDate').valueAsDate = today;
+    });
+
+    function calculateStudyPlan() {
+        const totalChapters = parseInt(document.getElementById('totalChapters').value);
+        const completedChapters = parseInt(document.getElementById('completedChapters').value);
+        const examDateInput = document.getElementById('examDate').value;
+        const hoursPerChapter = parseFloat(document.getElementById('hoursPerChapter').value);
+        const restDays = parseInt(document.getElementById('restDays').value);
+        const resultDiv = document.getElementById('result');
+
+        if (!examDateInput) {
+            resultDiv.innerHTML = "<p style='color: red;'>Please select a valid exam date.</p>";
+            return;
+        }
+
+        const examDate = new Date(examDateInput);
+        const today = new Date();
+        
+        // Reset time part for accurate day calculation
+        today.setHours(0, 0, 0, 0);
+        examDate.setHours(0, 0, 0, 0);
+
+        const timeDiff = examDate - today;
+        const totalDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+        if (totalDays <= 0) {
+            resultDiv.innerHTML = "<p style='color: red;'>The exam date must be in the future!</p>";
+            return;
+        }
+
+        const remainingChapters = totalChapters - completedChapters;
+
+        if (remainingChapters <= 0) {
+            resultDiv.innerHTML = "<p style='color: green;'>Congratulations! You have already completed or exceeded your syllabus goals.</p>";
+            return;
+        }
+
+        const effectiveStudyDays = totalDays - restDays;
+
+        if (effectiveStudyDays <= 0) {
+            resultDiv.innerHTML = "<p style='color: red;'>Too many rest days scheduled! You have fewer or equal study days than your buffer/rest days.</p>";
+            return;
+        }
+
+        const totalHoursNeeded = remainingChapters * hoursPerChapter;
+        const hoursPerDay = totalHoursNeeded / effectiveStudyDays;
+        const hoursPerWeek = hoursPerDay * 7;
+
+        resultDiv.innerHTML = `
+            <h3>Your Personalized Study Plan</h3>
+            <p><strong>Days until exam:</strong> ${totalDays} days</p>
+            <p><strong>Effective study days:</strong> ${effectiveStudyDays} days (after ${restDays} rest days)</p>
+            <p><strong>Remaining chapters:</strong> ${remainingChapters} chapters</p>
+            <p><strong>Total study hours required:</strong> ${totalHoursNeeded.toFixed(1)} hours</p>
+            <hr style='margin: 10px 0;'>
+            <p><strong>Recommended Study Time:</strong></p>
+            <p style='font-size: 1.2em; color: #0056b3;'><strong>${hoursPerDay.toFixed(1)} hours / day</strong></p>
+            <p>(Approx. ${hoursPerWeek.toFixed(1)} hours per week)</p>
+        `;
+    }
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Master Your Exam Preparation with a Study Time Planner</h2>
+<p>Preparing for major exams requires more than just hard work; it demands structured planning. The <strong>Study Time Planner</strong> is an essential tool designed for students to bridge the gap between their current syllabus progress and upcoming exam dates. By breaking down large workloads into manageable daily targets, you can eliminate last-minute cramming and reduce academic stress.</p>
+
+<h3>How to Use the Study Time Planner</h3>
+<ul>
+    <li><strong>Total Chapters:</strong> Enter the complete number of chapters or major topics in your syllabus.</li>
+    <li><strong>Completed Chapters:</strong> Input how many chapters you have already thoroughly revised or studied.</li>
+    <li><strong>Exam Date:</strong> Select the exact date of your upcoming test or examination.</li>
+    <li><strong>Hours Per Chapter:</strong> Estimate roughly how many hours it takes you to master a single chapter.</li>
+    <li><strong>Rest Days:</strong> Account for burnout prevention by setting aside days off or buffer days for unexpected delays.</li>
+</ul>
+
+<h3>Frequently Asked Questions (FAQs)</h3>
+<ul>
+    <li><strong>What if my calculated daily hours are too high?</strong> If the tool suggests an unrealistic number of hours per day, you may need to adjust your exam timeline, reduce your rest days, or focus only on high-yield core topics.</li>
+    <li><strong>Should I include revision time in the hours per chapter?</strong> Yes, it is best to factor in a brief review session within your estimated hours per chapter to ensure long-term retention.</li>
+    <li><strong>Can I use this tool for multiple subjects?</strong> Absolutely. Simply run the calculator separately for each subject to create a balanced multi-subject daily timetable.</li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="marks-percentage-calculator.html">Marks Percentage Calculator</a>
+<a href="average-marks-calculator.html">Average Marks Calculator</a>
+<a href="grade-calculator.html">Grade Calculator</a>
+<a href="final-grade-calculator.html">Final Grade Calculator</a>
+<a href="attendance-calculator.html">Attendance Percentage Calculator</a>
+<a href="bunk-calculator.html">Bunk Calculator</a>
+<a href="jee-main-percentile-calculator.html">JEE Main Percentile Calculator</a>
+<a href="neet-score-calculator.html">NEET Score Calculator</a>
+<a href="cat-percentile-calculator.html">CAT Percentile Calculator</a>
+<a href="gate-score-calculator.html">GATE Score Calculator</a>
+<a href="upsc-prelims-score-calculator.html">UPSC Prelims Score Calculator</a>
+<a href="sat-score-calculator.html">SAT Score Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

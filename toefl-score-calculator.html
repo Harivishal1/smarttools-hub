@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEFL Score Calculator | CalcBox</title>
+  <meta name="description" content="Add TOEFL section scores to get your total" />
+  <link rel="canonical" href="https://vercel.apptoefl-score-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="TOEFL Score Calculator | CalcBox" />
+  <meta property="og:description" content="Add TOEFL section scores to get your total" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>TOEFL Score Calculator</h1>
+    <p style="color: var(--muted);">Add TOEFL section scores to get your total</p>
+
+    <div class="tool-box">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Score Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-white text-gray-900 font-sans min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+        <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">TOEFL Score Calculator</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="reading" class="block text-sm font-medium text-gray-700 mb-1">Reading (0 - 30)</label>
+                <input type="number" id="reading" min="0" max="30" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            </div>
+
+            <div>
+                <label for="listening" class="block text-sm font-medium text-gray-700 mb-1">Listening (0 - 30)</label>
+                <input type="number" id="listening" min="0" max="30" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            </div>
+
+            <div>
+                <label for="speaking" class="block text-sm font-medium text-gray-700 mb-1">Speaking (0 - 30)</label>
+                <input type="number" id="speaking" min="0" max="30" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            </div>
+
+            <div>
+                <label for="writing" class="block text-sm font-medium text-gray-700 mb-1">Writing (0 - 30)</label>
+                <input type="number" id="writing" min="0" max="30" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            </div>
+
+            <button type="button" onclick="calculateScore()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors cursor-pointer">
+                Calculate Total Score
+            </button>
+        </div>
+
+        <div class="result-box mt-6" id="result">
+            <div class="p-4 bg-white border border-gray-200 rounded-lg text-center">
+                <p class="text-sm text-gray-500">Total TOEFL iBT Score</p>
+                <p class="text-3xl font-bold text-blue-600 mt-1" id="total-score">0</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateScore() {
+            const reading = parseInt(document.getElementById('reading').value) || 0;
+            const listening = parseInt(document.getElementById('listening').value) || 0;
+            const speaking = parseInt(document.getElementById('speaking').value) || 0;
+            const writing = parseInt(document.getElementById('writing').value) || 0;
+
+            const sections = [reading, listening, speaking, writing];
+            
+            for (let score of sections) {
+                if (score < 0 || score > 30) {
+                    alert('Each section score must be between 0 and 30.');
+                    return;
+                }
+            }
+
+            const total = reading + listening + speaking + writing;
+            document.getElementById('total-score').textContent = total;
+        }
+    </script>
+</body>
+</html>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+    <h2>Understanding Your TOEFL iBT Score</h2>
+    <p>The Test of English as a Foreign Language (TOEFL) iBT is accepted by more than 11,000 universities and other institutions in over 160 countries. Knowing how to calculate and interpret your scores is essential for successful academic and professional planning abroad.</p>
+    
+    <h3>How the TOEFL Score is Calculated</h3>
+    <p>The TOEFL iBT test is divided into four standard sections: Reading, Listening, Speaking, and Writing. Each section is scored on a scale of 0 to 30. Your total TOEFL score is simply the sum of all four section scores, resulting in a maximum possible score of 120 points.</p>
+    
+    <ul>
+        <li><strong>Reading Section:</strong> Measures your ability to understand academic texts and passages (0-30 scale).</li>
+        <li><strong>Listening Section:</strong> Evaluates your comprehension of spoken English in academic settings (0-30 scale).</li>
+        <li><strong>Speaking Section:</strong> Assesses your spoken English proficiency across familiar and academic tasks (0-30 scale).</li>
+        <li><strong>Writing Section:</strong> Tests your ability to write clear, well-structured academic essays (0-30 scale).</li>
+    </ul>
+
+    <h3>Frequently Asked Questions</h3>
+    
+    <h4>What is a good TOEFL score?</h4>
+    <p>A good TOEFL score depends largely on the institution and program you are applying to. Most top-tier universities require a total score between 90 and 100, while highly competitive programs may look for 105 or higher.</p>
+
+    <h4>Are there minimum scores for individual sections?</h4>
+    <p>Yes, many universities set both a total score requirement and specific minimum cutoffs for each of the four individual sections to ensure balanced proficiency.</p>
+
+    <h4>How do I use this TOEFL calculator?</h4>
+    <p>Simply input your official or practice test scores for Reading, Listening, Speaking, and Writing into the designated input fields, then click calculate to instantly see your cumulative TOEFL iBT score out of 120.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="marks-percentage-calculator.html">Marks Percentage Calculator</a>
+<a href="average-marks-calculator.html">Average Marks Calculator</a>
+<a href="grade-calculator.html">Grade Calculator</a>
+<a href="final-grade-calculator.html">Final Grade Calculator</a>
+<a href="attendance-calculator.html">Attendance Percentage Calculator</a>
+<a href="bunk-calculator.html">Bunk Calculator</a>
+<a href="jee-main-percentile-calculator.html">JEE Main Percentile Calculator</a>
+<a href="neet-score-calculator.html">NEET Score Calculator</a>
+<a href="cat-percentile-calculator.html">CAT Percentile Calculator</a>
+<a href="gate-score-calculator.html">GATE Score Calculator</a>
+<a href="upsc-prelims-score-calculator.html">UPSC Prelims Score Calculator</a>
+<a href="sat-score-calculator.html">SAT Score Calculator</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>
