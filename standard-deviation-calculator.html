@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standard Deviation Calculator | CalcBox</title>
+  <meta name="description" content="Calculate mean / variance and standard deviation of a data set" />
+  <link rel="canonical" href="https://vercel.appstandard-deviation-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Standard Deviation Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate mean / variance and standard deviation of a data set" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Standard Deviation Calculator</h1>
+    <p style="color: var(--muted);">Calculate mean / variance and standard deviation of a data set</p>
+
+    <div class="tool-box">
+      <div class="container">
+    <h1>Standard Deviation Calculator</h1>
+    <p>Enter your numerical data separated by commas, spaces, or newlines to calculate the mean, variance, and standard deviation.</p>
+
+    <div class="form-group">
+        <label for="dataset">Data Set (Numbers):</label>
+        <textarea id="dataset" rows="4" placeholder="e.g., 10, 12, 23, 23, 16, 23, 21, 16"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="calcType">Calculation Type:</label>
+        <select id="calcType">
+            <option value="sample">Sample (n - 1)</option>
+            <option value="population">Population (n)</option>
+        </select>
+    </div>
+
+    <button onclick="calculateStats()">Calculate</button>
+
+    <div class="result-box" id="result">Results will appear here.</div>
+</div>
+
+<script>
+    function calculateStats() {
+        const input = document.getElementById('dataset').value;
+        const calcType = document.getElementById('calcType').value;
+        const resultDiv = document.getElementById('result');
+
+        // Parse numbers from input (splitting by commas, spaces, or newlines)
+        const numbers = input
+            .split(/[\s,]+/
+            .map(num => parseFloat(num.trim()))
+            .filter(num => !isNaN(num));
+
+        if (numbers.length === 0) {
+            resultDiv.innerHTML = '<span style="color: red;">Please enter at least one valid number.</span>';
+            return;
+        }
+
+        const n = numbers.length;
+        
+        // Mean
+        const sum = numbers.reduce((acc, val) => acc + val, 0);
+        const mean = sum / n;
+
+        // Variance
+        const squaredDiffsSum = numbers.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0);
+        
+        let variance = 0;
+        let stdDev = 0;
+
+        if (calcType === 'sample') {
+            if (n <= 1) {
+                resultDiv.innerHTML = '<span style="color: red;">Sample standard deviation requires at least 2 data points.</span>';
+                return;
+            }
+            variance = squaredDiffsSum / (n - 1);
+        } else {
+            variance = squaredDiffsSum / n;
+        }
+
+        stdDev = Math.sqrt(variance);
+
+        // Output
+        resultDiv.innerHTML = `
+            <h3>Results:</h3>
+            <p><strong>Count (n):</strong> ${n}</p>
+            <p><strong>Mean:</strong> ${mean.toFixed(4)}</p>
+            <p><strong>Sum of Values:</strong> ${sum.toFixed(4)}</p>
+            <p><strong>Variance (${calcType}):</strong> ${variance.toFixed(4)}</p>
+            <p><strong>Standard Deviation (${calcType}):</strong> ${stdDev.toFixed(4)}</p>
+        `;
+    }
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Understanding Standard Deviation and Variance</h2>
+<p>Standard deviation is a fundamental statistical metric used to measure the amount of variation or dispersion of a set of data values. A low standard deviation indicates that the values tend to be close to the mean (also called the expected value) of the set, while a high standard deviation indicates that the values are spread out over a wider range.</p>
+
+<h3>How to Use the Standard Deviation Calculator</h3>
+<ul>
+    <li><strong>Input Data:</strong> Type or paste your numbers into the text box. You can separate values using commas, spaces, or new lines.</li>
+    <li><strong>Select Calculation Type:</strong> Choose between a Sample standard deviation (divided by n - 1, used for data samples) or a Population standard deviation (divided by n, used for complete data sets).</li>
+    <li><strong>Calculate:</strong> Click the calculate button to instantly view the count, mean, variance, and standard deviation.</li>
+</ul>
+
+<h3>Frequently Asked Questions (FAQ)</h3>
+<ul>
+    <li>
+        <strong>What is the difference between sample and population standard deviation?</strong>
+        <p>Population standard deviation is used when your data represents the entire group you are studying. Sample standard deviation is used when your data is only a subset (sample) of a larger population, applying Bessel's correction (n - 1) to provide an unbiased estimate.</p>
+    </li>
+    <li>
+        <strong>How is variance related to standard deviation?</strong>
+        <p>Variance is the average of the squared differences from the mean. Standard deviation is simply the square root of the variance, bringing the unit of measurement back to the original scale of your data.</p>
+    </li>
+    <li>
+        <strong>Can I enter negative numbers?</strong>
+        <p>Yes, the calculator accepts both positive and negative numbers, as well as decimals.</p>
+    </li>
+</ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="upsc-prelims-score-calculator.html">UPSC Prelims Score Calculator</a>
+<a href="sat-score-calculator.html">SAT Score Calculator</a>
+<a href="ielts-band-score-calculator.html">IELTS Band Score Calculator</a>
+<a href="toefl-score-calculator.html">TOEFL Score Calculator</a>
+<a href="negative-marking-calculator.html">Negative Marking Calculator</a>
+<a href="rank-predictor-calculator.html">Exam Rank Predictor</a>
+<a href="study-planner-calculator.html">Study Time Planner</a>
+<a href="pomodoro-timer.html">Pomodoro Timer</a>
+<a href="exam-countdown-timer.html">Exam Countdown Timer</a>
+<a href="scientific-calculator.html">Scientific Calculator</a>
+<a href="fraction-calculator.html">Fraction Calculator</a>
+<a href="quadratic-equation-solver.html">Quadratic Equation Solver</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

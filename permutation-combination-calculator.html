@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permutation and Combination Calculator | CalcBox</title>
+  <meta name="description" content="Calculate nPr and nCr values instantly" />
+  <link rel="canonical" href="https://vercel.apppermutation-combination-calculator.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="Permutation and Combination Calculator | CalcBox" />
+  <meta property="og:description" content="Calculate nPr and nCr values instantly" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>Permutation and Combination Calculator</h1>
+    <p style="color: var(--muted);">Calculate nPr and nCr values instantly</p>
+
+    <div class="tool-box">
+      <div class="container">
+    <h1>Permutation and Combination Calculator</h1>
+    <p>Calculate nPr (permutations) and nCr (combinations) instantly for your mathematics problems.</p>
+    
+    <div class="input-group">
+        <label for="n-val">Total items (n):</label>
+        <input type="number" id="n-val" min="0" placeholder="e.g., 10">
+    </div>
+    
+    <div class="input-group">
+        <label for="r-val">Items to choose (r):</label>
+        <input type="number" id="r-val" min="0" placeholder="e.g., 3">
+    </div>
+    
+    <button onclick="calculate()
+">Calculate</button>
+    
+    <div class="result-box" id="result">
+        Enter valid values for n and r to see the results.
+    </div>
+</div>
+
+<script>
+function factorial(num) {
+    if (num < 0) return -1;
+    if (num === 0 || num === 1) return 1;
+    let result = 1;
+    for (let i = 2; i <= num; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+function calculate() {
+    const nInput = document.getElementById('n-val').value;
+    const rInput = document.getElementById('r-val').value;
+    const resultBox = document.getElementById('result');
+
+    const n = parseInt(nInput, 10);
+    const r = parseInt(rInput, 10);
+
+    if (isNaN(n) || isNaN(r)) {
+        resultBox.innerHTML = 'Please enter valid integer numbers for both n and r.';
+        return;
+    }
+
+    if (n < 0 || r < 0) {
+        resultBox.innerHTML = 'Values for n and r must be non-negative.';
+        return;
+    }
+
+    if (r > n) {
+        resultBox.innerHTML = 'Value of r cannot be greater than n.';
+        return;
+    }
+
+    // Using BigInt for large factorials if needed, standard numbers up to 170!
+    // For simplicity with standard JS numbers:
+    const nFact = factorial(n);
+    const nMinusRFact = factorial(n - r);
+    const rFact = factorial(r);
+
+    if (nFact === -1 || nMinusRFact === -1 || rFact === -1 || !isFinite(nFact)) {
+        resultBox.innerHTML = 'Numbers are too large to compute precisely with standard factorials.';
+        return;
+    }
+
+    const permutation = nFact / nMinusRFact;
+    const combination = permutation / rFact;
+
+    resultBox.innerHTML = `
+        <strong>Results:</strong><br>
+        Permutation (nPr): ${permutation.toLocaleString()}<br>
+        Combination (nCr): ${combination.toLocaleString()}
+    `;
+}
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Mastering Permutations and Combinations</h2><p>Welcome to the ultimate Permutation and Combination Calculator, designed to help students, teachers, and professionals solve complex counting problems instantly. Whether you are studying probability, preparing for competitive exams, or working on combinatorial mathematics, understanding how to calculate selections and arrangements is essential.</p><h2>How to Use the nPr and nCr Calculator</h2><ul><li><strong>Enter n:</strong> Input the total number of items available in your set.</li><li><strong>Enter r:</strong> Input the number of items you need to choose or arrange.</li><li><strong>Click Calculate:</strong> Instantly view both the Permutation (order matters) and Combination (order does not matter) results.</li></ul><h2>Frequently Asked Questions</h2><ul><li><strong>What is the difference between permutation and combination?</strong><br>A permutation is the choice of a set of objects where the order of the items matters. A combination is a selection of items where order does not matter at all.</li><li><strong>Can r be greater than n?</strong><br>No, in standard combinatorics, you cannot choose more items than are available in your total set, so r must be less than or equal to n.</li><li><strong>What are the formulas used?</strong><br>The permutation formula is nPr = n! / (n-r)!, and the combination formula is nCr = n! / (r! * (n-r)!).</li></ul>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="upsc-prelims-score-calculator.html">UPSC Prelims Score Calculator</a>
+<a href="sat-score-calculator.html">SAT Score Calculator</a>
+<a href="ielts-band-score-calculator.html">IELTS Band Score Calculator</a>
+<a href="toefl-score-calculator.html">TOEFL Score Calculator</a>
+<a href="negative-marking-calculator.html">Negative Marking Calculator</a>
+<a href="rank-predictor-calculator.html">Exam Rank Predictor</a>
+<a href="study-planner-calculator.html">Study Time Planner</a>
+<a href="pomodoro-timer.html">Pomodoro Timer</a>
+<a href="exam-countdown-timer.html">Exam Countdown Timer</a>
+<a href="scientific-calculator.html">Scientific Calculator</a>
+<a href="fraction-calculator.html">Fraction Calculator</a>
+<a href="quadratic-equation-solver.html">Quadratic Equation Solver</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

@@ -115,11 +115,11 @@ exam-countdown-timer,Exam Countdown Timer,Student & Exam Calculators,Count days 
 scientific-calculator,Scientific Calculator,Student & Exam Calculators,Online scientific calculator with trig / log and exponent functions,done
 fraction-calculator,Fraction Calculator,Student & Exam Calculators,Add / subtract / multiply and divide fractions with steps,done
 quadratic-equation-solver,Quadratic Equation Solver,Student & Exam Calculators,Solve quadratic equations with roots and discriminant,done
-lcm-hcf-calculator,LCM and HCF Calculator,Student & Exam Calculators,Find least common multiple and highest common factor,pending
-prime-number-checker,Prime Number Checker,Student & Exam Calculators,Check whether a number is prime and list prime factors,pending
-standard-deviation-calculator,Standard Deviation Calculator,Student & Exam Calculators,Calculate mean / variance and standard deviation of a data set,pending
-mean-median-mode-calculator,Mean Median Mode Calculator,Student & Exam Calculators,Find mean / median / mode and range of numbers,pending
-permutation-combination-calculator,Permutation and Combination Calculator,Student & Exam Calculators,Calculate nPr and nCr values instantly,pending
+lcm-hcf-calculator,LCM and HCF Calculator,Student & Exam Calculators,Find least common multiple and highest common factor,done
+prime-number-checker,Prime Number Checker,Student & Exam Calculators,Check whether a number is prime and list prime factors,done
+standard-deviation-calculator,Standard Deviation Calculator,Student & Exam Calculators,Calculate mean / variance and standard deviation of a data set,done
+mean-median-mode-calculator,Mean Median Mode Calculator,Student & Exam Calculators,Find mean / median / mode and range of numbers,done
+permutation-combination-calculator,Permutation and Combination Calculator,Student & Exam Calculators,Calculate nPr and nCr values instantly,done
 image-resizer,Image Resizer,Image Resizers/Compressors,Resize images to custom pixel dimensions in your browser,pending
 image-compressor,Image Compressor,Image Resizers/Compressors,Compress JPG and PNG images with adjustable quality,pending
 compress-image-to-20kb,Compress Image to 20KB,Image Resizers/Compressors,Reduce image size to under 20KB for form uploads,pending
