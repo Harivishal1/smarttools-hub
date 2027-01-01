@@ -125,11 +125,11 @@ image-compressor,Image Compressor,Image Resizers/Compressors,Compress JPG and PN
 compress-image-to-20kb,Compress Image to 20KB,Image Resizers/Compressors,Reduce image size to under 20KB for form uploads,done
 compress-image-to-50kb,Compress Image to 50KB,Image Resizers/Compressors,Reduce image size to under 50KB for online applications,done
 compress-image-to-100kb,Compress Image to 100KB,Image Resizers/Compressors,Reduce image size to under 100KB without visible quality loss,done
-compress-image-to-200kb,Compress Image to 200KB,Image Resizers/Compressors,Reduce image size to under 200KB for web and email,pending
-compress-image-to-500kb,Compress Image to 500KB,Image Resizers/Compressors,Reduce image size to under 500KB quickly,pending
-passport-size-photo-maker,Passport Size Photo Maker,Image Resizers/Compressors,Crop and resize photos to passport size dimensions,pending
-signature-resizer,Signature Image Resizer,Image Resizers/Compressors,Resize signature images to exact dimensions and file size,pending
-resize-image-to-kb,Resize Image to Specific KB,Image Resizers/Compressors,Resize image to a target file size in kilobytes,pending
+compress-image-to-200kb,Compress Image to 200KB,Image Resizers/Compressors,Reduce image size to under 200KB for web and email,done
+compress-image-to-500kb,Compress Image to 500KB,Image Resizers/Compressors,Reduce image size to under 500KB quickly,done
+passport-size-photo-maker,Passport Size Photo Maker,Image Resizers/Compressors,Crop and resize photos to passport size dimensions,done
+signature-resizer,Signature Image Resizer,Image Resizers/Compressors,Resize signature images to exact dimensions and file size,done
+resize-image-to-kb,Resize Image to Specific KB,Image Resizers/Compressors,Resize image to a target file size in kilobytes,done
 resize-image-for-instagram,Instagram Image Resizer,Image Resizers/Compressors,Resize images to Instagram post and story dimensions,pending
 resize-image-for-youtube-thumbnail,YouTube Thumbnail Resizer,Image Resizers/Compressors,Resize images to 1280x720 YouTube thumbnail size,pending
 resize-image-for-facebook-cover,Facebook Cover Photo Resizer,Image Resizers/Compressors,Resize images to Facebook cover photo dimensions,pending
