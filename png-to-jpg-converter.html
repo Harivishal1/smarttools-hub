@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PNG to JPG Converter | CalcBox</title>
+  <meta name="description" content="Convert PNG images to JPG with adjustable quality" />
+  <link rel="canonical" href="https://vercel.apppng-to-jpg-converter.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="PNG to JPG Converter | CalcBox" />
+  <meta property="og:description" content="Convert PNG images to JPG with adjustable quality" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>PNG to JPG Converter</h1>
+    <p style="color: var(--muted);">Convert PNG images to JPG with adjustable quality</p>
+
+    <div class="tool-box">
+      <div class="container bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold mb-4 text-gray-800">PNG to JPG Converter</h1>
+    <p class="mb-4 text-gray-600">Convert your PNG images to JPG format easily with adjustable quality settings.</p>
+    
+    <div class="mb-4">
+        <label for="png-input" class="block mb-2 font-medium text-gray-700">Select PNG Image:</label>
+        <input type="file" id="png-input" accept="image/png" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+    </div>
+
+    <div class="mb-4">
+        <label for="quality-input" class="block mb-2 font-medium text-gray-700">JPG Quality (<span id="quality-val">90</span>%):</label>
+        <input type="range" id="quality-input" min="10" max="100" value="90" class="w-full">
+    </div>
+
+    <button id="convert-btn" class="bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 disabled:opacity-50" disabled>Convert to JPG</button>
+
+    <div class="result-box mt-6" id="result">
+        <!-- Conversion results will appear here -->
+    </div>
+</div>
+
+<script>
+    const pngInput = document.getElementById('png-input');
+    const qualityInput = document.getElementById('quality-input');
+    const qualityVal = document.getElementById('quality-val');
+    const convertBtn = document.getElementById('convert-btn');
+    const resultBox = document.getElementById('result');
+    
+    let selectedFile = null;
+
+    qualityInput.addEventListener('input', (e) => {
+        qualityVal.textContent = e.target.value;
+    });
+
+    pngInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            selectedFile = e.target.files[0];
+            convertBtn.removeAttribute('disabled');
+        }
+    });
+
+    convertBtn.addEventListener('click', () => {
+        if (!selectedFile) return;
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+
+                const quality = parseInt(qualityInput.value, 10) / 100;
+                const dataUrl = canvas.toDataURL('image/jpeg', quality);
+
+                resultBox.innerHTML = `
+                    <div class="border p-4 rounded bg-gray-50">
+                        <h3 class="font-bold text-gray-800 mb-2">Conversion Successful!</h3>
+                        <img src="${dataUrl}" alt="Converted JPG" class="max-w-xs mb-4 border rounded">
+                        <div>
+                            <a href="${dataUrl}" download="converted-image.jpg" class="bg-green-600 text-white font-bold py-2 px-4 rounded hover:bg-green-700 inline-block">Download JPG</a>
+                        </div>
+                    </div>
+                `;
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(selectedFile);
+    });
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <h2>Seamless PNG to JPG Conversion</h2><p>Our free online PNG to JPG converter allows you to transform lossless PNG images into compressed JPEG files instantly. PNG files offer great clarity and support transparency, but they often result in large file sizes. By converting them to JPG, you can significantly reduce the file size, making them ideal for web usage, faster loading times, and easier email attachments.</p><h2>How to Convert PNG to JPG</h2><ul><li>Upload your PNG image using the file selector above.</li><li>Adjust the quality slider to balance between image clarity and file size (higher percentage means better quality and larger size).</li><li>Click the convert button to process your image instantly.</li><li>Download your newly converted JPG file directly to your device.</li></ul><h2>Frequently Asked Questions</h2><h3>Why convert PNG to JPG?</h3><p>Converting PNG to JPG drastically reduces file size because JPG uses lossy compression. This is especially useful for photographs and complex graphics meant for web sharing.</p><h3>What happens to the transparent background of my PNG?</h3><p>Since the JPG format does not support transparency, any transparent areas in your original PNG image will automatically be filled with a solid white background during conversion.</p><h3>Is this conversion secure?</h3><p>Yes, all conversions happen entirely within your browser using client-side JavaScript. Your images are never uploaded to any external server, ensuring complete privacy.</p>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="compress-image-to-50kb.html">Compress Image to 50KB</a>
+<a href="compress-image-to-100kb.html">Compress Image to 100KB</a>
+<a href="compress-image-to-200kb.html">Compress Image to 200KB</a>
+<a href="compress-image-to-500kb.html">Compress Image to 500KB</a>
+<a href="passport-size-photo-maker.html">Passport Size Photo Maker</a>
+<a href="signature-resizer.html">Signature Image Resizer</a>
+<a href="resize-image-to-kb.html">Resize Image to Specific KB</a>
+<a href="resize-image-for-instagram.html">Instagram Image Resizer</a>
+<a href="resize-image-for-youtube-thumbnail.html">YouTube Thumbnail Resizer</a>
+<a href="resize-image-for-facebook-cover.html">Facebook Cover Photo Resizer</a>
+<a href="resize-image-for-linkedin-banner.html">LinkedIn Banner Resizer</a>
+<a href="resize-image-for-whatsapp-dp.html">WhatsApp DP Resizer</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

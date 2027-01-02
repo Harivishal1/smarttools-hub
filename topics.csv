@@ -135,11 +135,11 @@ resize-image-for-youtube-thumbnail,YouTube Thumbnail Resizer,Image Resizers/Comp
 resize-image-for-facebook-cover,Facebook Cover Photo Resizer,Image Resizers/Compressors,Resize images to Facebook cover photo dimensions,done
 resize-image-for-linkedin-banner,LinkedIn Banner Resizer,Image Resizers/Compressors,Resize images to LinkedIn banner dimensions,done
 resize-image-for-whatsapp-dp,WhatsApp DP Resizer,Image Resizers/Compressors,Crop and resize pictures for WhatsApp profile photos,done
-jpg-to-png-converter,JPG to PNG Converter,Image Resizers/Compressors,Convert JPG images to PNG format in the browser,pending
-png-to-jpg-converter,PNG to JPG Converter,Image Resizers/Compressors,Convert PNG images to JPG with adjustable quality,pending
-webp-to-jpg-converter,WebP to JPG Converter,Image Resizers/Compressors,Convert WebP images to JPG format,pending
-jpg-to-webp-converter,JPG to WebP Converter,Image Resizers/Compressors,Convert JPG images to modern WebP format,pending
-png-to-webp-converter,PNG to WebP Converter,Image Resizers/Compressors,Convert PNG images to smaller WebP files,pending
+jpg-to-png-converter,JPG to PNG Converter,Image Resizers/Compressors,Convert JPG images to PNG format in the browser,done
+png-to-jpg-converter,PNG to JPG Converter,Image Resizers/Compressors,Convert PNG images to JPG with adjustable quality,done
+webp-to-jpg-converter,WebP to JPG Converter,Image Resizers/Compressors,Convert WebP images to JPG format,done
+jpg-to-webp-converter,JPG to WebP Converter,Image Resizers/Compressors,Convert JPG images to modern WebP format,done
+png-to-webp-converter,PNG to WebP Converter,Image Resizers/Compressors,Convert PNG images to smaller WebP files,done
 webp-to-png-converter,WebP to PNG Converter,Image Resizers/Compressors,Convert WebP images to lossless PNG,pending
 image-to-base64-converter,Image to Base64 Converter,Image Resizers/Compressors,Encode any image as a Base64 data URI string,pending
 base64-to-image-converter,Base64 to Image Converter,Image Resizers/Compressors,Decode a Base64 string back into a downloadable image,pending
