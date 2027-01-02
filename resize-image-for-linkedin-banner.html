@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12531175',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Banner Resizer | CalcBox</title>
+  <meta name="description" content="Resize images to LinkedIn banner dimensions" />
+  <link rel="canonical" href="https://vercel.appresize-image-for-linkedin-banner.html" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:title" content="LinkedIn Banner Resizer | CalcBox" />
+  <meta property="og:description" content="Resize images to LinkedIn banner dimensions" />
+  <meta property="og:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://calcbox-tools.vercel.app/logo.png" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg) !important; color: var(--text) !important; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+    .tool-box { background: var(--card) !important; color: var(--text) !important; padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .tool-box input[type="text"], .tool-box input[type="number"], .tool-box input[type="date"], .tool-box input[type="email"], .tool-box select, .tool-box textarea {
+      width: 100%; padding: 0.75rem; margin: 0.4rem 0 1rem; border-radius: 8px; border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important; color: #0f172a !important; font-size: 1rem; display: block;
+    }
+    .tool-box input[type="radio"], .tool-box input[type="checkbox"] {
+      width: auto !important; display: inline-block !important; margin-right: 0.4rem; accent-color: var(--accent);
+    }
+    .tool-box label { display: block; font-weight: 600; color: #1e293b; margin-top: 0.5rem; }
+    .tool-box button {
+      width: 100%; padding: 0.85rem; margin-top: 0.5rem; border-radius: 8px; background: var(--accent) !important;
+      color: #ffffff !important; font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+    }
+    .tool-box button:hover { background: #1d4ed8 !important; }
+    .result-box { background: #eff6ff !important; color: #1e3a8a !important; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--accent); margin-top: 1.2rem; font-size: 1.05rem; }
+    .app-promo { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; padding: 1rem 1.5rem; border-radius: 10px; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .guide { margin-top: 2rem; background: var(--card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .related { margin-top: 2rem; }
+    .related a { display: inline-block; background: var(--card); color: var(--accent); padding: 0.5rem 1rem; margin: 0.3rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); font-weight: 500; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;text-decoration:none;color:#0f172a;font-weight:800;font-size:1.3rem;">
+      <img src="/logo.png" alt="CalcBox Logo" style="width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 2px 5px rgba(0,0,0,0.12);" />
+      <span>Calc<span style="color:#d9530f;">Box</span></span>
+    </a>
+    <a href="index.html" style="font-size:0.9rem; color:#475569; font-weight:600; text-decoration:none;">All Tools →</a>
+  </header>
+
+  <div class="container">
+    <h1>LinkedIn Banner Resizer</h1>
+    <p style="color: var(--muted);">Resize images to LinkedIn banner dimensions</p>
+
+    <div class="tool-box">
+      <div class="container">
+  <h1>LinkedIn Banner Resizer</h1>
+  <p>Upload an image and instantly resize it to the official LinkedIn banner dimensions (1584 x 396 pixels).</p>
+
+  <div class="form-group">
+    <label for="imageUpload">Select Image:</label>
+    <input type="file" id="imageUpload" accept="image/*">
+  </div>
+
+  <div class="form-group">
+    <label for="fitMode">Resize Mode:</label>
+    <select id="fitMode">
+      <option value="cover">Crop to Cover (Fill)</option>
+      <option value="contain">Fit Entire Image (Letterbox)</option>
+    </select>
+  </div>
+
+  <button id="resizeBtn">Resize for LinkedIn</button>
+
+  <div class="result-box" id="result">
+    <p>Your resized banner will appear here.</p>
+  </div>
+</div>
+
+<script>
+  const targetWidth = 1584;
+  const targetHeight = 396;
+
+  document.getElementById('resizeBtn').addEventListener('click', function() {
+    const fileInput = document.getElementById('imageUpload');
+    const fitMode = document.getElementById('fitMode').value;
+    const resultDiv = id('result');
+
+    if (fileInput.files.length === 0) {
+      resultDiv.innerHTML = '<p style="color: red;">Please upload an image first.</p>';
+      return;
+    }
+
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, targetWidth, targetHeight);
+
+        const imgAspect = img.width / img.height;
+        const targetAspect = targetWidth / targetHeight;
+
+        let drawWidth, drawHeight, offsetX, offsetY;
+
+        if (fitMode === 'cover') {
+          if (imgAspect > targetAspect) {
+            drawHeight = targetHeight;
+            drawWidth = img.width * (targetHeight / img.height);
+            offsetX = (targetWidth - drawWidth) / 2;
+            offsetY = 0;
+          } else {
+            drawWidth = targetWidth;
+            drawHeight = img.height * (targetWidth / img.width);
+            offsetX = 0;
+            offsetY = (targetHeight - drawHeight) / 2;
+          }
+        } else {
+          if (imgAspect > targetAspect) {
+            drawWidth = targetWidth;
+            drawHeight = targetWidth / imgAspect;
+            offsetX = 0;
+            offsetY = (targetHeight - drawHeight) / 2;
+          } else {
+            drawHeight = targetHeight;
+            drawWidth = targetHeight * imgAspect;
+            offsetX = (targetWidth - drawWidth) / 2;
+            offsetY = 0;
+          }
+        }
+
+        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        resultDiv.innerHTML = `
+          <p>Resized Successfully (1584x396px)!</p>
+          <img src="${dataUrl}" alt="LinkedIn Banner Preview" style="max-width: 100%; height: auto; border: 1px solid #ccc; margin-top: 10px;">
+          <br><br>
+          <a href="${dataUrl}" download="linkedin-banner.png" style="display: inline-block; padding: 10px 20px; background: #0077b5; color: white; text-decoration: none; border-radius: 4px;">Download Banner</a>
+        `;
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function id(el) {
+    return document.getElementById(el);
+  }
+</script>
+    </div>
+
+    <div class="app-promo">
+      <div>
+        <strong style="color:#1e3a8a;">📱 Try CalcBox on Android</strong>
+        <p style="margin:0.2rem 0 0; font-size:0.9rem; color:#334155;">Use offline smart calculators & unit converters anytime on your phone.</p>
+      </div>
+      <span style="background:#2563eb; color:#ffffff; padding:0.5rem 1rem; border-radius:6px; font-size:0.85rem; font-weight:600;">Coming Soon on Google Play</span>
+    </div>
+
+    <script>(function(s){s.dataset.zone='12530710',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+    <div class="guide">
+      <div>
+  <h2>Optimize Your Professional Profile with the LinkedIn Banner Resizer</h2>
+  <p>Your LinkedIn background photo is one of the first things visitors notice when they land on your profile. Using the correct dimensions ensures your branding looks sharp, professional, and uncropped. Our free client-side LinkedIn Banner Resizer instantly formats your images to the exact recommended dimensions of 1584 x 396 pixels right in your browser.</p>
+  
+  <h2>Why Correct Dimensions Matter</h2>
+  <ul>
+    <li><strong>Professional Appearance:</strong> Avoid blurry or awkwardly stretched images that detract from your personal brand.</li>
+    <li><strong>Perfect Aspect Ratio:</strong> The 4:1 ratio fits desktop and mobile screens uniformly.</li>
+    <li><strong>Privacy & Security:</strong> All processing happens locally on your device; your photos are never uploaded to an external server.</li>
+    <li><strong>Instant Results:</strong> Upload, select your preferred fit mode, and download your ready-to-use banner in seconds.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>What is the ideal size for a LinkedIn banner?</h3>
+  <p>The recommended dimensions for a LinkedIn profile background banner are 1584 pixels wide by 396 pixels tall with a 4:1 aspect ratio.</p>
+
+  <h3>What image formats are supported?</h3>
+  <p>You can upload standard image formats including JPEG, PNG, and WebP, and your output will be ready for upload to LinkedIn.</p>
+
+  <h3>Will my image be stored online?</h3>
+  <p>No. This tool operates entirely inside your web browser using client-side JavaScript, ensuring complete privacy for your photos.</p>
+</div>
+    </div>
+
+    <div class="related">
+      <h3>More Free CalcBox Tools</h3>
+      <div id="related-box"><a href="mean-median-mode-calculator.html">Mean Median Mode Calculator</a>
+<a href="permutation-combination-calculator.html">Permutation and Combination Calculator</a>
+<a href="image-resizer.html">Image Resizer</a>
+<a href="image-compressor.html">Image Compressor</a>
+<a href="compress-image-to-20kb.html">Compress Image to 20KB</a>
+<a href="compress-image-to-50kb.html">Compress Image to 50KB</a>
+<a href="compress-image-to-100kb.html">Compress Image to 100KB</a>
+<a href="compress-image-to-200kb.html">Compress Image to 200KB</a>
+<a href="compress-image-to-500kb.html">Compress Image to 500KB</a>
+<a href="passport-size-photo-maker.html">Passport Size Photo Maker</a>
+<a href="signature-resizer.html">Signature Image Resizer</a>
+<a href="resize-image-to-kb.html">Resize Image to Specific KB</a></div>
+      <script src="/tools.js"></script>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 CalcBox • <a href="about.html" style="color:var(--muted);text-decoration:none;">About</a> • <a href="contact.html" style="color:var(--muted);text-decoration:none;">Contact</a> • <a href="privacy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+  </footer>
+</body>
+</html>

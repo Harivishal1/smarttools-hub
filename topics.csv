@@ -130,11 +130,11 @@ compress-image-to-500kb,Compress Image to 500KB,Image Resizers/Compressors,Reduc
 passport-size-photo-maker,Passport Size Photo Maker,Image Resizers/Compressors,Crop and resize photos to passport size dimensions,done
 signature-resizer,Signature Image Resizer,Image Resizers/Compressors,Resize signature images to exact dimensions and file size,done
 resize-image-to-kb,Resize Image to Specific KB,Image Resizers/Compressors,Resize image to a target file size in kilobytes,done
-resize-image-for-instagram,Instagram Image Resizer,Image Resizers/Compressors,Resize images to Instagram post and story dimensions,pending
-resize-image-for-youtube-thumbnail,YouTube Thumbnail Resizer,Image Resizers/Compressors,Resize images to 1280x720 YouTube thumbnail size,pending
-resize-image-for-facebook-cover,Facebook Cover Photo Resizer,Image Resizers/Compressors,Resize images to Facebook cover photo dimensions,pending
-resize-image-for-linkedin-banner,LinkedIn Banner Resizer,Image Resizers/Compressors,Resize images to LinkedIn banner dimensions,pending
-resize-image-for-whatsapp-dp,WhatsApp DP Resizer,Image Resizers/Compressors,Crop and resize pictures for WhatsApp profile photos,pending
+resize-image-for-instagram,Instagram Image Resizer,Image Resizers/Compressors,Resize images to Instagram post and story dimensions,done
+resize-image-for-youtube-thumbnail,YouTube Thumbnail Resizer,Image Resizers/Compressors,Resize images to 1280x720 YouTube thumbnail size,done
+resize-image-for-facebook-cover,Facebook Cover Photo Resizer,Image Resizers/Compressors,Resize images to Facebook cover photo dimensions,done
+resize-image-for-linkedin-banner,LinkedIn Banner Resizer,Image Resizers/Compressors,Resize images to LinkedIn banner dimensions,done
+resize-image-for-whatsapp-dp,WhatsApp DP Resizer,Image Resizers/Compressors,Crop and resize pictures for WhatsApp profile photos,done
 jpg-to-png-converter,JPG to PNG Converter,Image Resizers/Compressors,Convert JPG images to PNG format in the browser,pending
 png-to-jpg-converter,PNG to JPG Converter,Image Resizers/Compressors,Convert PNG images to JPG with adjustable quality,pending
 webp-to-jpg-converter,WebP to JPG Converter,Image Resizers/Compressors,Convert WebP images to JPG format,pending
